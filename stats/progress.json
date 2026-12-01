@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-11-27T22:06:46",
-  "total_resurrections": 200,
+  "last_updated": "2026-12-01T03:50:40",
+  "total_resurrections": 201,
   "total_repos_covered": 42,
-  "average_impact_score": 6.46,
-  "average_effort_hours": 62.55,
+  "average_impact_score": 6.45,
+  "average_effort_hours": 62.4,
   "total_with_poc": 139,
-  "total_with_rfc": 178,
+  "total_with_rfc": 179,
   "comment_stats": {
-    "attempted": 124,
+    "attempted": 125,
     "posted": 4,
-    "failed": 120
+    "failed": 121
   },
   "repo_diversity": {
     "top_repeated_repos": [
@@ -30,7 +30,7 @@
         "count": 10
       },
       {
-        "repo": "golang/go",
+        "repo": "open-webui/open-webui",
         "count": 10
       }
     ]
@@ -72,32 +72,34 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-11-27",
-    "repo": "streamlit/streamlit",
-    "issue_number": 727,
-    "title": "Top navigation bar for multipage apps",
-    "reactions": 178,
-    "abandoned_date": "2025-06-23T08:27:05Z",
-    "one_line_why": "React 18 concurrent rendering and Streamlit's 2024 component API enable topbar implementation.",
-    "one_line_summary": "Streamlit should provide a top navigation bar widget for multipage applications.",
-    "impact_score": 7,
-    "effort_hours": 70.0,
+    "date": "2026-12-01",
+    "repo": "open-webui/open-webui",
+    "issue_number": 8478,
+    "title": "feat: Allow reranker to be accessed via API instead of local model",
+    "reactions": 30,
+    "abandoned_date": "2025-05-10T15:34:34Z",
+    "one_line_why": "The rise of MaaS reranker APIs such as SiliconFlow\u2019s `/v1/rerank` enables remote scoring.",
+    "one_line_summary": "Add support for remote reranker services via a standardized API in Open WebUI.",
+    "impact_score": 5,
+    "effort_hours": 32.0,
     "has_poc": false,
     "has_rfc": true,
-    "poc_language": "python",
+    "poc_language": "typescript",
     "poc_validated": false,
-    "poc_validation_error": "  File \"/tmp/poc_py_pdwxwywl/main.py\", line 1\n    import streamlit as st\\nimport traceback\\n\\ndef _safe_call(func, *args, **kwargs):\\n    \"\"\"Execute a function safely, logging any exception without breaking the app.\"\"\"\\n    try:\\n        return func(*args, **kwargs)\\n    except Exception as e:\\n        st.error(f\"Error in callback: {e}\")\\n        st.caption(traceback.format_exc())\\n        return None\\n\\ndef topbar(buttons=None, dropdown=None, search_placeholder=\"Search...\", logo_url=None):\\n   ",
+    "poc_validation_error": "/tmp/poc_js_3he1vi8u/main.ts:5\nexport interface RankResult {\n^^^^^^\n\nSyntaxError: Unexpected token 'export'\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.22.3",
     "quality_flags": [
       "poc_validation_failed"
     ],
     "technology_tags": [
-      "ui"
+      "llm",
+      "rag",
+      "typescript"
     ],
-    "original_url": "https://github.com/streamlit/streamlit/issues/727",
-    "resurrection_slug": "2026-11-27_streamlit-streamlit_727",
+    "original_url": "https://github.com/open-webui/open-webui/issues/8478",
+    "resurrection_slug": "2026-12-01_open-webui-open-webui_8478",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-11-27T22:06:46+00:00"
+    "commented_at": "2026-12-01T03:50:40+00:00"
   }
 }
