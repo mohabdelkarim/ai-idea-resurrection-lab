@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-12-01T03:50:40",
-  "total_resurrections": 201,
+  "last_updated": "2026-12-02T11:54:14",
+  "total_resurrections": 202,
   "total_repos_covered": 42,
   "average_impact_score": 6.45,
-  "average_effort_hours": 62.4,
-  "total_with_poc": 139,
-  "total_with_rfc": 179,
+  "average_effort_hours": 62.44,
+  "total_with_poc": 140,
+  "total_with_rfc": 180,
   "comment_stats": {
-    "attempted": 125,
+    "attempted": 126,
     "posted": 4,
-    "failed": 121
+    "failed": 122
   },
   "repo_diversity": {
     "top_repeated_repos": [
@@ -22,15 +22,15 @@
         "count": 11
       },
       {
+        "repo": "golang/go",
+        "count": 11
+      },
+      {
         "repo": "microsoft/vscode",
         "count": 10
       },
       {
         "repo": "prometheus/prometheus",
-        "count": 10
-      },
-      {
-        "repo": "open-webui/open-webui",
         "count": 10
       }
     ]
@@ -72,34 +72,32 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-12-01",
-    "repo": "open-webui/open-webui",
-    "issue_number": 8478,
-    "title": "feat: Allow reranker to be accessed via API instead of local model",
-    "reactions": 30,
-    "abandoned_date": "2025-05-10T15:34:34Z",
-    "one_line_why": "The rise of MaaS reranker APIs such as SiliconFlow\u2019s `/v1/rerank` enables remote scoring.",
-    "one_line_summary": "Add support for remote reranker services via a standardized API in Open WebUI.",
+    "date": "2026-12-02",
+    "repo": "golang/go",
+    "issue_number": 25612,
+    "title": "wasm: re-use //export mechanism for exporting identifiers within wasm modules",
+    "reactions": 81,
+    "abandoned_date": "2025-08-27T19:28:16Z",
+    "one_line_why": "Go 1.22 introduced a wasm linker API that allows custom export definitions.",
+    "one_line_summary": "Enable Go //export directives to define custom WASM module exports beyond the default run function.",
     "impact_score": 5,
-    "effort_hours": 32.0,
-    "has_poc": false,
+    "effort_hours": 70.0,
+    "has_poc": true,
     "has_rfc": true,
-    "poc_language": "typescript",
-    "poc_validated": false,
-    "poc_validation_error": "/tmp/poc_js_3he1vi8u/main.ts:5\nexport interface RankResult {\n^^^^^^\n\nSyntaxError: Unexpected token 'export'\n    at checkSyntax (node:internal/main/check_syntax:84:5)\n\nNode.js v24.22.3",
-    "quality_flags": [
-      "poc_validation_failed"
-    ],
+    "poc_language": "go",
+    "poc_validated": true,
+    "poc_validation_error": "",
+    "quality_flags": [],
     "technology_tags": [
-      "llm",
-      "rag",
-      "typescript"
+      "go",
+      "wasm",
+      "compiler"
     ],
-    "original_url": "https://github.com/open-webui/open-webui/issues/8478",
-    "resurrection_slug": "2026-12-01_open-webui-open-webui_8478",
+    "original_url": "https://github.com/golang/go/issues/25612",
+    "resurrection_slug": "2026-12-02_golang-go_25612",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-12-01T03:50:40+00:00"
+    "commented_at": "2026-12-02T11:54:14+00:00"
   }
 }
