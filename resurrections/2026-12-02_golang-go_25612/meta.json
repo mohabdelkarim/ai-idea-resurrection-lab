@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-02",
+  "repo": "golang/go",
+  "issue_number": 25612,
+  "title": "wasm: re-use //export mechanism for exporting identifiers within wasm modules",
+  "reactions": 81,
+  "abandoned_date": "2025-08-27T19:28:16Z",
+  "one_line_why": "Go 1.22 introduced a wasm linker API that allows custom export definitions.",
+  "one_line_summary": "Enable Go //export directives to define custom WASM module exports beyond the default run function.",
+  "impact_score": 5,
+  "effort_hours": 70.0,
+  "has_poc": true,
+  "has_rfc": true,
+  "poc_language": "go",
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "quality_flags": [],
+  "technology_tags": [
+    "go",
+    "wasm",
+    "compiler"
+  ],
+  "original_url": "https://github.com/golang/go/issues/25612",
+  "resurrection_slug": "2026-12-02_golang-go_25612",
+  "comment_posted": false,
+  "comment_status": "forbidden_or_locked",
+  "comment_url": "",
+  "commented_at": "2026-12-02T11:54:14+00:00"
+}
