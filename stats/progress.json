@@ -1,21 +1,21 @@
 {
-  "last_updated": "2026-12-03T16:06:55",
-  "total_resurrections": 203,
+  "last_updated": "2026-12-04T21:38:08",
+  "total_resurrections": 204,
   "total_repos_covered": 42,
   "average_impact_score": 6.45,
-  "average_effort_hours": 62.47,
+  "average_effort_hours": 62.46,
   "total_with_poc": 141,
-  "total_with_rfc": 181,
+  "total_with_rfc": 182,
   "comment_stats": {
-    "attempted": 127,
+    "attempted": 128,
     "posted": 4,
-    "failed": 123
+    "failed": 124
   },
   "repo_diversity": {
     "top_repeated_repos": [
       {
         "repo": "comfyanonymous/ComfyUI",
-        "count": 11
+        "count": 12
       },
       {
         "repo": "kubernetes/kubernetes",
@@ -72,30 +72,32 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-12-03",
-    "repo": "grafana/grafana",
-    "issue_number": 6553,
-    "title": "Alerting: Firing/Notification Severity (Critical / Warning / Info)",
-    "reactions": 50,
-    "abandoned_date": "2024-11-03T02:05:11Z",
-    "one_line_why": "Grafana 10.0 introduced unified alerting framework and Loki integration enabling severity handling.",
-    "one_line_summary": "Add configurable severity levels (Critical, Warning, Info) to Grafana alerting rules and notifications system.",
-    "impact_score": 7,
-    "effort_hours": 70.0,
-    "has_poc": true,
+    "date": "2026-12-04",
+    "repo": "comfyanonymous/ComfyUI",
+    "issue_number": 794,
+    "title": "feat: LoRA as prompt",
+    "reactions": 11,
+    "abandoned_date": "2024-10-30T17:33:17Z",
+    "one_line_why": "Stable Diffusion 2.1 introduced standardized LoRA token syntax enabling prompt\u2011based weight control.",
+    "one_line_summary": "Add support for specifying LoRA weights directly within ComfyUI text prompts.",
+    "impact_score": 6,
+    "effort_hours": 60.0,
+    "has_poc": false,
     "has_rfc": true,
-    "poc_language": "go",
-    "poc_validated": true,
-    "poc_validation_error": "",
-    "quality_flags": [],
-    "technology_tags": [
-      "go"
+    "poc_language": "python",
+    "poc_validated": false,
+    "poc_validation_error": "  File \"/tmp/poc_py__8pnohds/main.py\", line 1\n    import re\\nimport logging\\nfrom dataclasses import dataclass, field\\nfrom typing import List, Optional, Dict, Any\\n\\n# Setup basic logging\\nlogging.basicConfig(level=logging.INFO)\\nlogger = logging.getLogger(__name__)\\n\\n# ---------------------------------------------------------------------------\\n# Data model for a LoRA expression extracted from a prompt\\n# ---------------------------------------------------------------------------\\n@dataclass\\",
+    "quality_flags": [
+      "poc_validation_failed"
     ],
-    "original_url": "https://github.com/grafana/grafana/issues/6553",
-    "resurrection_slug": "2026-12-03_grafana-grafana_6553",
+    "technology_tags": [
+      "python"
+    ],
+    "original_url": "https://github.com/Comfy-Org/ComfyUI/issues/794",
+    "resurrection_slug": "2026-12-04_comfyanonymous-comfyui_794",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-12-03T16:06:55+00:00"
+    "commented_at": "2026-12-04T21:38:08+00:00"
   }
 }
