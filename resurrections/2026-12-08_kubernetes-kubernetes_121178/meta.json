@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "repo": "kubernetes/kubernetes",
+  "issue_number": 121178,
+  "title": "Allow volumeClaimTemplates annotations to be updated",
+  "reactions": 23,
+  "abandoned_date": "2025-06-04T22:16:53Z",
+  "one_line_why": "Kubernetes 1.28 introduced server-side apply for PVCs enabling dynamic annotation updates.",
+  "one_line_summary": "Enable updating annotations in StatefulSet volumeClaimTemplates and propagate them to PVCs.",
+  "impact_score": 6,
+  "effort_hours": 70.0,
+  "has_poc": true,
+  "has_rfc": true,
+  "poc_language": "go",
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "quality_flags": [],
+  "technology_tags": [
+    "kubernetes"
+  ],
+  "original_url": "https://github.com/kubernetes/kubernetes/issues/121178",
+  "resurrection_slug": "2026-12-08_kubernetes-kubernetes_121178",
+  "comment_posted": false,
+  "comment_status": "forbidden_or_locked",
+  "comment_url": "",
+  "commented_at": "2026-12-08T03:05:48+00:00"
+}
