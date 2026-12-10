@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-10",
+  "repo": "sharkdp/bat",
+  "issue_number": 23,
+  "title": "Filter to only include hunks?",
+  "reactions": 8,
+  "abandoned_date": "2020-04-25T12:01:45Z",
+  "one_line_why": "Rust's stable async I/O and improved regex crate enable efficient diff hunk filtering.",
+  "one_line_summary": "Add an option to bat that outputs only the diff hunks, filtering out other lines.",
+  "impact_score": 5,
+  "effort_hours": 32.0,
+  "has_poc": true,
+  "has_rfc": false,
+  "poc_language": "rust",
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "quality_flags": [],
+  "technology_tags": [
+    "rust"
+  ],
+  "original_url": "https://github.com/sharkdp/bat/issues/23",
+  "resurrection_slug": "2026-12-10_sharkdp-bat_23",
+  "comment_posted": false,
+  "comment_status": "forbidden_or_locked",
+  "comment_url": "",
+  "commented_at": "2026-12-10T04:13:53+00:00"
+}

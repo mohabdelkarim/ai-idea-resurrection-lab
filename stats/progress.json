@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-12-08T03:05:48",
-  "total_resurrections": 205,
+  "last_updated": "2026-12-10T04:13:53",
+  "total_resurrections": 206,
   "total_repos_covered": 42,
   "average_impact_score": 6.44,
-  "average_effort_hours": 62.5,
-  "total_with_poc": 142,
+  "average_effort_hours": 62.35,
+  "total_with_poc": 143,
   "total_with_rfc": 183,
   "comment_stats": {
-    "attempted": 129,
+    "attempted": 130,
     "posted": 4,
-    "failed": 125
+    "failed": 126
   },
   "repo_diversity": {
     "top_repeated_repos": [
@@ -72,30 +72,30 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-12-08",
-    "repo": "kubernetes/kubernetes",
-    "issue_number": 121178,
-    "title": "Allow volumeClaimTemplates annotations to be updated",
-    "reactions": 23,
-    "abandoned_date": "2025-06-04T22:16:53Z",
-    "one_line_why": "Kubernetes 1.28 introduced server-side apply for PVCs enabling dynamic annotation updates.",
-    "one_line_summary": "Enable updating annotations in StatefulSet volumeClaimTemplates and propagate them to PVCs.",
-    "impact_score": 6,
-    "effort_hours": 70.0,
+    "date": "2026-12-10",
+    "repo": "sharkdp/bat",
+    "issue_number": 23,
+    "title": "Filter to only include hunks?",
+    "reactions": 8,
+    "abandoned_date": "2020-04-25T12:01:45Z",
+    "one_line_why": "Rust's stable async I/O and improved regex crate enable efficient diff hunk filtering.",
+    "one_line_summary": "Add an option to bat that outputs only the diff hunks, filtering out other lines.",
+    "impact_score": 5,
+    "effort_hours": 32.0,
     "has_poc": true,
-    "has_rfc": true,
-    "poc_language": "go",
+    "has_rfc": false,
+    "poc_language": "rust",
     "poc_validated": true,
     "poc_validation_error": "",
     "quality_flags": [],
     "technology_tags": [
-      "kubernetes"
+      "rust"
     ],
-    "original_url": "https://github.com/kubernetes/kubernetes/issues/121178",
-    "resurrection_slug": "2026-12-08_kubernetes-kubernetes_121178",
+    "original_url": "https://github.com/sharkdp/bat/issues/23",
+    "resurrection_slug": "2026-12-10_sharkdp-bat_23",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-12-08T03:05:48+00:00"
+    "commented_at": "2026-12-10T04:13:53+00:00"
   }
 }
