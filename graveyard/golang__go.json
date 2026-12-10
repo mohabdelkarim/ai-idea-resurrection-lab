@@ -52,6 +52,28 @@
   },
   {
     "repo": "golang/go",
+    "issue_number": 45121,
+    "title": "proposal: x/image/webp: support for WebP Encoding",
+    "body": "Hi there,\n\nCurrently we are able to decode webp images, which is great. But why can't we encode them? \n\nGiven that PSI is such a crucial factor for getting websites to rank, it's important that any server should be able to convert and serve webp images.\n\nI have to jump through hoops at the moment and use the webp executable which is far from ideal.\n\nPlease please add an encoder! \n\nMany many thanks.",
+    "reactions": 271,
+    "created_at": "2021-03-19T07:50:11Z",
+    "updated_at": "2026-12-09T19:28:41Z",
+    "labels": [
+      "Proposal"
+    ],
+    "url": "https://api.github.com/repos/golang/go/issues/45121",
+    "html_url": "https://github.com/golang/go/issues/45121",
+    "author_login": "ainsleyclark",
+    "author_profile": "https://github.com/ainsleyclark",
+    "comments": 52,
+    "state_reason": "not_planned",
+    "closed_at": "2026-12-09T19:28:39Z",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "golang/go",
     "issue_number": 22885,
     "title": "cmd/compile: implement powerpc 32-bit backend (ppc32)",
     "body": "Tracking bug for missing PowerPC 32-bit backend. People interested in this can put a 👍 reaction here so that we can track interest.",
