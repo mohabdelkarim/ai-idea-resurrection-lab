@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-12-11T06:41:48",
-  "total_resurrections": 207,
+  "last_updated": "2026-12-12T06:37:43",
+  "total_resurrections": 208,
   "total_repos_covered": 42,
   "average_impact_score": 6.43,
-  "average_effort_hours": 62.2,
-  "total_with_poc": 143,
-  "total_with_rfc": 184,
+  "average_effort_hours": 62.06,
+  "total_with_poc": 144,
+  "total_with_rfc": 185,
   "comment_stats": {
-    "attempted": 131,
+    "attempted": 132,
     "posted": 4,
-    "failed": 127
+    "failed": 128
   },
   "repo_diversity": {
     "top_repeated_repos": [
@@ -72,33 +72,30 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-12-11",
-    "repo": "microsoft/vscode",
-    "issue_number": 249826,
-    "title": "Add support for Bluetooth for web extensions",
-    "reactions": 70,
-    "abandoned_date": "2025-10-31T22:08:29Z",
-    "one_line_why": "Chrome 119 introduced a stable WebBluetooth permissions model for extensions, enabling this feature.",
-    "one_line_summary": "Add WebBluetooth API support to VS Code web extensions for enhanced peripheral connectivity.",
-    "impact_score": 5,
+    "date": "2026-12-12",
+    "repo": "docker/compose",
+    "issue_number": 10579,
+    "title": "DOCKER_FALLBACK_PLATFORM environment variable",
+    "reactions": 11,
+    "abandoned_date": "2024-11-12T07:46:32Z",
+    "one_line_why": "Docker Desktop\u2019s native Apple Silicon support and enhanced QEMU emulation enable automatic platform fallback.",
+    "one_line_summary": "Add DOCKER_FALLBACK_PLATFORM variable to automatically select alternate image architecture when preferred one is unavailable.",
+    "impact_score": 6,
     "effort_hours": 32.0,
-    "has_poc": false,
+    "has_poc": true,
     "has_rfc": true,
-    "poc_language": "typescript",
-    "poc_validated": false,
-    "poc_validation_error": "/tmp/poc_js_smcfaukx/main.ts:11\n    private device: BluetoothDevice | null = null;\n            ^^^^^^\n\nSyntaxError: Unexpected identifier 'device'\n    at wrapSafe (node:internal/modules/cjs/loader:1861:18)\n    at checkSyntax (node:internal/main/check_syntax:88:3)\n\nNode.js v24.22.3",
-    "quality_flags": [
-      "poc_validation_failed"
-    ],
+    "poc_language": "go",
+    "poc_validated": true,
+    "poc_validation_error": "",
+    "quality_flags": [],
     "technology_tags": [
-      "vscode",
-      "typescript"
+      "docker"
     ],
-    "original_url": "https://github.com/microsoft/vscode/issues/249826",
-    "resurrection_slug": "2026-12-11_microsoft-vscode_249826",
+    "original_url": "https://github.com/docker/compose/issues/10579",
+    "resurrection_slug": "2026-12-12_docker-compose_10579",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-12-11T06:41:48+00:00"
+    "commented_at": "2026-12-12T06:37:43+00:00"
   }
 }
