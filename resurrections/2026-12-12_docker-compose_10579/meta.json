@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-12",
+  "repo": "docker/compose",
+  "issue_number": 10579,
+  "title": "DOCKER_FALLBACK_PLATFORM environment variable",
+  "reactions": 11,
+  "abandoned_date": "2024-11-12T07:46:32Z",
+  "one_line_why": "Docker Desktop\u2019s native Apple Silicon support and enhanced QEMU emulation enable automatic platform fallback.",
+  "one_line_summary": "Add DOCKER_FALLBACK_PLATFORM variable to automatically select alternate image architecture when preferred one is unavailable.",
+  "impact_score": 6,
+  "effort_hours": 32.0,
+  "has_poc": true,
+  "has_rfc": true,
+  "poc_language": "go",
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "quality_flags": [],
+  "technology_tags": [
+    "docker"
+  ],
+  "original_url": "https://github.com/docker/compose/issues/10579",
+  "resurrection_slug": "2026-12-12_docker-compose_10579",
+  "comment_posted": false,
+  "comment_status": "forbidden_or_locked",
+  "comment_url": "",
+  "commented_at": "2026-12-12T06:37:43+00:00"
+}
