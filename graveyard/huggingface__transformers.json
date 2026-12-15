@@ -1,6 +1,28 @@
 [
   {
     "repo": "huggingface/transformers",
+    "issue_number": 7675,
+    "title": "Add FAVOR+ / Performer attention",
+    "body": "# 🌟 FAVOR+ / Performer attention addition\r\n\r\nAre there any plans to add this new attention approximation block to Transformers library?\r\n\r\n## Model description\r\nThe new attention mechanism with linear time and space complexity was introduced in\r\n _Rethinking Attention with Performers_ [[https://arxiv.org/abs/2009.14794](https://arxiv.org/abs/2009.14794)].\r\nAuthors of the paper claim that the new attention mechanism is backward-compatbile with already existing models \r\n> Backwards compatibility with pretrained models is available as a benefit from softmax approximation, via small finetuning (required due to error propagation)\r\n\r\n\r\n<!-- Important information -->\r\n\r\n## Open source status\r\n\r\n* [x] the model implementation is available: it's an original Trax implementation from Google: https://github.com/google-research/google-research/tree/master/performer/fast_self_attention\r\n* [ ] the model weights are available: probably not required as it's a building block for models rather than fully new architecture\r\n* [x] who are the authors: Krzysztof Choromanski, Valerii Likhosherstov, David Dohan, Xingyou Song, Andreea Gane, Tamas Sarlos, Peter Hawkins, Jared Davis, Afroz Mohiuddin, Lukasz Kaiser, David Belanger, Lucy Colwell, Adrian Weller\r\n",
+    "reactions": 111,
+    "created_at": "2020-10-09T11:51:41Z",
+    "updated_at": "2026-12-14T16:58:07Z",
+    "labels": [
+      "New model"
+    ],
+    "url": "https://api.github.com/repos/huggingface/transformers/issues/7675",
+    "html_url": "https://github.com/huggingface/transformers/issues/7675",
+    "author_login": "marrrcin",
+    "author_profile": "https://github.com/marrrcin",
+    "comments": 48,
+    "state_reason": "not_planned",
+    "closed_at": "2026-12-14T16:58:07Z",
+    "already_resurrected": false,
+    "quality_rejected": true,
+    "quality_rejection_reason": "by-design rejected"
+  },
+  {
+    "repo": "huggingface/transformers",
     "issue_number": 12807,
     "title": "Model Request: Blenderbot 2.0",
     "body": "# 🌟 New model addition\r\n\r\n## Model description\r\n\r\nFacebook released Blenderbot 2.0, a chatbot that builds on RAG and Blenderbot 1.0. It can save interactions for later reference and use web search to find information on the web.\r\n\r\nhttps://parl.ai/projects/blenderbot2/\r\n\r\n## Open source status\r\n\r\n* [x] the model implementation is available: in Parl.ai\r\n* [x] the model weights are available: https://parl.ai/docs/zoo.html#wizard-of-internet-models\r\n* [ ] who are the authors: (mention them, if possible by @gh-username)\r\n",
@@ -17,6 +39,29 @@
     "comments": 31,
     "state_reason": "not_planned",
     "closed_at": "2026-10-27T22:12:14Z",
+    "already_resurrected": false,
+    "quality_rejected": true,
+    "quality_rejection_reason": "by-design rejected"
+  },
+  {
+    "repo": "huggingface/transformers",
+    "issue_number": 9526,
+    "title": "Siamese Multi-depth Transformer-based Hierarchical Encoder",
+    "body": "# 🌟 New model addition\r\n\r\n## Model description\r\nRecently Google is published paper titled [\"Beyond 512 Tokens: Siamese Multi-depth Transformer-based Hierarchical Encoder for Long-Form Document Matching\"](https://arxiv.org/abs/2004.12297). And according to paper for long-form document matching SMITH model outperforms the previous state-of-the-art models including hierarchical attention, multi-depth attention-based hierarchical recurrent neural network, and BERT.\r\n\r\nI feel it is will add value to already awesome transformers models collection :slightly_smiling_face:\r\n\r\n<!-- Important information -->\r\n\r\n## Open source status\r\n\r\n* [X] the model implementation is available: https://github.com/google-research/google-research/tree/master/smith\r\n* [X] the model weights are available: [SMITH-WP+SP model checkpoint](http://storage.googleapis.com/gresearch/smith_gwikimatch/smith_wsp_pretrain_ckpt_opensource.zip) and [GWikiMatch data](http://storage.googleapis.com/gresearch/smith_gwikimatch/gwikimatch_open_source.zip)\r\n* [X] who are the authors: https://github.com/yangliuy, https://github.com/eladeban\r\n",
+    "reactions": 19,
+    "created_at": "2021-01-11T21:19:30Z",
+    "updated_at": "2026-12-14T16:38:34Z",
+    "labels": [
+      "New model",
+      "Feature request"
+    ],
+    "url": "https://api.github.com/repos/huggingface/transformers/issues/9526",
+    "html_url": "https://github.com/huggingface/transformers/issues/9526",
+    "author_login": "lalitpagaria",
+    "author_profile": "https://github.com/lalitpagaria",
+    "comments": 5,
+    "state_reason": "not_planned",
+    "closed_at": "2026-12-14T16:38:34Z",
     "already_resurrected": false,
     "quality_rejected": true,
     "quality_rejection_reason": "by-design rejected"
@@ -86,6 +131,29 @@
     "already_resurrected": true,
     "quality_rejected": false,
     "quality_rejection_reason": ""
+  },
+  {
+    "repo": "huggingface/transformers",
+    "issue_number": 7370,
+    "title": "Add new PET Model",
+    "body": "# 🌟 New model addition\r\n\r\n## Model description\r\n\r\nA new article just landed on ArXiv: https://arxiv.org/pdf/2009.07118.pdf\r\nAn implementation will eventually be available at https://github.com/timoschick/pet\r\n\r\nAuthors are @timoschick and Hinrich Schutze.\r\n\r\nI didn't see any pre-trained models linked on the GitHub README, but the model is pretty small and easy to train.\r\n\r\nUpdate: the code is available open source along, and it can presumably use pretrained BERT models(I do not know how this works, bu the GitHub page states that the roberta-large pretrained model can be used). The model also works unsupservised.\r\n\r\n## Open source status\r\n\r\n* [x] the model implementation is available: (give details)\r\n* [x] the model weights are available: (give details)\r\n* [x] who are the authors: (mention them, if possible by @gh-username)\r\n",
+    "reactions": 7,
+    "created_at": "2020-09-24T15:42:28Z",
+    "updated_at": "2026-12-14T17:34:26Z",
+    "labels": [
+      "New model",
+      "Feature request"
+    ],
+    "url": "https://api.github.com/repos/huggingface/transformers/issues/7370",
+    "html_url": "https://github.com/huggingface/transformers/issues/7370",
+    "author_login": "sagarreddypatil",
+    "author_profile": "https://github.com/sagarreddypatil",
+    "comments": 6,
+    "state_reason": "not_planned",
+    "closed_at": "2026-12-14T17:34:25Z",
+    "already_resurrected": false,
+    "quality_rejected": true,
+    "quality_rejection_reason": "by-design rejected"
   },
   {
     "repo": "huggingface/transformers",
