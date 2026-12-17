@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-12-16T06:36:50",
-  "total_resurrections": 210,
+  "last_updated": "2026-12-17T18:30:14",
+  "total_resurrections": 211,
   "total_repos_covered": 42,
   "average_impact_score": 6.43,
-  "average_effort_hours": 61.95,
-  "total_with_poc": 144,
-  "total_with_rfc": 186,
+  "average_effort_hours": 61.81,
+  "total_with_poc": 145,
+  "total_with_rfc": 187,
   "comment_stats": {
-    "attempted": 134,
+    "attempted": 135,
     "posted": 4,
-    "failed": 130
+    "failed": 131
   },
   "repo_diversity": {
     "top_repeated_repos": [
@@ -26,12 +26,12 @@
         "count": 11
       },
       {
-        "repo": "golang/go",
+        "repo": "prometheus/prometheus",
         "count": 11
       },
       {
-        "repo": "prometheus/prometheus",
-        "count": 10
+        "repo": "golang/go",
+        "count": 11
       }
     ]
   },
@@ -72,33 +72,31 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-12-16",
-    "repo": "streamlit/streamlit",
-    "issue_number": 5053,
-    "title": "Defered data for download button",
-    "reactions": 171,
-    "abandoned_date": "2025-11-14T08:41:50Z",
-    "one_line_why": "Python's new asyncio TaskGroup (3.11) allows lightweight background data generation for downloads.",
-    "one_line_summary": "Add support for deferred data loading and streaming in Streamlit's download button.",
+    "date": "2026-12-17",
+    "repo": "prometheus/prometheus",
+    "issue_number": 5655,
+    "title": "Display active alerts on top",
+    "reactions": 20,
+    "abandoned_date": "2021-11-26T23:21:15Z",
+    "one_line_why": "Prometheus UI now uses React 18 and Go templates, enabling dynamic sorting of alerts.",
+    "one_line_summary": "Add a UI feature that automatically moves currently active alerts to the top of the alerts page.",
     "impact_score": 6,
-    "effort_hours": 70.0,
-    "has_poc": false,
+    "effort_hours": 32.0,
+    "has_poc": true,
     "has_rfc": true,
-    "poc_language": "python",
-    "poc_validated": false,
-    "poc_validation_error": "  File \"/tmp/poc_py_g4k2u8am/main.py\", line 1\n    import asyncio\\nimport io\\nimport json\\nimport threading\\nimport time\\nfrom http import HTTPStatus\\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\\nfrom typing import Callable, Awaitable, Union, Generator, AsyncGenerator\\n\\n# Type that represents data that can be returned immediately or lazily\\nDeferredData = Union[bytes, str, io.BytesIO, Callable[[], Union[bytes, io.BytesIO]], Callable[[], Awaitable[Union[bytes, io.BytesIO]]]]\\n\\ncla",
-    "quality_flags": [
-      "poc_validation_failed"
-    ],
+    "poc_language": "go",
+    "poc_validated": true,
+    "poc_validation_error": "",
+    "quality_flags": [],
     "technology_tags": [
-      "async",
-      "python"
+      "ui",
+      "go"
     ],
-    "original_url": "https://github.com/streamlit/streamlit/issues/5053",
-    "resurrection_slug": "2026-12-16_streamlit-streamlit_5053",
+    "original_url": "https://github.com/prometheus/prometheus/issues/5655",
+    "resurrection_slug": "2026-12-17_prometheus-prometheus_5655",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-12-16T06:36:50+00:00"
+    "commented_at": "2026-12-17T18:30:14+00:00"
   }
 }

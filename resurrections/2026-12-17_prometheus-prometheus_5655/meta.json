@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-17",
+  "repo": "prometheus/prometheus",
+  "issue_number": 5655,
+  "title": "Display active alerts on top",
+  "reactions": 20,
+  "abandoned_date": "2021-11-26T23:21:15Z",
+  "one_line_why": "Prometheus UI now uses React 18 and Go templates, enabling dynamic sorting of alerts.",
+  "one_line_summary": "Add a UI feature that automatically moves currently active alerts to the top of the alerts page.",
+  "impact_score": 6,
+  "effort_hours": 32.0,
+  "has_poc": true,
+  "has_rfc": true,
+  "poc_language": "go",
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "quality_flags": [],
+  "technology_tags": [
+    "ui",
+    "go"
+  ],
+  "original_url": "https://github.com/prometheus/prometheus/issues/5655",
+  "resurrection_slug": "2026-12-17_prometheus-prometheus_5655",
+  "comment_posted": false,
+  "comment_status": "forbidden_or_locked",
+  "comment_url": "",
+  "commented_at": "2026-12-17T18:30:14+00:00"
+}
