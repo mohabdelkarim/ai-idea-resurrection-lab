@@ -117,6 +117,28 @@
   },
   {
     "repo": "microsoft/vscode",
+    "issue_number": 304791,
+    "title": "Unwanted new default themes without consent",
+    "body": "<!-- ⚠️⚠️ Do Not Delete This! bug_report_template ⚠️⚠️ -->\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\n<!-- 🕮 Read our guide about submitting issues: https://github.com/microsoft/vscode/wiki/Submitting-Bugs-and-Suggestions -->\n<!-- 🔎 Search existing issues to avoid creating duplicates. -->\n<!-- 🧪 Test using the latest Insiders build to see if your issue has already been fixed: https://code.visualstudio.com/insiders/ -->\n<!-- 💡 Instead of creating your report here, use 'Report Issue' from the 'Help' menu in VS Code to pre-fill useful information. -->\n<!-- 🔧 Launch with `code --disable-extensions` to check. -->\nDoes this issue occur when all extensions are disabled?: Yes/No\n\n<!-- 🪓 If you answered No above, use 'Help: Start Extension Bisect' from Command Palette to try to identify the cause. -->\n<!-- 📣 Issues caused by an extension need to be reported directly to the extension publisher. The 'Help > Report Issue' dialog can assist with this. -->\n- VS Code Version: 1.113.0\n- OS Version: Windows 10\n\nHello VSCode team,\n\nWith version 1.113.0, the default theme “Dark Modern” has replaced the previous colors I was using for many years. I understand that themes evolve, but this update overwrites my familiar theme experience.\n\nI would like to be able to:\n\nKeep my original Dark Modern theme unchanged after updates.\nAvoid new default themes being applied automatically.\n\nCurrently, after the update, the colors and bracket highlighting I was accustomed to are gone, which disrupts my workflow.\n\nRequest:\nPlease provide either:\n\nA way to opt out of default theme changes during updates.\nOr allow users to retain the old Dark Modern theme as an option without it being replaced.\n\nThank you for considering this.",
+    "reactions": 101,
+    "created_at": "2026-03-25T15:25:58Z",
+    "updated_at": "2026-12-17T14:37:10Z",
+    "labels": [
+      "2026-themes"
+    ],
+    "url": "https://api.github.com/repos/microsoft/vscode/issues/304791",
+    "html_url": "https://github.com/microsoft/vscode/issues/304791",
+    "author_login": "anrikun",
+    "author_profile": "https://github.com/anrikun",
+    "comments": 23,
+    "state_reason": "not_planned",
+    "closed_at": "2026-12-17T14:37:10Z",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "microsoft/vscode",
     "issue_number": 106132,
     "title": "Nested snippets",
     "body": "<!-- ⚠️⚠️ Do Not Delete This! feature_request_template ⚠️⚠️ -->\r\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\r\n<!-- Please search existing issues to avoid creating duplicates. -->\r\n\r\n<!-- Describe the feature you'd like. -->\r\nThe ability to add nested snippets would be extremely useful for creating very complex and useful language snippets. Reference\r\n\r\n- https://github.com/microsoft/vscode/issues/101526\r\n- https://github.com/microsoft/vscode/issues/83690",

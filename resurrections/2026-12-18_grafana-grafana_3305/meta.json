@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-18",
+  "repo": "grafana/grafana",
+  "issue_number": 3305,
+  "title": "Generic HTTP CSV / TSV datasource plugin",
+  "reactions": 44,
+  "abandoned_date": "2024-02-20T01:46:21Z",
+  "one_line_why": "Grafana\u2019s plugin SDK v0.2 and Go modules enable easier plugin development.",
+  "one_line_summary": "Add a generic HTTP CSV/TSV datasource plugin to Grafana for flexible time\u2011series ingestion.",
+  "impact_score": 8,
+  "effort_hours": 70.0,
+  "has_poc": true,
+  "has_rfc": true,
+  "poc_language": "go",
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "quality_flags": [],
+  "technology_tags": [
+    "go"
+  ],
+  "original_url": "https://github.com/grafana/grafana/issues/3305",
+  "resurrection_slug": "2026-12-18_grafana-grafana_3305",
+  "comment_posted": false,
+  "comment_status": "forbidden_or_locked",
+  "comment_url": "",
+  "commented_at": "2026-12-18T18:15:50+00:00"
+}

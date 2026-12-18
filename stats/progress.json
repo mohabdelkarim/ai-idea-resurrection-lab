@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-12-17T18:30:14",
-  "total_resurrections": 211,
+  "last_updated": "2026-12-18T18:15:50",
+  "total_resurrections": 212,
   "total_repos_covered": 42,
-  "average_impact_score": 6.43,
-  "average_effort_hours": 61.81,
-  "total_with_poc": 145,
-  "total_with_rfc": 187,
+  "average_impact_score": 6.44,
+  "average_effort_hours": 61.85,
+  "total_with_poc": 146,
+  "total_with_rfc": 188,
   "comment_stats": {
-    "attempted": 135,
+    "attempted": 136,
     "posted": 4,
-    "failed": 131
+    "failed": 132
   },
   "repo_diversity": {
     "top_repeated_repos": [
@@ -72,16 +72,16 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-12-17",
-    "repo": "prometheus/prometheus",
-    "issue_number": 5655,
-    "title": "Display active alerts on top",
-    "reactions": 20,
-    "abandoned_date": "2021-11-26T23:21:15Z",
-    "one_line_why": "Prometheus UI now uses React 18 and Go templates, enabling dynamic sorting of alerts.",
-    "one_line_summary": "Add a UI feature that automatically moves currently active alerts to the top of the alerts page.",
-    "impact_score": 6,
-    "effort_hours": 32.0,
+    "date": "2026-12-18",
+    "repo": "grafana/grafana",
+    "issue_number": 3305,
+    "title": "Generic HTTP CSV / TSV datasource plugin",
+    "reactions": 44,
+    "abandoned_date": "2024-02-20T01:46:21Z",
+    "one_line_why": "Grafana\u2019s plugin SDK v0.2 and Go modules enable easier plugin development.",
+    "one_line_summary": "Add a generic HTTP CSV/TSV datasource plugin to Grafana for flexible time\u2011series ingestion.",
+    "impact_score": 8,
+    "effort_hours": 70.0,
     "has_poc": true,
     "has_rfc": true,
     "poc_language": "go",
@@ -89,14 +89,13 @@
     "poc_validation_error": "",
     "quality_flags": [],
     "technology_tags": [
-      "ui",
       "go"
     ],
-    "original_url": "https://github.com/prometheus/prometheus/issues/5655",
-    "resurrection_slug": "2026-12-17_prometheus-prometheus_5655",
+    "original_url": "https://github.com/grafana/grafana/issues/3305",
+    "resurrection_slug": "2026-12-18_grafana-grafana_3305",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-12-17T18:30:14+00:00"
+    "commented_at": "2026-12-18T18:15:50+00:00"
   }
 }
