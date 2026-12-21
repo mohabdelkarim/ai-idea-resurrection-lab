@@ -1,15 +1,15 @@
 {
-  "last_updated": "2026-12-18T18:15:50",
-  "total_resurrections": 212,
+  "last_updated": "2026-12-21T21:45:22",
+  "total_resurrections": 213,
   "total_repos_covered": 42,
   "average_impact_score": 6.44,
-  "average_effort_hours": 61.85,
+  "average_effort_hours": 61.71,
   "total_with_poc": 146,
-  "total_with_rfc": 188,
+  "total_with_rfc": 189,
   "comment_stats": {
-    "attempted": 136,
+    "attempted": 137,
     "posted": 4,
-    "failed": 132
+    "failed": 133
   },
   "repo_diversity": {
     "top_repeated_repos": [
@@ -30,7 +30,7 @@
         "count": 11
       },
       {
-        "repo": "golang/go",
+        "repo": "open-webui/open-webui",
         "count": 11
       }
     ]
@@ -72,30 +72,34 @@
     }
   ],
   "last_resurrection": {
-    "date": "2026-12-18",
-    "repo": "grafana/grafana",
-    "issue_number": 3305,
-    "title": "Generic HTTP CSV / TSV datasource plugin",
-    "reactions": 44,
-    "abandoned_date": "2024-02-20T01:46:21Z",
-    "one_line_why": "Grafana\u2019s plugin SDK v0.2 and Go modules enable easier plugin development.",
-    "one_line_summary": "Add a generic HTTP CSV/TSV datasource plugin to Grafana for flexible time\u2011series ingestion.",
-    "impact_score": 8,
-    "effort_hours": 70.0,
-    "has_poc": true,
+    "date": "2026-12-21",
+    "repo": "open-webui/open-webui",
+    "issue_number": 715,
+    "title": "feat: Improvments to Collections RAG",
+    "reactions": 24,
+    "abandoned_date": "2025-07-23T01:24:32Z",
+    "one_line_why": "LangChain 0.2 introduced multi\u2011tenant support, simplifying per\u2011user collection handling in Open WebUI.",
+    "one_line_summary": "Add user-specific collection management to Open WebUI, enabling personal and group RAG document sets.",
+    "impact_score": 6,
+    "effort_hours": 32.0,
+    "has_poc": false,
     "has_rfc": true,
-    "poc_language": "go",
-    "poc_validated": true,
-    "poc_validation_error": "",
-    "quality_flags": [],
-    "technology_tags": [
-      "go"
+    "poc_language": "typescript",
+    "poc_validated": false,
+    "poc_validation_error": "/tmp/poc_js_jyoylc4y/main.ts:4\ninterface Document {\n          ^^^^^^^^\n\nSyntaxError: Unexpected identifier 'Document'\n    at wrapSafe (node:internal/modules/cjs/loader:1873:18)\n    at checkSyntax (node:internal/main/check_syntax:88:3)\n\nNode.js v24.24.0",
+    "quality_flags": [
+      "poc_validation_failed"
     ],
-    "original_url": "https://github.com/grafana/grafana/issues/3305",
-    "resurrection_slug": "2026-12-18_grafana-grafana_3305",
+    "technology_tags": [
+      "rag",
+      "typescript",
+      "langchain"
+    ],
+    "original_url": "https://github.com/open-webui/open-webui/issues/715",
+    "resurrection_slug": "2026-12-21_open-webui-open-webui_715",
     "comment_posted": false,
     "comment_status": "forbidden_or_locked",
     "comment_url": "",
-    "commented_at": "2026-12-18T18:15:50+00:00"
+    "commented_at": "2026-12-21T21:45:22+00:00"
   }
 }
