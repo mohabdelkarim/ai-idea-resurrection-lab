@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-21",
+  "repo": "open-webui/open-webui",
+  "issue_number": 715,
+  "title": "feat: Improvments to Collections RAG",
+  "reactions": 24,
+  "abandoned_date": "2025-07-23T01:24:32Z",
+  "one_line_why": "LangChain 0.2 introduced multi\u2011tenant support, simplifying per\u2011user collection handling in Open WebUI.",
+  "one_line_summary": "Add user-specific collection management to Open WebUI, enabling personal and group RAG document sets.",
+  "impact_score": 6,
+  "effort_hours": 32.0,
+  "has_poc": false,
+  "has_rfc": true,
+  "poc_language": "typescript",
+  "poc_validated": false,
+  "poc_validation_error": "/tmp/poc_js_jyoylc4y/main.ts:4\ninterface Document {\n          ^^^^^^^^\n\nSyntaxError: Unexpected identifier 'Document'\n    at wrapSafe (node:internal/modules/cjs/loader:1873:18)\n    at checkSyntax (node:internal/main/check_syntax:88:3)\n\nNode.js v24.24.0",
+  "quality_flags": [
+    "poc_validation_failed"
+  ],
+  "technology_tags": [
+    "rag",
+    "typescript",
+    "langchain"
+  ],
+  "original_url": "https://github.com/open-webui/open-webui/issues/715",
+  "resurrection_slug": "2026-12-21_open-webui-open-webui_715",
+  "comment_posted": false,
+  "comment_status": "forbidden_or_locked",
+  "comment_url": "",
+  "commented_at": "2026-12-21T21:45:22+00:00"
+}
