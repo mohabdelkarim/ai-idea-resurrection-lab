@@ -24,6 +24,7 @@
   "commented_at": "2026-07-10T17:44:39+00:00",
   "upstream": {
     "state": "closed",
+    "created_at": "2019-10-17T04:21:37Z",
     "reason": "completed",
     "closed_at": "2026-04-10T08:49:49Z",
     "fixed_by": "https://github.com/streamlit/streamlit/pull/14553"

@@ -28,6 +28,7 @@
   "commented_at": "2026-10-28T18:56:19+00:00",
   "upstream": {
     "state": "closed",
+    "created_at": "2019-12-18T17:40:07Z",
     "reason": "completed",
     "closed_at": "2026-04-10T08:49:50Z",
     "fixed_by": "https://github.com/streamlit/streamlit/commit/1ee6c5d12a0b0ca8d7ade2640d1ab0607c7f7cc3"

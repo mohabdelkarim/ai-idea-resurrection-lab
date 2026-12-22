@@ -26,6 +26,7 @@
   "commented_at": "2026-09-01T17:26:24+00:00",
   "upstream": {
     "state": "closed",
+    "created_at": "2025-01-24T13:13:51Z",
     "reason": "completed",
     "closed_at": "2025-02-26T10:33:16Z",
     "fixed_by": "https://github.com/withastro/astro/pull/13278"

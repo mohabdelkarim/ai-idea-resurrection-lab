@@ -19,6 +19,7 @@
   "original_url": "https://github.com/psf/requests/issues/2766",
   "upstream": {
     "state": "closed",
+    "created_at": "2015-09-10T13:44:25Z",
     "reason": "completed",
     "closed_at": "2024-05-19T18:38:20Z",
     "fixed_by": ""

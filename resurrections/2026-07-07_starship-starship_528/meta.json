@@ -25,6 +25,7 @@
   "commented_at": "2026-07-07T15:47:17+00:00",
   "upstream": {
     "state": "closed",
+    "created_at": "2019-10-13T02:21:50Z",
     "reason": "completed",
     "closed_at": "2024-06-28T21:40:36Z",
     "fixed_by": "https://github.com/starship/starship/pull/6017"

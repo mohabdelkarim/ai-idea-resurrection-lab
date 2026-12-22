@@ -20,6 +20,7 @@
   "original_url": "https://github.com/gradio-app/gradio/issues/631",
   "upstream": {
     "state": "closed",
+    "created_at": "2022-02-16T09:59:23Z",
     "reason": "completed",
     "closed_at": "2025-01-29T20:10:16Z",
     "fixed_by": "https://github.com/gradio-app/gradio/pull/10420"

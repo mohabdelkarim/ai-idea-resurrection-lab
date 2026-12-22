@@ -27,6 +27,7 @@
   "commented_at": "2026-10-15T17:54:46+00:00",
   "upstream": {
     "state": "closed",
+    "created_at": "2017-11-08T19:41:11Z",
     "reason": "completed",
     "closed_at": "2025-03-07T10:33:05Z",
     "fixed_by": "https://github.com/prometheus/prometheus/pull/16073"
