@@ -394,17 +394,19 @@ def _normalize_tags(tags: Any) -> list[str]:
     return normalized[:6]
 
 
+_RFC_SECTIONS = ("Summary", "Motivation", "Detailed Design", "Drawbacks", "Alternatives", "Unresolved Questions")
+
+
+def _format_rfc(text: str) -> str:
+    """Turn section titles into headings, however the model marked them up."""
+    for section in _RFC_SECTIONS:
+        pattern = rf"^[ \t]*(?:#+[ \t]*)?(?:\*\*)?(?:\d+\.[ \t]*)?{section}(?:\*\*)?:?[ \t]*$"
+        text = re.sub(pattern, f"\n## {section}\n", text, flags=re.IGNORECASE | re.MULTILINE)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
 def _rfc_has_required_sections(text: str) -> bool:
-    required = [
-        "Summary",
-        "Motivation",
-        "Detailed Design",
-        "Drawbacks",
-        "Alternatives",
-        "Unresolved Questions",
-    ]
-    lowered = text.lower()
-    return all(section.lower() in lowered for section in required)
+    return all(f"## {section}" in text for section in _RFC_SECTIONS)
 
 
 def _sanitize_raw_json(raw: str) -> str:
@@ -907,10 +909,15 @@ def _triage(client: Groq, issue: dict[str, Any], sources: list[Source]) -> bool:
     return verdict.get("demo") is True
 
 
-def _review(client: Groq, metadata: dict[str, Any], sources: list[Source], issue_id: Any) -> list[str]:
+def _analysis_draft(metadata: dict[str, Any]) -> str:
     draft = {field: metadata.get(field, "") for field in _PROSE_FIELDS}
     draft["evidence"] = [{"claim": e["claim"], "quote": e["quote"]} for e in metadata["evidence"]]
-    prompt = f"SOURCES\n\n{render_sources(sources)}\n\nDRAFT\n\n{json.dumps(draft, ensure_ascii=False, indent=1)}"
+    return json.dumps(draft, ensure_ascii=False, indent=1)
+
+
+def _review(client: Groq, draft: str, sources: list[Source], issue_id: Any) -> list[str]:
+    """Return the problems a separate reading finds; an empty list means publishable."""
+    prompt = f"SOURCES\n\n{render_sources(sources)}\n\nDRAFT\n\n{draft}"
     verdict = _call_api(client, _SYSTEM_REVIEW, prompt, MAX_TOKENS_REVIEW, f"#{issue_id} review")
     problems = verdict.get("problems")
     if not isinstance(problems, list):
@@ -940,7 +947,7 @@ def _generate_metadata(client: Groq, issue: dict[str, Any], sources: list[Source
         delivered = _DELIVERED.search(" ".join(str(metadata.get(f, "")) for f in _PROSE_FIELDS))
         if delivered:
             raise AnalysisRejected(f"draft says the feature exists: '{delivered.group(0)}'")
-        errors = errors or _review(client, metadata, sources, issue_id)
+        errors = errors or _review(client, _analysis_draft(metadata), sources, issue_id)
         if not errors:
             return metadata
         LOGGER.warning("[Analyzer #%s] Rejected draft: %s", issue_id, "; ".join(errors))
@@ -978,7 +985,7 @@ def _generate_rfc(client: Groq, issue: dict[str, Any], metadata: dict[str, Any],
     """Return a complete, grounded RFC, or an empty string."""
     issue_id = issue.get("issue_number", "?")
     raw = _call_api(client, _SYSTEM_RFC, _build_rfc_prompt(issue, metadata), MAX_TOKENS_RFC, f"#{issue_id} rfc")
-    text = str(raw.get("rfc_content", "")).strip()
+    text = _format_rfc(str(raw.get("rfc_content", "")))
     invented = ungrounded_terms(text, sources)
     if invented:
         LOGGER.warning("[Analyzer #%s] RFC dropped, ungrounded: %s", issue_id, ", ".join(invented))
@@ -986,6 +993,11 @@ def _generate_rfc(client: Groq, issue: dict[str, Any], metadata: dict[str, Any],
         return ""
     if len(text) < MIN_RFC_LENGTH or not _rfc_has_required_sections(text) or "to be defined." in text.lower():
         metadata["quality_flags"].append("rfc_incomplete")
+        return ""
+    problems = _review(client, text, sources, issue_id)
+    if problems:
+        LOGGER.warning("[Analyzer #%s] RFC dropped after review: %s", issue_id, "; ".join(problems))
+        metadata["quality_flags"].append("rfc_failed_review")
         return ""
     return text
 

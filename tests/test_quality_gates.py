@@ -21,8 +21,10 @@ from analyzer import (  # noqa: E402
     _fails_post_analysis_quality,
     _has_generic_filler,
     _is_by_design_rejected,
+    _format_rfc,
     _generate_metadata,
     _normalize_tags,
+    _rfc_has_required_sections,
     _sanitize_raw_json,
     _triage,
     validate_analysis,
@@ -344,3 +346,11 @@ def test_draft_is_published_only_after_a_clean_review(monkeypatch: pytest.Monkey
     reviews = [["bad"]] * 3
     with pytest.raises(AnalysisRejected):
         _generate_metadata(None, issue, OPEN_WEBUI, 6)
+
+
+def test_rfc_titles_become_headings() -> None:
+    raw = "Summary\nText\n\n**Motivation**\nText\n3. Detailed Design\nx\n## Drawbacks\nx\nAlternatives:\nx\nUnresolved Questions\nx"
+    text = _format_rfc(raw)
+    assert _rfc_has_required_sections(text)
+    assert text.startswith("## Summary\n\nText")
+    assert not _rfc_has_required_sections(_format_rfc("Summary\nonly"))
