@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/vercel/next.js/issues/39375) on 2025-10-21.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Nextjs fails to detect ESM modules correctly when using exports in package.json
 
 > Next.js fails to detect ESM modules correctly when using 'exports' in package.json, causing build failures.

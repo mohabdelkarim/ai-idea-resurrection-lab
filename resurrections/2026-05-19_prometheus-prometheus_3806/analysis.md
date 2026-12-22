@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/prometheus/prometheus/issues/3806) on 2025-09-25.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Proposal for improving rate/increase 
 
 > Improve rate() and increase() functions in Prometheus to provide more accurate and flexible calculations.

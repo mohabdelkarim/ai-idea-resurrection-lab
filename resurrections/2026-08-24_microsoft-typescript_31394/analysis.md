@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/31394) on 2024-03-06.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add a new `type Awaitable<T> = T | PromiseLike<T>`
 
 > Introduce a global Awaitable<T> alias to simplify typing of synchronous or promise-returning values.

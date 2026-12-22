@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/hashicorp/terraform/issues/21966) on 2023-03-24.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: `terraform show <plan>` "Backend reinitialization required" within subfolder
 
 > Allow `terraform show` to work in subfolders without requiring backend reinitialization.

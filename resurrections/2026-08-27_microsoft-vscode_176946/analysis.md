@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/vscode/issues/176946) on 2023-12-07.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Exclude files or directories from editor.formatOnSave
 
 > VSCode should allow users to exclude specific files or directories from the editor.formatOnSave operation.

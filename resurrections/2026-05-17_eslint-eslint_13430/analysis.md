@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/eslint/eslint/issues/13430) on 2025-06-05.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Rule Proposal: prefer-optional-chaining
 
 > Propose a new ESLint rule to suggest using optional chaining instead of verbose null checks.

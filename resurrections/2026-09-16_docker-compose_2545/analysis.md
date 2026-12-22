@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/2545) on 2023-05-04.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Proposal: support for args_file
 
 > Docker Compose should support an args_file option to load build arguments from external files.

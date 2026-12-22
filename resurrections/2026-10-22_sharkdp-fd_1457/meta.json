@@ -26,5 +26,12 @@
   "comment_posted": false,
   "comment_status": "forbidden_or_locked",
   "comment_url": "",
-  "commented_at": "2026-10-22T18:11:33+00:00"
+  "commented_at": "2026-10-22T18:11:33+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2024-04-29T02:33:04Z",
+    "fixed_by": "https://github.com/sharkdp/fd/pull/1540"
+  },
+  "pipeline_version": 1
 }

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/Comfy-Org/ComfyUI/issues/11285) on 2026-02-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Please support Z-Image-Turbo-Fun-Controlnet-Union-2.0
 
 > Support Z-Image-Turbo-Fun-Controlnet-Union-2.0 model for control and inpainting in ComfyUI.

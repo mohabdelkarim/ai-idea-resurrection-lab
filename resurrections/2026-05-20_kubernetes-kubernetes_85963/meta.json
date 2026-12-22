@@ -17,5 +17,12 @@
     "security",
     "policy"
   ],
-  "original_url": "https://github.com/kubernetes/kubernetes/issues/85963"
+  "original_url": "https://github.com/kubernetes/kubernetes/issues/85963",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2020-10-14T13:31:20Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/psf/requests/issues/1198) on 2014-10-11.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: max-retries-exceeded exceptions are confusing
 
 > Improve max-retries-exceeded exceptions for clarity and usability.

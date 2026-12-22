@@ -18,5 +18,15 @@
     "transformers",
     "pytorch"
   ],
-  "original_url": "https://github.com/Comfy-Org/ComfyUI/issues/9173"
+  "original_url": "https://github.com/Comfy-Org/ComfyUI/issues/9173",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-08-05T06:39:02Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

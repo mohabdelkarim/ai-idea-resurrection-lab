@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/8436) on 2025-10-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: umd module compiler option doesn't have a fallback for global namespace.
 
 > TypeScript's UMD module compiler option lacks a fallback for the global namespace, causing issues for library developers.

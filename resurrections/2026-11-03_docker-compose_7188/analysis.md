@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/7188) on 2025-04-16.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Port conflict with multiple "host:<port range>:port" services
 
 > Docker Compose should automatically resolve overlapping host port ranges to prevent container startup failures.

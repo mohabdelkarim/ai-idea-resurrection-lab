@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/15300) on 2022-11-18.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Index signature is missing in type (only on interfaces, not on type alias)
 
 > Enhance TypeScript to allow index signatures on interfaces for better type compatibility.

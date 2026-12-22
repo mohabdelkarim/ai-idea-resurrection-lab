@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/withastro/astro/issues/4432) on 2023-11-21.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Supporting CSS-in-JS
 
 > Astro should provide native support for popular CSS-in-JS libraries.

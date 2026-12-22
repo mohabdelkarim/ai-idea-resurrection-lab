@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/eslint/eslint/issues/19978) on 2025-10-04.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Change Request: Show a reminder when errors are suppressed
 
 > ESLint should optionally show reminders when errors are suppressed to improve visibility of tech debt.

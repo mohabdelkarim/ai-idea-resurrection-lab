@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/1293) on 2025-02-16.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: feat: better RAG
 
 > Generalize the Documents tab to support multiple data sources, including folders, APIs, and databases.

@@ -17,5 +17,12 @@
     "zoxide",
     "file manager"
   ],
-  "original_url": "https://github.com/ajeetdsouza/zoxide/issues/283"
+  "original_url": "https://github.com/ajeetdsouza/zoxide/issues/283",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2022-04-25T03:06:54Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

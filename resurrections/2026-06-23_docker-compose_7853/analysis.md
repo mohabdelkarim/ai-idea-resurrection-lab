@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/7853) on 2024-11-08.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Please expose current user and group ID as new variables for use inside docker-compose.yml
 
 > Expose current user and group ID as variables in docker-compose.yml for convenient container user management.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/2751) on 2026-03-03 by [this change](https://github.com/sharkdp/bat/pull/3597).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: wrapping by word would be awesome
 
 > Add a word‑aware wrapping mode to bat to prevent splitting words across lines.

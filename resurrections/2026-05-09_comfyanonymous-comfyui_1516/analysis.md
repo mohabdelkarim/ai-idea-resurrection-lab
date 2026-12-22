@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/Comfy-Org/ComfyUI/issues/1516) on 2026-02-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: [Feature Request] : Support for Würstchen
 
 > ComfyUI currently lacks support for the Würstchen AI model, a fast and efficient model for various tasks.

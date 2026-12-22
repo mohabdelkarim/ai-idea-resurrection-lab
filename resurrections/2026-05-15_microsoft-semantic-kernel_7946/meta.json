@@ -18,5 +18,15 @@
     "semantic kernel",
     "ai connector"
   ],
-  "original_url": "https://github.com/microsoft/semantic-kernel/issues/7946"
+  "original_url": "https://github.com/microsoft/semantic-kernel/issues/7946",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-04-29T03:08:52Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

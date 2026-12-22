@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/remix-run/remix/issues/4822) on 2025-01-22.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: hydration error when there is a chrome extension that modifies DOM
 
 > Remix hydration fails when Chrome extensions modify the DOM, causing style issues.

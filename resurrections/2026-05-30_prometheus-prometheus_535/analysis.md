@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/prometheus/prometheus/issues/535) on 2020-11-26.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Add mechanism to perform bulk imports
 
 > Prometheus currently lacks a native mechanism for bulk importing data, relying on workarounds.

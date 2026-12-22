@@ -16,5 +16,12 @@
     "pager",
     "rust"
   ],
-  "original_url": "https://github.com/BurntSushi/ripgrep/issues/86"
+  "original_url": "https://github.com/BurntSushi/ripgrep/issues/86",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2023-11-26T19:08:54Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

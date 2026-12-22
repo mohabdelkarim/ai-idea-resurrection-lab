@@ -16,5 +16,12 @@
     "sync",
     "atomic"
   ],
-  "original_url": "https://github.com/golang/go/issues/47657"
+  "original_url": "https://github.com/golang/go/issues/47657",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-01-01T02:33:24Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

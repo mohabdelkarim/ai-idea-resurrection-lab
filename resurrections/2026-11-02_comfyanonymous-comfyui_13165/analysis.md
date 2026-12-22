@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/Comfy-Org/ComfyUI/issues/13165) on 2026-05-20.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: After update today when i run comfyui i got always this error " A required resource failed to load. Please reload the page"!?
 
 > The update introduced a resource loading failure that prevents ComfyUI from starting properly.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/vscode/issues/249826) on 2025-08-03.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add support for Bluetooth for web extensions
 
 > Add WebBluetooth API support to VS Code web extensions for enhanced peripheral connectivity.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/expressjs/express/issues/5275) on 2026-01-17.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Unable to create Partitioned cookie
 
 > Express.js does not support setting Partitioned cookies, a new attribute required for Privacy Sandbox compliance.

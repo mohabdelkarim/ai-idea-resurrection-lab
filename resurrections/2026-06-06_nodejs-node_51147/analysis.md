@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/nodejs/node/issues/51147) on 2025-05-28.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: `--env-file` support in `NODE_OPTIONS`
 
 > Support --env-file in NODE_OPTIONS for centralized env file management.

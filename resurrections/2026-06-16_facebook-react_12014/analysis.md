@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/12014) on 2019-10-02.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Have Fragments support dangerouslySetInnerHTML
 
 > Enable dangerouslySetInnerHTML on React Fragments for flexible HTML injection.

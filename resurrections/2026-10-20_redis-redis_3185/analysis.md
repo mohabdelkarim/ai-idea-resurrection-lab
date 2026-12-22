@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/redis/redis/issues/3185) on 2020-08-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Replace "master" and "slave" terms in Redis
 
 > Redis should replace the terms “master” and “slave” with neutral alternatives across the codebase.

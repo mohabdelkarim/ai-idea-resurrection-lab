@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/nodejs/node/issues/40054) on 2023-05-07.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add utility to synchronously inspect promise state
 
 > Add a utility method to synchronously inspect the state of a promise in Node.js.

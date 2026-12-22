@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/nodejs/node/issues/34388) on 2023-04-11.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add experimental support for io_uring
 
 > Add experimental io_uring support to Node.js for improved network I/O and file system performance.

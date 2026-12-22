@@ -16,5 +16,15 @@
     "cookies",
     "privacy-sandbox"
   ],
-  "original_url": "https://github.com/expressjs/express/issues/5275"
+  "original_url": "https://github.com/expressjs/express/issues/5275",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2026-01-17T04:07:17Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

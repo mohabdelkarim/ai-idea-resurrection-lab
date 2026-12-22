@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/kubernetes/kubernetes/issues/484) on 2024-04-28.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Service scale-to-zero (fka "Socket activation")
 
 > Implement socket activation to enable scaling pods to zero, reducing memory usage and improving resource efficiency.

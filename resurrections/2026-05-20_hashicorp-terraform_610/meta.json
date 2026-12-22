@@ -16,5 +16,12 @@
     "provisioners",
     "variables"
   ],
-  "original_url": "https://github.com/hashicorp/terraform/issues/610"
+  "original_url": "https://github.com/hashicorp/terraform/issues/610",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-08-30T00:52:59Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

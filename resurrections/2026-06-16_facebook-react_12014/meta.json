@@ -16,5 +16,15 @@
     "typescript",
     "ssr"
   ],
-  "original_url": "https://github.com/facebook/react/issues/12014"
+  "original_url": "https://github.com/facebook/react/issues/12014",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2019-10-02T15:58:43Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

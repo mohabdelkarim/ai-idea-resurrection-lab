@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/2057) on 2024-12-01 by [this change](https://github.com/sharkdp/bat/pull/3126).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: output shell completion script by `bat --completion <shell>` command
 
 > bat can now generate shell completion scripts via a dedicated --completion option.

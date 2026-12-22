@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/prometheus/prometheus/issues/5655) on 2020-05-04.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Display active alerts on top
 
 > Add a UI feature that automatically moves currently active alerts to the top of the alerts page.

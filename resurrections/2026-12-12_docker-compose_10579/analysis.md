@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/10579) on 2024-11-08.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: DOCKER_FALLBACK_PLATFORM environment variable
 
 > Add DOCKER_FALLBACK_PLATFORM variable to automatically select alternate image architecture when preferred one is unavailable.

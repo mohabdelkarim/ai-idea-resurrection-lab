@@ -17,5 +17,12 @@
     "regex",
     "string validation"
   ],
-  "original_url": "https://github.com/microsoft/TypeScript/issues/6579"
+  "original_url": "https://github.com/microsoft/TypeScript/issues/6579",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2020-10-19T15:11:38Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

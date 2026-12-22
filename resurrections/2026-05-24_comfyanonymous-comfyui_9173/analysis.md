@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/Comfy-Org/ComfyUI/issues/9173) on 2025-08-05.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Qwen-image support
 
 > ComfyUI currently lacks support for Qwen-image, a feature that could enhance its AI image processing capabilities.

@@ -17,5 +17,12 @@
     "io_uring",
     "linux"
   ],
-  "original_url": "https://github.com/nodejs/node/issues/34388"
+  "original_url": "https://github.com/nodejs/node/issues/34388",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2023-04-11T10:21:58Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

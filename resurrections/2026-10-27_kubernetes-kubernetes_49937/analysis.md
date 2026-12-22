@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/kubernetes/kubernetes/issues/49937) on 2025-06-27.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Support httpHead for pod livenessProbe
 
 > Add support for HTTP HEAD method in Kubernetes pod liveness probe configuration.

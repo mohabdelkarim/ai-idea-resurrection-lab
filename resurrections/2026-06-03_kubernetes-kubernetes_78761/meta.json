@@ -16,5 +16,12 @@
     "hpa",
     "autoscaling"
   ],
-  "original_url": "https://github.com/kubernetes/kubernetes/issues/78761"
+  "original_url": "https://github.com/kubernetes/kubernetes/issues/78761",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-10-16T18:32:39Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

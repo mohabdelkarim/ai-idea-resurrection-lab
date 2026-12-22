@@ -16,5 +16,12 @@
     "github-graphql",
     "pagination"
   ],
-  "original_url": "https://github.com/cli/cli/issues/5368"
+  "original_url": "https://github.com/cli/cli/issues/5368",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2024-03-08T12:40:07Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

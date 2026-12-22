@@ -16,5 +16,12 @@
     "scale-to-zero",
     "socket-activation"
   ],
-  "original_url": "https://github.com/kubernetes/kubernetes/issues/484"
+  "original_url": "https://github.com/kubernetes/kubernetes/issues/484",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2024-04-28T22:50:51Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

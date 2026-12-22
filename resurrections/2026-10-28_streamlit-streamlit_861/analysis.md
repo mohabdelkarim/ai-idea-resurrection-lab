@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/861) on 2026-04-10 by [this change](https://github.com/streamlit/streamlit/commit/1ee6c5d12a0b0ca8d7ade2640d1ab0607c7f7cc3).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Ability to write cookies
 
 > Streamlit should provide built‑in cookie management to persist user authentication across sessions.

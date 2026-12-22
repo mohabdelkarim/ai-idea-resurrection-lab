@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/ohmyzsh/ohmyzsh/issues/6330) on 2019-04-07.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add zsh-docker-aliases to the plugins
 
 > Add the zsh-docker-aliases plugin to Oh My Zsh for convenient Docker command shortcuts.

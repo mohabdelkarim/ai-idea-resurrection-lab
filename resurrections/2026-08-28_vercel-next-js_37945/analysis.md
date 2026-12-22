@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/vercel/next.js/issues/37945) on 2026-01-01.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: ISR fails to serve 404 pages once the page gets deleted if experimental isr memory cache size is set to 0
 
 > ISR memory cache disabled leads to stale pages instead of 404 after deletion.

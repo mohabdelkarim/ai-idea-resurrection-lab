@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/expressjs/express/issues/3197) on 2017-09-28 by [this change](https://github.com/expressjs/express/commit/86f5df00ed921a9e3effdc2e08c038e592a3209b).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: express.static - add support for cache-control: immutable
 
 > Add an immutable cache-control option to express.static for versioned static assets.

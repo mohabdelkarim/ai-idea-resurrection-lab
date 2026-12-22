@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/rust-lang/rust/issues/40552) on 2023-06-16.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Enable --remap-path-prefix for absolute paths by default
 
 > Add a rustc flag that remaps absolute source paths to relative crate‑based paths by default.

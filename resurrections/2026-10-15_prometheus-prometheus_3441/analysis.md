@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/prometheus/prometheus/issues/3441) on 2025-03-07 by [this change](https://github.com/prometheus/prometheus/pull/16073).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Prometheus docker container shouldn't run as user nobody
 
 > Allow the Prometheus Docker image to run with a configurable non‑root user ID.

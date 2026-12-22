@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/727) on 2025-06-14 by [this change](https://github.com/streamlit/streamlit/pull/11349).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Top navigation bar for multipage apps
 
 > Streamlit should provide a top navigation bar widget for multipage applications.

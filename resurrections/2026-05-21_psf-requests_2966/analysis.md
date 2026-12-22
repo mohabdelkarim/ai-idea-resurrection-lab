@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/psf/requests/issues/2966) on 2024-05-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Consider using system trust stores by default in 3.0.0.
 
 > Use system trust stores by default in requests library for improved security and compliance.

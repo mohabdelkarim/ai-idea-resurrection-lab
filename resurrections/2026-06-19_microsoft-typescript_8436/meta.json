@@ -16,5 +16,15 @@
     "umd",
     "module-system"
   ],
-  "original_url": "https://github.com/microsoft/TypeScript/issues/8436"
+  "original_url": "https://github.com/microsoft/TypeScript/issues/8436",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-10-23T16:46:55Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

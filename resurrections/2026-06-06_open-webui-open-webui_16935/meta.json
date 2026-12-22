@@ -16,5 +16,15 @@
     "typescript",
     "image-generation"
   ],
-  "original_url": "https://github.com/open-webui/open-webui/issues/16935"
+  "original_url": "https://github.com/open-webui/open-webui/issues/16935",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-11-06T06:40:37Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error TS1005: '}' expected.",
+  "poc_check_version": 2
 }

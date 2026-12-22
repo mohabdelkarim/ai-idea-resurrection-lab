@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ggml-org/llama.cpp/issues/16331) on 2026-03-04.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Feature Request: DeepSeek V3.2-Exp support
 
 > This feature request is to add support for DeepSeek V3.2-Exp in llama.cpp for enhanced AI model capabilities.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ansible/ansible/issues/24215) on 2025-01-22.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Increase verbosity on a per task basis
 
 > Increase verbosity on a per task basis in Ansible playbooks.

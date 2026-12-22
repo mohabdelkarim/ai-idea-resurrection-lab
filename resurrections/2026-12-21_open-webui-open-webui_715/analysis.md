@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/715) on 2024-08-22.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: feat: Improvments to Collections RAG
 
 > Add user-specific collection management to Open WebUI, enabling personal and group RAG document sets.

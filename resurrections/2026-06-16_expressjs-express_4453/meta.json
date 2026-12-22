@@ -16,5 +16,15 @@
     "json",
     "typescript"
   ],
-  "original_url": "https://github.com/expressjs/express/issues/4453"
+  "original_url": "https://github.com/expressjs/express/issues/4453",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-12-03T18:19:42Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

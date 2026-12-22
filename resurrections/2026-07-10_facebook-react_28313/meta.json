@@ -21,5 +21,15 @@
   "comment_posted": false,
   "comment_status": "forbidden_or_locked",
   "comment_url": "",
-  "commented_at": "2026-07-10T15:34:13+00:00"
+  "commented_at": "2026-07-10T15:34:13+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-01-16T23:39:12Z",
+    "fixed_by": "https://github.com/react/react/pull/30774"
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

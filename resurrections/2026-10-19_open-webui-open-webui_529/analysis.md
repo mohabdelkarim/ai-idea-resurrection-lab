@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/529) on 2024-06-10.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: feat: collections/docs for modelfiles with models
 
 > Add native RAG configuration to model definitions, enabling automatic document ingestion during model creation.

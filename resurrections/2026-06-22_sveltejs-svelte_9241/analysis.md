@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/sveltejs/svelte/issues/9241) on 2024-08-20.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add a (singular) `$prop` rune
 
 > Introduce a singular `$prop` rune for concise prop declarations with types in Svelte.

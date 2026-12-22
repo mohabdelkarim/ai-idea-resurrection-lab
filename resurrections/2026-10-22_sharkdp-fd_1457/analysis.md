@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/fd/issues/1457) on 2024-04-29 by [this change](https://github.com/sharkdp/fd/pull/1540).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: New .git Handling has no opt out
 
 > Add a CLI flag to disable the new .git handling while preserving other VCS ignore behavior.

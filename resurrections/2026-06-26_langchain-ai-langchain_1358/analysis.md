@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/langchain-ai/langchain/issues/1358) on 2024-06-30.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: ValueError: Could not parse LLM output:
 
 > Improve LLM output parsing to handle unexpected formats.

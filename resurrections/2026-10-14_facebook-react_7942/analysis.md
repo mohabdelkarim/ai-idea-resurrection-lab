@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/7942) on 2021-03-24.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Fiber Principles: Contributing To Fiber
 
 > This issue proposes documenting internal Fiber design patterns for future contributors.

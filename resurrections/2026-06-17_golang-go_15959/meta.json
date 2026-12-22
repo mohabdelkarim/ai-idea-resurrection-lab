@@ -16,5 +16,12 @@
     "golang",
     "go-command"
   ],
-  "original_url": "https://github.com/golang/go/issues/15959"
+  "original_url": "https://github.com/golang/go/issues/15959",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-07-15T07:56:57Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

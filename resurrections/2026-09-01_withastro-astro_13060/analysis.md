@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/withastro/astro/issues/13060) on 2025-02-26 by [this change](https://github.com/withastro/astro/pull/13278).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Aastro preview doesn't respect vite preview allowedHostnames in astro config
 
 > Astro preview should honor Vite's allowedHosts setting defined in the Astro configuration file.

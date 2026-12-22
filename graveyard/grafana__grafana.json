@@ -418,8 +418,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-11-18T01:35:24Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -444,8 +444,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -470,8 +470,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -494,8 +494,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -517,8 +517,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -541,8 +541,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -565,8 +565,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -590,8 +590,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -615,8 +615,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -639,8 +639,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -663,8 +663,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -687,8 +687,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -712,8 +712,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -735,8 +735,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -759,8 +759,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -783,8 +783,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -808,8 +808,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -834,8 +834,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -858,8 +858,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -882,8 +882,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -906,8 +906,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-08-10T02:15:18Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -931,8 +931,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -955,8 +955,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -979,8 +979,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1002,8 +1002,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1025,8 +1025,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1049,8 +1049,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1075,8 +1075,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1100,8 +1100,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1125,8 +1125,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1149,8 +1149,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1173,8 +1173,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1196,8 +1196,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-09-11T01:43:32Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1219,8 +1219,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1243,8 +1243,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1269,8 +1269,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1294,8 +1294,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1319,8 +1319,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1343,8 +1343,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1367,8 +1367,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1390,8 +1390,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1413,8 +1413,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1439,8 +1439,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-07-22T02:17:14Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1462,8 +1462,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-09-22T01:45:07Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1487,8 +1487,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1512,8 +1512,8 @@
     "state_reason": "not_planned",
     "closed_at": "2024-02-21T01:46:51Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1537,8 +1537,8 @@
     "state_reason": "not_planned",
     "closed_at": "2024-02-21T01:46:52Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1562,8 +1562,8 @@
     "state_reason": "not_planned",
     "closed_at": "2024-02-21T01:47:00Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1588,8 +1588,8 @@
     "state_reason": "not_planned",
     "closed_at": "2024-07-07T01:55:06Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1611,8 +1611,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-10-12T02:06:59Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "grafana/grafana",
@@ -1637,7 +1637,7 @@
     "state_reason": "not_planned",
     "closed_at": "2024-04-28T01:48:40Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   }
 ]

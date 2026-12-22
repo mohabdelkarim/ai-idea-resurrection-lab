@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/16935) on 2025-11-06.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: feat: Support new Image Generation base64 with OpenRouter
 
 > Support OpenRouter's new image generation feature with base64 output in Open-WebUI.

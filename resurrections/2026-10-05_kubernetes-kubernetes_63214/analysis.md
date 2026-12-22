@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/kubernetes/kubernetes/issues/63214) on 2022-11-06.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: kubectl run from a manifest file
 
 > Add support for loading a pod manifest file and overriding fields via kubectl run command.

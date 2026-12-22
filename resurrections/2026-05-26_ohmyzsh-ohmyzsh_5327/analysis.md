@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/ohmyzsh/ohmyzsh/issues/5327) on 2017-11-01.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: oh-my-zsh very slow :(
 
 > Oh-my-zsh is slow to start and respond due to plugin and theme loading.

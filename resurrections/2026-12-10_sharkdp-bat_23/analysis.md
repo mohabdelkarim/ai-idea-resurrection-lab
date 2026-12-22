@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/23) on 2020-04-24 by [this change](https://github.com/sharkdp/bat/pull/940).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Filter to only include hunks?
 
 > Add an option to bat that outputs only the diff hunks, filtering out other lines.

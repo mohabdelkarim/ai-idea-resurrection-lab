@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/vercel/next.js/issues/42346) on 2025-10-20.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Next 13: router.push with different searchParams does not trigger suspense fallback
 
 > router.push with new searchParams should trigger Suspense fallback in Next.js app directory.

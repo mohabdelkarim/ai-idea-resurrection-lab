@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/Comfy-Org/ComfyUI/issues/7530) on 2025-06-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: New Model: HiDream-I1-Full
 
 > Integrate HiDream-I1-Full AI model into ComfyUI for enhanced functionality.

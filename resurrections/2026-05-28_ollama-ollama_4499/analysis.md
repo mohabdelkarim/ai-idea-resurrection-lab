@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ollama/ollama/issues/4499) on 2025-03-31.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: paligemma2 support
 
 > The abandoned GitHub issue for Paligemma2 support in the Ollama repository seeks to integrate the Paligemma2 model for enhanced AI.

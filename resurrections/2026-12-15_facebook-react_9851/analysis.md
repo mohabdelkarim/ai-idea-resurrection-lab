@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/9851) on 2017-06-05.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: [Question] Use arrow functions or bind manually in es6 classes? Any performance difference?
 
 > This issue investigates performance differences between arrow functions and manual bind in React class components.

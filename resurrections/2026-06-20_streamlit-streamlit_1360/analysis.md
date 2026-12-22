@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/1360) on 2024-04-11 by [this change](https://github.com/streamlit/streamlit/pull/8040).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Modal/pop-up widget
 
 > Implement a modal or pop-up widget in Streamlit for displaying specific data.

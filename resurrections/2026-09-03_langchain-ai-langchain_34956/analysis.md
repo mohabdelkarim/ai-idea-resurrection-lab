@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/langchain-ai/langchain/issues/34956) on 2026-06-11.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Enable Exporting Select Agent Metrics to Customer-facing Dashboards in Real-Time
 
 > LangChain should provide real-time export of agent latency and token usage metrics to external dashboards.

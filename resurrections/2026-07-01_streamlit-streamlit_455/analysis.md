@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/455) on 2024-05-14 by [this change](https://github.com/streamlit/streamlit/pull/8302).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Ability to accept input from Charts, Tables, etc.
 
 > Streamlit should allow users to interact with output elements like charts and tables to send input back to the Python.

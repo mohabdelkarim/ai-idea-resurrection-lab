@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/rails/rails/issues/21948) on 2018-11-22.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: CSRF protection prevents some webkit users from submitting forms
 
 > Rails' CSRF protection currently fails when Safari restores cached pages after session cookie clearance.

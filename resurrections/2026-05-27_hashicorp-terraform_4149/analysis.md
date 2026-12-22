@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/hashicorp/terraform/issues/4149) on 2022-04-26.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Partial/Progressive Configuration Changes
 
 > Partial configuration changes allow Terraform to apply complicated configurations over several passes, converging on the desired state.

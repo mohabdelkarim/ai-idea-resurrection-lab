@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ansible/ansible/issues/60215) on 2024-06-17.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Support running ansible-test on collections outside a collection root
 
 > Support running ansible-test on collections outside a collection root directory.

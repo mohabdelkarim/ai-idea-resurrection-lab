@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/9488) on 2025-03-04.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Thinking doesn't showing for Deepseek R1 via API (external connection)
 
 > Open WebUI does not display thinking steps for Deepseek R1 API connections.

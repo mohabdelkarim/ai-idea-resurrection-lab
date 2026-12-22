@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/expressjs/express/issues/4282) on 2025-01-11.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Dependencies (5.0)
 
 > Express 5.0 will eliminate legacy dependencies by leveraging built‑in Node.js APIs.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/Comfy-Org/ComfyUI/issues/3734) on 2024-06-29.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: [Feature] Support for SD3 ControlNet
 
 > Add a ControlNet node to ComfyUI that leverages diffusers' SD3 ControlNet pipeline integration.

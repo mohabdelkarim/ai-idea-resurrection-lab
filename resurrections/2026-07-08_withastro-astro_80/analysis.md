@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/withastro/astro/issues/80) on 2021-11-22.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: 💡 RFC: SSR
 
 > Astro should add experimental support for server-side rendering with dynamic routes.

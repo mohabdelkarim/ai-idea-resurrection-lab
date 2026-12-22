@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/rails/rails/issues/31419) on 2020-03-07.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: ActiveStorage: Allow access to backing file from Service API
 
 > Add a `download_blob` method to ActiveStorage services to return raw file streams for flexible handling.

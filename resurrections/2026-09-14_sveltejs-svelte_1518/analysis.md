@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/sveltejs/svelte/issues/1518) on 2024-09-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Better error checking and messages for beginners
 
 > Introduce structured compile-time diagnostics to provide clearer, context‑rich error messages for Svelte beginners.

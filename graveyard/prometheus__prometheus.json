@@ -41,8 +41,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -65,8 +65,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -88,8 +88,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -108,8 +108,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -344,8 +344,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -367,8 +367,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -392,8 +392,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -417,8 +417,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -443,8 +443,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -465,8 +465,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -490,8 +490,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -515,8 +515,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -537,8 +537,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -561,8 +561,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -585,8 +585,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -609,8 +609,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -633,8 +633,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -655,8 +655,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -677,8 +677,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as duplicate"
   },
   {
     "repo": "prometheus/prometheus",
@@ -701,8 +701,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -726,8 +726,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -749,8 +749,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -773,8 +773,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -795,8 +795,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -818,8 +818,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -843,8 +843,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -866,8 +866,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -890,8 +890,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -915,8 +915,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -941,8 +941,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -965,8 +965,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -989,8 +989,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1012,8 +1012,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1036,8 +1036,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1061,8 +1061,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1085,8 +1085,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1110,8 +1110,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1134,8 +1134,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1157,8 +1157,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1182,8 +1182,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-08-18T11:27:11Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1207,8 +1207,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1231,8 +1231,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1256,8 +1256,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1280,8 +1280,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1304,8 +1304,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1330,8 +1330,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1354,8 +1354,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1377,8 +1377,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1404,8 +1404,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "prometheus/prometheus",
@@ -1429,7 +1429,7 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   }
 ]

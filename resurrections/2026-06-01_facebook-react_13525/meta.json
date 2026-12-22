@@ -16,5 +16,15 @@
     "typescript",
     "dom"
   ],
-  "original_url": "https://github.com/facebook/react/issues/13525"
+  "original_url": "https://github.com/facebook/react/issues/13525",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2020-08-11T11:34:24Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

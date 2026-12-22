@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/sveltejs/svelte/issues/646) on 2024-09-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Optimising at the AST level
 
 > Implement AST-level transformations to replace conditional blocks with inline ternary expressions in Svelte.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/vitejs/vite/issues/3873) on 2023-07-14.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: vite build --watch HMR
 
 > Enable hot module reloading for Vite build --watch with a custom web server.

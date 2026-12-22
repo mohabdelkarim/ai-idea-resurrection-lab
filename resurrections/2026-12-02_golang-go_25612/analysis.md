@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/25612) on 2024-08-27.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: wasm: re-use //export mechanism for exporting identifiers within wasm modules
 
 > Enable Go //export directives to define custom WASM module exports beyond the default run function.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/439) on 2026-04-10 by [this change](https://github.com/streamlit/streamlit/pull/14553).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Support custom HTTP requests
 
 > Streamlit should support custom HTTP requests for enhanced app functionality.

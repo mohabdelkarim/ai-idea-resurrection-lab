@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/grafana/grafana/issues/6553) on 2024-11-03.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Alerting: Firing/Notification Severity (Critical / Warning / Info)
 
 > Add configurable severity levels (Critical, Warning, Info) to Grafana alerting rules and notifications system.

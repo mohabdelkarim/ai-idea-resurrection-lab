@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ansible/ansible/issues/22286) on 2024-03-05.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Feature Idea: add meta: end_role
 
 > Introduce a meta directive that terminates role execution early, mirroring the end_play behavior.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/grafana/grafana/issues/12607) on 2024-03-01.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Support full page screenshots via chrome dev tools
 
 > Add capability to capture full‑page Grafana dashboard screenshots using Chrome DevTools automation.

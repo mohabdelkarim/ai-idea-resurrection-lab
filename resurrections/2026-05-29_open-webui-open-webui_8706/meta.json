@@ -17,5 +17,15 @@
     "ui/ux",
     "llms"
   ],
-  "original_url": "https://github.com/open-webui/open-webui/issues/8706"
+  "original_url": "https://github.com/open-webui/open-webui/issues/8706",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-01-22T19:34:11Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error TS1005: '}' expected.",
+  "poc_check_version": 2
 }

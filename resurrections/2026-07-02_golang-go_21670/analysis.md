@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/21670) on 2023-08-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: proposal: Go 2: Have functions auto-implement interfaces with only a single method of that same signature
 
 > Automatically implement single-method interfaces for functions with matching signatures in Go.

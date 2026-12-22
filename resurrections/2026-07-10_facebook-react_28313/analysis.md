@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/28313) on 2025-01-16 by [this change](https://github.com/react/react/pull/30774).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: eslint-plugin-react-hooks & "Flat Config" (ESLint 9)
 
 > Add a preset object for ESLint 9 flat config to eslint-plugin-react-hooks.

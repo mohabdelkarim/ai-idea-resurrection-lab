@@ -16,5 +16,12 @@
     "configuration",
     "env"
   ],
-  "original_url": "https://github.com/hashicorp/terraform/issues/23906"
+  "original_url": "https://github.com/hashicorp/terraform/issues/23906",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2024-06-14T01:47:42Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

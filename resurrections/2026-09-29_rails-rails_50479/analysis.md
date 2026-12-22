@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/rails/rails/issues/50479) on 2024-05-14.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add Thruster to Docker setup to get HTTP/2, X-Sendfile, Caching by default in Rails 8
 
 > Add a Thruster proxy to the Rails Docker image to enable HTTP/2, caching, and X-Sendfile by default.

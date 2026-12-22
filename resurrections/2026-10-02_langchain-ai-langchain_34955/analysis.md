@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/langchain-ai/langchain/issues/34955) on 2026-06-05.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Enable Messages PII Anonymization through External APIs
 
 > LangChain should allow developers to anonymize messages via external APIs with minimal overhead.

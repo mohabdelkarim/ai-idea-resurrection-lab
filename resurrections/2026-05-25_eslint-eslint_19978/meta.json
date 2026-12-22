@@ -17,5 +17,15 @@
     "code-analysis",
     "tech-debt"
   ],
-  "original_url": "https://github.com/eslint/eslint/issues/19978"
+  "original_url": "https://github.com/eslint/eslint/issues/19978",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-10-04T22:32:09Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

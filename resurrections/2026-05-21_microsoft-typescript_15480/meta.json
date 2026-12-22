@@ -16,5 +16,12 @@
     "type system",
     "range type"
   ],
-  "original_url": "https://github.com/microsoft/TypeScript/issues/15480"
+  "original_url": "https://github.com/microsoft/TypeScript/issues/15480",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2023-07-07T22:39:27Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

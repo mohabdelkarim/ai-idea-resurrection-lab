@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/langchain-ai/langchain/issues/16798) on 2024-09-12.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: get_openai_callback not working when using Agent Executor after updating to latest version of Langchain
 
 > The get_openai_callback function does not accurately track token usage and costs when used with AgentExecutor in Langchain.

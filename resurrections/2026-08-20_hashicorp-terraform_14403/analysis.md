@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/hashicorp/terraform/issues/14403) on 2022-09-28.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Tainted `null_resource` with `destroy provisioner` does not run the destroy command.
 
 > Tainted null_resource destroy provisioner should execute during re-apply after taint.

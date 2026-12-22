@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/eslint/eslint/issues/3458) on 2022-09-07.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Support having plugins as dependencies in shareable config
 
 > ESLint shareable configs can now include plugins as dependencies for a seamless user experience.

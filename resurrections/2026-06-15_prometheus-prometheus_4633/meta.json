@@ -16,5 +16,12 @@
     "kubernetes",
     "go"
   ],
-  "original_url": "https://github.com/prometheus/prometheus/issues/4633"
+  "original_url": "https://github.com/prometheus/prometheus/issues/4633",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2020-03-23T14:54:57Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

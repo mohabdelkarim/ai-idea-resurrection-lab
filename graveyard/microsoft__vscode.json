@@ -16,8 +16,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -40,8 +40,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -65,8 +65,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -112,8 +112,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -134,8 +134,8 @@
     "state_reason": "not_planned",
     "closed_at": "2026-12-17T14:37:10Z",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -466,8 +466,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -491,8 +491,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -513,8 +513,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "microsoft/vscode",
@@ -537,7 +537,7 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   }
 ]

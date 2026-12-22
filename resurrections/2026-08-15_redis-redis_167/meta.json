@@ -23,5 +23,12 @@
   "comment_posted": true,
   "comment_status": "posted",
   "comment_url": "https://github.com/redis/redis/issues/167#issuecomment-5301788832",
-  "commented_at": "2026-08-15T10:20:00+00:00"
+  "commented_at": "2026-08-15T10:20:00+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2011-10-28T17:49:28Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

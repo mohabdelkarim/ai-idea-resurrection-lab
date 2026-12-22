@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/22885) on 2026-01-02.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: cmd/compile: implement powerpc 32-bit backend (ppc32)
 
 > Implement a PowerPC 32-bit backend for the Go compiler.

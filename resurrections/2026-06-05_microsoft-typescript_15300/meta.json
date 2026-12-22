@@ -16,5 +16,15 @@
     "type-system",
     "interface"
   ],
-  "original_url": "https://github.com/microsoft/TypeScript/issues/15300"
+  "original_url": "https://github.com/microsoft/TypeScript/issues/15300",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-11-18T22:54:59Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

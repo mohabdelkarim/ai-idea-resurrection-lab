@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/grafana/grafana/issues/3305) on 2024-02-20.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Generic HTTP CSV / TSV datasource plugin
 
 > Add a generic HTTP CSV/TSV datasource plugin to Grafana for flexible time‑series ingestion.

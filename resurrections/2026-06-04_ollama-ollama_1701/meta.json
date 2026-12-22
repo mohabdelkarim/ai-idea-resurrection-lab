@@ -16,5 +16,12 @@
     "go",
     "uninstall"
   ],
-  "original_url": "https://github.com/ollama/ollama/issues/1701"
+  "original_url": "https://github.com/ollama/ollama/issues/1701",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-12-14T17:06:19Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

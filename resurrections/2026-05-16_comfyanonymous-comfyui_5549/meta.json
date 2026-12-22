@@ -17,5 +17,15 @@
     "quantization",
     "svdquant"
   ],
-  "original_url": "https://github.com/Comfy-Org/ComfyUI/issues/5549"
+  "original_url": "https://github.com/Comfy-Org/ComfyUI/issues/5549",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2024-11-17T07:04:41Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

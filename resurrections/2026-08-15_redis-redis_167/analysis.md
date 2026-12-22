@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/redis/redis/issues/167) on 2011-10-28.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Implement Expire on hash
 
 > Add per-field expiration support to Redis hashes, allowing each hash entry to expire individually.

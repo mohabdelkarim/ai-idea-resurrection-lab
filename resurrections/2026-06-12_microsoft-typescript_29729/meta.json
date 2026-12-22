@@ -16,5 +16,15 @@
     "autocomplete",
     "intellisense"
   ],
-  "original_url": "https://github.com/microsoft/TypeScript/issues/29729"
+  "original_url": "https://github.com/microsoft/TypeScript/issues/29729",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2024-02-24T00:23:46Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

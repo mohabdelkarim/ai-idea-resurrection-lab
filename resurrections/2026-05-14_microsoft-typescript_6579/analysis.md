@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/microsoft/TypeScript/issues/6579) on 2020-10-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Suggestion: Regex-validated string type
 
 > A regex-validated string type would allow TypeScript developers to enforce string patterns at compile-time.

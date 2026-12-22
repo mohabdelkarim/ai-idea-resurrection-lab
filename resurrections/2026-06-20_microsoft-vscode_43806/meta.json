@@ -16,5 +16,15 @@
     "typescript",
     "workbench"
   ],
-  "original_url": "https://github.com/microsoft/vscode/issues/43806"
+  "original_url": "https://github.com/microsoft/vscode/issues/43806",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2024-06-04T11:25:08Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

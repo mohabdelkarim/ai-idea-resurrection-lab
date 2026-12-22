@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/Comfy-Org/ComfyUI/issues/11041) on 2025-12-03.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Request to Support Z-Image Controlnet
 
 > ComfyUI currently lacks support for the Z-Image Controlnet model, but recent advancements make it feasible to add support.

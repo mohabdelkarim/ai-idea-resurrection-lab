@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/denoland/deno/issues/13616) on 2022-06-08.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: [fmt] Option to remove semicolons
 
 > Add an option to deno fmt to remove semicolons from JavaScript and TypeScript code.

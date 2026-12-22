@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/13525) on 2020-08-11.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: React Fire: Modernizing React DOM
 
 > React Fire aims to modernize React DOM by re-aligning it with native DOM behavior and reducing technical debt.

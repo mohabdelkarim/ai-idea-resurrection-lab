@@ -17,5 +17,15 @@
     "node.js",
     "typescript"
   ],
-  "original_url": "https://github.com/nodejs/node/issues/40054"
+  "original_url": "https://github.com/nodejs/node/issues/40054",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2023-05-07T09:23:07Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

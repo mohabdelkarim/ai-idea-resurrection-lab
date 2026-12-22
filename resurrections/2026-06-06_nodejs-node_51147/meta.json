@@ -16,5 +16,15 @@
     "dotenv",
     "configuration"
   ],
-  "original_url": "https://github.com/nodejs/node/issues/51147"
+  "original_url": "https://github.com/nodejs/node/issues/51147",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-05-28T01:32:10Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }
