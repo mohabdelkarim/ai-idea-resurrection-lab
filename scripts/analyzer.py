@@ -928,10 +928,13 @@ def _review(client: Groq, draft: str, sources: list[Source], issue_id: Any) -> l
 _SOURCE_ID = r"(?:C\d+|REF\d+|ISSUE|REPO|PRS|NOTE)"
 _SOURCE_REFS = re.compile(rf"\s*[(\[]{_SOURCE_ID}(?:\s*[,;&]\s*{_SOURCE_ID})*[)\]]")
 
+_BARE_REFS = re.compile(r"\b(?:comments?\s+)?C\d+(?:(?:\s*,\s*|\s+and\s+)C\d+)*\b")
+
 
 def _strip_source_ids(text: str) -> str:
     """Source ids are prompt plumbing and must not reach a published page."""
-    return _SOURCE_REFS.sub("", str(text))
+    text = _SOURCE_REFS.sub("", str(text))
+    return _BARE_REFS.sub("earlier comments", text)
 
 
 def _generate_metadata(client: Groq, issue: dict[str, Any], sources: list[Source], score: int) -> dict[str, Any]:

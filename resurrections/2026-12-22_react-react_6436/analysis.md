@@ -18,7 +18,7 @@ React 17 changed event delegation to attach listeners to roots instead of the 
 
 ## How it could be built
 
-Implement support for passive options by allowing the on<Event> prop to accept either a function or an object with handler, passive, and capture fields, as proposed in comments C2 and C3. The event plugin would detect an object value, extract the handler and options, and register the listener with addEventListener using those options. For backward compatibility, plain functions continue to be treated as before. Integration with the React 17 root‑level delegation ensures the passive flag is respected for events like touchstart, touchmove, and wheel. Documentation would be added to describe the new prop shape and its interaction with preventDefault. Tests would verify that passive listeners do not allow preventDefault and that active listeners still work when passive is false.
+Implement support for passive options by allowing the on<Event> prop to accept either a function or an object with handler, passive, and capture fields, as proposed in earlier comments. The event plugin would detect an object value, extract the handler and options, and register the listener with addEventListener using those options. For backward compatibility, plain functions continue to be treated as before. Integration with the React 17 root‑level delegation ensures the passive flag is respected for events like touchstart, touchmove, and wheel. Documentation would be added to describe the new prop shape and its interaction with preventDefault. Tests would verify that passive listeners do not allow preventDefault and that active listeners still work when passive is false.
 
 ## Evidence
 

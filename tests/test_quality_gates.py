@@ -359,6 +359,7 @@ def test_rfc_titles_become_headings() -> None:
 
 def test_source_ids_never_reach_the_page() -> None:
     assert _strip_source_ids("Concerns were raised (C4) and moved (C5, C6). See [REF1].") == "Concerns were raised and moved. See."
+    assert _strip_source_ids("as proposed in comments C2 and C3.") == "as proposed in earlier comments."
     assert _strip_source_ids("Call passive() (optional).") == "Call passive() (optional)."
 
 
