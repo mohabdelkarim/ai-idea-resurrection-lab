@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/6004) on 2026-03-02.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: st.tabs: know and control state
 
 > Add controllable state to Streamlit tabs so the backend can read and set the selected tab.

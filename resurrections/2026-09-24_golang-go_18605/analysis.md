@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/18605) on 2023-08-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: proposal: spec: allow x, y..., z in list for variadic function argument
 
 > Allow mixing explicit arguments with a spliced slice in variadic function calls using ellipsis syntax.

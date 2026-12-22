@@ -17,6 +17,8 @@
     "html_url": "https://github.com/cli/cli/issues/5368",
     "author_login": "SnowCait",
     "author_profile": "https://github.com/SnowCait",
-    "already_resurrected": false
+    "already_resurrected": false,
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   }
 ]

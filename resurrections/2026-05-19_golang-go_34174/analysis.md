@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/34174) on 2023-04-12.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: proposal: Go 2: string interpolation
 
 > The proposal aims to add string interpolation to Go, enhancing type safety and performance in string formatting.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/rails/rails/issues/38767) on 2020-09-03.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: [guides] Explain how to use Webpacker for Javascript, or mention it exists
 
 > Add Webpacker usage documentation to Rails guides, covering asset pipeline integration and Yarn requirements.

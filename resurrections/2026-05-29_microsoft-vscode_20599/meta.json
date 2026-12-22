@@ -17,5 +17,12 @@
     "typescript",
     "workspace"
   ],
-  "original_url": "https://github.com/microsoft/vscode/issues/20599"
+  "original_url": "https://github.com/microsoft/vscode/issues/20599",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-12-20T15:03:38Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

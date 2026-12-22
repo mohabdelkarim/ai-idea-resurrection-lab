@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/hashicorp/terraform/issues/12959) on 2023-07-27.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Feature Request: terraform fmt applies sort to variables.tf and terraform.tfvars
 
 > Add sorting functionality to terraform fmt for variables.tf and terraform.tfvars files.

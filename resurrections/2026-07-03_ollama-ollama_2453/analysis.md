@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ollama/ollama/issues/2453) on 2026-07-02.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Add support for older AMD GPU gfx803, gfx802, gfx805 (e.g. Radeon RX 580, FirePro W7100)
 
 > Support for older AMD GPUs like gfx803, gfx802, and gfx805 is proposed for ollama.

@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/tauri-apps/tauri/issues/8588) on 2025-09-03.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: [feat] upstream nix requirements to nixpkgs
 
 > Tauri will maintain a Nix derivation in nixpkgs with dependencies matching the documentation.

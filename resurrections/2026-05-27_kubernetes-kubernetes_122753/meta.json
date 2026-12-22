@@ -17,5 +17,12 @@
     "resource allocation",
     "node type"
   ],
-  "original_url": "https://github.com/kubernetes/kubernetes/issues/122753"
+  "original_url": "https://github.com/kubernetes/kubernetes/issues/122753",
+  "upstream": {
+    "state": "open",
+    "reason": "",
+    "closed_at": "",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

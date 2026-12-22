@@ -17,5 +17,12 @@
     "plugin management",
     "syntax highlighting"
   ],
-  "original_url": "https://github.com/ohmyzsh/ohmyzsh/issues/5327"
+  "original_url": "https://github.com/ohmyzsh/ohmyzsh/issues/5327",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2017-11-01T12:59:57Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

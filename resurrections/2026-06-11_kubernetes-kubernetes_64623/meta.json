@@ -16,5 +16,12 @@
     "daemonset",
     "kubeadm"
   ],
-  "original_url": "https://github.com/kubernetes/kubernetes/issues/64623"
+  "original_url": "https://github.com/kubernetes/kubernetes/issues/64623",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2024-02-18T16:58:15Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/47657) on 2025-01-01.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: proposal: sync, sync/atomic: add PoolOf, MapOf, ValueOf
 
 > Add type-safe PoolOf, MapOf, and ValueOf to sync and atomic packages using Go generics.

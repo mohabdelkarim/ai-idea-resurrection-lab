@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/3082) on 2025-05-31.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Adding Catppuccin Bat Themes
 
 > Add official Catppuccin color themes to bat's built‑in theme collection.

@@ -17,5 +17,15 @@
     "diffusers",
     "w\u00fcrstchen"
   ],
-  "original_url": "https://github.com/Comfy-Org/ComfyUI/issues/1516"
+  "original_url": "https://github.com/Comfy-Org/ComfyUI/issues/1516",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2026-02-19T23:34:01Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

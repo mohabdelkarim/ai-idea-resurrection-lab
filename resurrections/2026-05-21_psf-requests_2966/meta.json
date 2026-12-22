@@ -17,5 +17,12 @@
     "certifi",
     "trust-store"
   ],
-  "original_url": "https://github.com/psf/requests/issues/2966"
+  "original_url": "https://github.com/psf/requests/issues/2966",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2024-05-19T18:35:47Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

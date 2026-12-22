@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/alacritty/alacritty/issues/607) on 2021-10-23 by [this change](https://github.com/alacritty/alacritty/pull/5403).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Support multiple windows
 
 > Alacritty currently lacks native support for multiple windows, requiring users to open new instances.

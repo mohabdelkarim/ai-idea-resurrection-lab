@@ -17,5 +17,12 @@
     "packagemanager",
     "pnpm"
   ],
-  "original_url": "https://github.com/nodejs/node/issues/50963"
+  "original_url": "https://github.com/nodejs/node/issues/50963",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-03-23T21:17:49Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

@@ -16,5 +16,12 @@
     "privacy",
     "configuration"
   ],
-  "original_url": "https://github.com/ollama/ollama/issues/12436"
+  "original_url": "https://github.com/ollama/ollama/issues/12436",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-10-12T12:36:08Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

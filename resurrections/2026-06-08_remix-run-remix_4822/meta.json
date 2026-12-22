@@ -16,5 +16,15 @@
     "react",
     "ssr"
   ],
-  "original_url": "https://github.com/remix-run/remix/issues/4822"
+  "original_url": "https://github.com/remix-run/remix/issues/4822",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-01-22T16:29:41Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

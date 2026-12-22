@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/vscode/issues/92257) on 2022-12-05.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Markdown Preview - Navigate back
 
 > Add back navigation support within VSCode Markdown preview to return to the previous preview page.

@@ -17,5 +17,12 @@
     "async/await",
     "promise"
   ],
-  "original_url": "https://github.com/expressjs/express/issues/4535"
+  "original_url": "https://github.com/expressjs/express/issues/4535",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2022-02-17T16:01:51Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

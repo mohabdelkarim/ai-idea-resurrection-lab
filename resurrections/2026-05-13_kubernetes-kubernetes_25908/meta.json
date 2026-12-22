@@ -17,5 +17,12 @@
     "batch",
     "sidecar-containers"
   ],
-  "original_url": "https://github.com/kubernetes/kubernetes/issues/25908"
+  "original_url": "https://github.com/kubernetes/kubernetes/issues/25908",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2021-02-07T19:32:51Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/fd/issues/613) on 2021-08-08.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Discussion: Stabilization phase?
 
 > The community proposes entering a stabilization phase for fd to prioritize bugs, docs, and performance.

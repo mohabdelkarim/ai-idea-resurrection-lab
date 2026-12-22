@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/3888) on 2024-09-03 by [this change](https://github.com/streamlit/streamlit/pull/9295).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Give each element a unique HTML `id` or `class`
 
 > Streamlit should assign a unique HTML id or class to each rendered element for easier targeting.

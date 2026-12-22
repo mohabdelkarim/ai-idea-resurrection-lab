@@ -16,5 +16,12 @@
     "hcl",
     "go"
   ],
-  "original_url": "https://github.com/hashicorp/terraform/issues/12959"
+  "original_url": "https://github.com/hashicorp/terraform/issues/12959",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2023-07-27T15:18:34Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

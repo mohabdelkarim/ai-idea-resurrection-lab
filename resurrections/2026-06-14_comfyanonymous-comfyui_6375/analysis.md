@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/Comfy-Org/ComfyUI/issues/6375) on 2025-01-18.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add support for Nvidia cosmos models
 
 > Add support for Nvidia cosmos diffusion video generation models in ComfyUI.

@@ -26,5 +26,12 @@
   "comment_posted": false,
   "comment_status": "forbidden_or_locked",
   "comment_url": "",
-  "commented_at": "2026-11-16T23:00:47+00:00"
+  "commented_at": "2026-11-16T23:00:47+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-08-05T17:34:56Z",
+    "fixed_by": "https://github.com/streamlit/streamlit/pull/11905"
+  },
+  "pipeline_version": 1
 }

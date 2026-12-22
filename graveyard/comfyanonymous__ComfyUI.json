@@ -18,8 +18,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -40,8 +40,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -62,8 +62,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -84,8 +84,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -106,8 +106,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -128,8 +128,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -374,8 +374,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -396,8 +396,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -441,8 +441,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -463,8 +463,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -486,8 +486,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -509,8 +509,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -532,8 +532,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -555,8 +555,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -577,8 +577,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -599,8 +599,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -621,8 +621,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -643,8 +643,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -666,8 +666,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -688,8 +688,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -710,8 +710,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -733,8 +733,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -756,8 +756,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -778,8 +778,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -801,8 +801,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -824,8 +824,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -846,8 +846,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -868,8 +868,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -890,8 +890,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -913,8 +913,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -935,8 +935,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -958,8 +958,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -981,8 +981,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -1004,8 +1004,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -1026,8 +1026,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -1048,8 +1048,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as completed"
   },
   {
     "repo": "comfyanonymous/ComfyUI",
@@ -1071,7 +1071,7 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "upstream closed as not planned"
   }
 ]

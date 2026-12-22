@@ -21,5 +21,15 @@
   "comment_posted": false,
   "comment_status": "forbidden_or_locked",
   "comment_url": "",
-  "commented_at": "2026-07-14T14:50:42+00:00"
+  "commented_at": "2026-07-14T14:50:42+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2026-05-24T01:47:16Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

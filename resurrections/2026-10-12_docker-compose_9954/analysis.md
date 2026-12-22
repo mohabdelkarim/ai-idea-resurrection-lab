@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/9954) on 2023-05-12.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: add `--build-arg` for `docker compose up --build`
 
 > Docker Compose now accepts build arguments directly when invoking up with the build flag.

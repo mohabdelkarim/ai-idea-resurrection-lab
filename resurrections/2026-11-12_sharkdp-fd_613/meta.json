@@ -27,5 +27,12 @@
   "comment_posted": false,
   "comment_status": "forbidden_or_locked",
   "comment_url": "",
-  "commented_at": "2026-11-12T20:56:42+00:00"
+  "commented_at": "2026-11-12T20:56:42+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2021-08-08T14:08:36Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

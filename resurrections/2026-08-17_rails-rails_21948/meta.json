@@ -23,5 +23,12 @@
   "comment_posted": true,
   "comment_status": "posted",
   "comment_url": "https://github.com/rails/rails/issues/21948#issuecomment-5316913902",
-  "commented_at": "2026-08-17T14:01:00+00:00"
+  "commented_at": "2026-08-17T14:01:00+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2018-11-22T05:25:56Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

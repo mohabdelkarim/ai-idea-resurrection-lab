@@ -17,5 +17,15 @@
     "gradio",
     "pandas"
   ],
-  "original_url": "https://github.com/gradio-app/gradio/issues/631"
+  "original_url": "https://github.com/gradio-app/gradio/issues/631",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-01-29T20:10:16Z",
+    "fixed_by": "https://github.com/gradio-app/gradio/pull/10420"
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

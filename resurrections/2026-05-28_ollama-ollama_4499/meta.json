@@ -17,5 +17,12 @@
     "machine-learning",
     "model-integration"
   ],
-  "original_url": "https://github.com/ollama/ollama/issues/4499"
+  "original_url": "https://github.com/ollama/ollama/issues/4499",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2025-03-31T23:37:39Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

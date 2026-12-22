@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/54297) on 2026-06-25.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: proposal: must: Do
 
 > Introduce a url.MustParse helper to simplify URL creation without boilerplate in Go programs.

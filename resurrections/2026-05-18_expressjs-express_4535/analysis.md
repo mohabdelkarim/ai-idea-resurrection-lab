@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/expressjs/express/issues/4535) on 2022-02-17.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Node.js 15+ starts recommending promise based versions by default - Express 5.0 and wrapAsync
 
 > Express.js should add native support for promise-based APIs and async/await in routes to align with modern Node.js best practices.

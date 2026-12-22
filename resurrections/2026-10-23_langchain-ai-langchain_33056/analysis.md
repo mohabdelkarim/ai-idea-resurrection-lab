@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/langchain-ai/langchain/issues/33056) on 2026-06-11.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Richer Interface for Multimodal Data and BaseChat Interaction
 
 > Add a richer multimodal Document interface to LangChain for structured data handling.

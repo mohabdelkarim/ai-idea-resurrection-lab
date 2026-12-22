@@ -17,5 +17,15 @@
     "electron",
     "rust"
   ],
-  "original_url": "https://github.com/microsoft/vscode/issues/118308"
+  "original_url": "https://github.com/microsoft/vscode/issues/118308",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-12-21T23:26:05Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

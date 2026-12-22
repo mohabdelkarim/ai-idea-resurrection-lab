@@ -16,5 +16,12 @@
     "typescript",
     "electron"
   ],
-  "original_url": "https://github.com/microsoft/vscode/issues/6560"
+  "original_url": "https://github.com/microsoft/vscode/issues/6560",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-12-06T11:54:06Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

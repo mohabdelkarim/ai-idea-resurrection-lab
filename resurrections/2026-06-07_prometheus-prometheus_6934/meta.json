@@ -16,5 +16,12 @@
     "tsdb",
     "wal"
   ],
-  "original_url": "https://github.com/prometheus/prometheus/issues/6934"
+  "original_url": "https://github.com/prometheus/prometheus/issues/6934",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-07-29T12:10:23Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

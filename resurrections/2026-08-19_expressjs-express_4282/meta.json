@@ -23,5 +23,13 @@
   "comment_posted": true,
   "comment_status": "posted",
   "comment_url": "https://github.com/expressjs/express/issues/4282#issuecomment-5343234183",
-  "commented_at": "2026-08-19T14:02:45+00:00"
+  "commented_at": "2026-08-19T14:02:45+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-01-11T18:01:33Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_check_version": 2
 }

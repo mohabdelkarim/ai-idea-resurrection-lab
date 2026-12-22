@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/prometheus/prometheus/issues/3746) on 2018-02-02.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: rate()/increase() extrapolation considered harmful
 
 > Prometheus should replace its current rate and increase extrapolation with a configurable linear estimator for accurate dashboards.

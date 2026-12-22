@@ -17,5 +17,15 @@
     "typescript",
     "vs code"
   ],
-  "original_url": "https://github.com/microsoft/vscode/issues/71827"
+  "original_url": "https://github.com/microsoft/vscode/issues/71827",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2019-06-03T17:57:00Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

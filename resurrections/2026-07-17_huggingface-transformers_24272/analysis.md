@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/huggingface/transformers/issues/24272) on 2026-07-16.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Finetuning Whisper with prompts
 
 > Implement finetuning for Whisper using prompts in Hugging Face Transformers.

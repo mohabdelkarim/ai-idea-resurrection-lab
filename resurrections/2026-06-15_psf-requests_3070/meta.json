@@ -16,5 +16,15 @@
     "python",
     "timeout"
   ],
-  "original_url": "https://github.com/psf/requests/issues/3070"
+  "original_url": "https://github.com/psf/requests/issues/3070",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2024-05-20T14:35:37Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

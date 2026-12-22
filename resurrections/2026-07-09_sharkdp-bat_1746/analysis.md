@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/1746) on 2024-11-13 by [this change](https://github.com/sharkdp/bat/pull/2896).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Support for different themes based on Terminal color scheme
 
 > Enhance bat to automatically detect terminal color schemes and apply corresponding themes.

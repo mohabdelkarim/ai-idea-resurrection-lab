@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ollama/ollama/issues/12436) on 2025-10-12.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Option to disable all Cloud and remote Search features
 
 > Implement a configuration option to disable all remote and cloud features in Ollama for enhanced privacy.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/Comfy-Org/ComfyUI/issues/11857) on 2026-02-17.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: please support ZhipuAI/GLM-Image
 
 > ComfyUI currently lacks support for ZhipuAI/GLM-Image, a feature requested by users.

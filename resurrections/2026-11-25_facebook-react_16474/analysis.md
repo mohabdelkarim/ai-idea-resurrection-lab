@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/16474) on 2021-07-01.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Named hooks: MVP support
 
 > Introduce a useDebugName hook to provide explicit names for custom React hooks in DevTools.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/1104) on 2020-09-20.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Default theme compatible with light/dark terminals
 
 > Add a default bat theme that adapts to both light and dark terminal backgrounds.

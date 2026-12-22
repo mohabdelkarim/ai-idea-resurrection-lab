@@ -16,5 +16,12 @@
     "infrastructure-as-code",
     "configuration-management"
   ],
-  "original_url": "https://github.com/hashicorp/terraform/issues/4149"
+  "original_url": "https://github.com/hashicorp/terraform/issues/4149",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-04-26T22:03:30Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

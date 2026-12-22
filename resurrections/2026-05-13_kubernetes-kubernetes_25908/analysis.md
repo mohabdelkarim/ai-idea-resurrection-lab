@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/kubernetes/kubernetes/issues/25908) on 2021-02-07.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Better support for sidecar containers in batch jobs
 
 > Enhance Kubernetes Job API to better support sidecar containers in batch jobs.

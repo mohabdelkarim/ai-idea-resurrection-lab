@@ -17,5 +17,12 @@
     "search",
     "terminal"
   ],
-  "original_url": "https://github.com/BurntSushi/ripgrep/issues/129"
+  "original_url": "https://github.com/BurntSushi/ripgrep/issues/129",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2017-03-13T01:21:29Z",
+    "fixed_by": "https://github.com/BurntSushi/ripgrep/pull/406"
+  },
+  "pipeline_version": 1
 }

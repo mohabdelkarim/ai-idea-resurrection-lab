@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/gradio-app/gradio/issues/631) on 2025-01-29 by [this change](https://github.com/gradio-app/gradio/pull/10420).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Support deleting rows and columns from the dataframe
 
 > Add support for deleting rows and columns from the Gradio dataframe component.

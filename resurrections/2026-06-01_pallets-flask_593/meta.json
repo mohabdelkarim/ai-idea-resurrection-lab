@@ -16,5 +16,15 @@
     "blueprints",
     "python"
   ],
-  "original_url": "https://github.com/pallets/flask/issues/593"
+  "original_url": "https://github.com/pallets/flask/issues/593",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2021-04-14T16:30:48Z",
+    "fixed_by": "https://github.com/pallets/flask/pull/3923"
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/pallets/flask/issues/593) on 2021-04-14 by [this change](https://github.com/pallets/flask/pull/3923).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Nestable blueprints
 
 > Nestable blueprints allow registering sub-blueprints within a parent blueprint for more modular Flask applications.

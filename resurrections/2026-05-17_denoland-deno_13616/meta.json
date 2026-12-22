@@ -17,5 +17,15 @@
     "javascript",
     "code-formatting"
   ],
-  "original_url": "https://github.com/denoland/deno/issues/13616"
+  "original_url": "https://github.com/denoland/deno/issues/13616",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2022-06-08T12:14:04Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

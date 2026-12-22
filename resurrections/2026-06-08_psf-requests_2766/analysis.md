@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/psf/requests/issues/2766) on 2024-05-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Document threading contract for Session class
 
 > The requests library's Session class lacks clear documentation on its threading contract.

@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/1019) on 2025-08-05 by [this change](https://github.com/streamlit/streamlit/pull/11905).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add directory chooser
 
 > Streamlit should provide a directory chooser widget to let users select folders directly.

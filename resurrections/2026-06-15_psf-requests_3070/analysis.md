@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/psf/requests/issues/3070) on 2024-05-20.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Consider making Timeout option required or have a default
 
 > Add a default or required timeout value to the requests library to prevent hanging requests.

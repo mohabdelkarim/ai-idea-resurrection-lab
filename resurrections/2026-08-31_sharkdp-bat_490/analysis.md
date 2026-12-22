@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/490) on 2019-05-08 by [this change](https://github.com/sharkdp/bat/pull/543).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add a theme that uses terminal colors
 
 > Implement a bat theme that directly maps to user-defined terminal color palettes.

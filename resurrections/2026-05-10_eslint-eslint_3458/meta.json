@@ -17,5 +17,15 @@
     "shareable configs",
     "javascript"
   ],
-  "original_url": "https://github.com/eslint/eslint/issues/3458"
+  "original_url": "https://github.com/eslint/eslint/issues/3458",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2022-09-07T19:56:36Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

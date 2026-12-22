@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/psf/requests/issues/3013) on 2016-04-16.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Easy printing of Requests and Responses, two new utils?
 
 > Add utility functions to pretty‑print Request and Response objects for debugging directly to the console without affecting existing behaviour.

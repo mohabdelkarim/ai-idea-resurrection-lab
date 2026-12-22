@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/ansible/ansible/issues/33581) on 2024-06-17.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Name of task containing block is not printed to stdout
 
 > Ansible blocks do not print the name of the task containing the block to stdout.

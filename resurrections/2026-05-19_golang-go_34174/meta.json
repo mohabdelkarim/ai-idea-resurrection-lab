@@ -17,5 +17,12 @@
     "type safety",
     "fmt package"
   ],
-  "original_url": "https://github.com/golang/go/issues/34174"
+  "original_url": "https://github.com/golang/go/issues/34174",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2023-04-12T21:03:46Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

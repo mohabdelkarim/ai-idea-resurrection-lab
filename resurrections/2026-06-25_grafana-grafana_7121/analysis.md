@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/grafana/grafana/issues/7121) on 2024-05-27.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: [Feature request] Email templating in Alert engine
 
 > Email templating engine for Grafana's alerting feature to enable customizable email alerts.

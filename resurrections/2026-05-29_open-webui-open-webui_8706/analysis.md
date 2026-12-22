@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/8706) on 2025-01-22.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Better <think> block rendering for DeepSeek-R1 and similar
 
 > Improve rendering of <think> blocks in LLM output with collapsible and visually distinct design.

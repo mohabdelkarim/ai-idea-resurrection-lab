@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/ohmyzsh/ohmyzsh/issues/9438) on 2026-01-18.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Git plugin: "gl" should be short for "git log", not "git push"
 
 > The Git plugin should map the short alias “gl” to “git log” instead of “git push”.

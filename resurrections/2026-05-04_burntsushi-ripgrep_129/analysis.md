@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/BurntSushi/ripgrep/issues/129) on 2017-03-13 by [this change](https://github.com/BurntSushi/ripgrep/pull/406).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: maximum line length
 
 > Ripgrep gains a maximum line length option to truncate long lines.

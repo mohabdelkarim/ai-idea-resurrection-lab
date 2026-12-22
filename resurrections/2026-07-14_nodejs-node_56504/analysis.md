@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/nodejs/node/issues/56504) on 2026-05-24.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: A workflow to periodically check status for author-ready PRs opened by a non-collaborator
 
 > A GitHub Actions workflow to periodically check status for author-ready PRs opened by non-collaborators.

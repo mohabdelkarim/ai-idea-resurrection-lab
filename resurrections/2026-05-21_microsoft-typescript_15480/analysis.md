@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/15480) on 2023-07-07.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Suggestion: Range as Number type
 
 > Introduce a range type in TypeScript to allow defining a range of numbers as a type.

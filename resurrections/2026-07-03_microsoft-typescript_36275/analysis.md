@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/36275) on 2023-06-21.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: .includes or .indexOf does not narrow the type
 
 > TypeScript does not narrow the type of a union type when using .includes or .indexOf.

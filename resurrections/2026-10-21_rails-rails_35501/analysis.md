@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/rails/rails/issues/35501) on 2020-08-13.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Actioncable Webpacker compilation issues with Rails 6 in production
 
 > Fix ActionCable asset compilation in production by updating the Webpacker integration for Rails 6 apps.

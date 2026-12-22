@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/grafana/grafana/issues/12372) on 2024-02-20.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add ability to duplicate row with all panels
 
 > Add a feature that lets users duplicate an entire dashboard row with all its panels.

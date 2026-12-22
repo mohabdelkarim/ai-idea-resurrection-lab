@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/10191) on 2017-08-19.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Consider re-licensing to AL v2.0, as RocksDB has just done
 
 > React should adopt a dual Apache‑2.0/GPL‑2 license to align with ASF licensing policies.

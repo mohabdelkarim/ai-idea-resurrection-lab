@@ -17,5 +17,12 @@
     "time series data",
     "query engine"
   ],
-  "original_url": "https://github.com/prometheus/prometheus/issues/3806"
+  "original_url": "https://github.com/prometheus/prometheus/issues/3806",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2025-09-25T11:52:47Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

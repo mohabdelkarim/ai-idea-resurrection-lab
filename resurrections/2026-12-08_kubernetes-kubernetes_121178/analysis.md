@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/kubernetes/kubernetes/issues/121178) on 2024-08-21.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Allow volumeClaimTemplates annotations to be updated
 
 > Enable updating annotations in StatefulSet volumeClaimTemplates and propagate them to PVCs.

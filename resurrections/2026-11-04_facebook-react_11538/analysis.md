@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/11538) on 2018-08-30.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Make React resilient to DOM mutations from Google Translate
 
 > React should gracefully handle DOM mutations introduced by Google Translate without throwing errors.

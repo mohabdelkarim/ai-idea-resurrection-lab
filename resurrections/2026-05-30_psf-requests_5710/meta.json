@@ -16,5 +16,15 @@
     "idna",
     "python"
   ],
-  "original_url": "https://github.com/psf/requests/issues/5710"
+  "original_url": "https://github.com/psf/requests/issues/5710",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2021-07-07T13:25:20Z",
+    "fixed_by": "https://github.com/psf/requests/pull/5711"
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

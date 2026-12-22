@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/5053) on 2025-11-13 by [this change](https://github.com/streamlit/streamlit/pull/12942).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Defered data for download button
 
 > Add support for deferred data loading and streaming in Streamlit's download button.

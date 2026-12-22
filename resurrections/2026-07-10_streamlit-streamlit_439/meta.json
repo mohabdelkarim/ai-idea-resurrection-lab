@@ -21,5 +21,15 @@
   "comment_posted": false,
   "comment_status": "forbidden_or_locked",
   "comment_url": "",
-  "commented_at": "2026-07-10T17:44:39+00:00"
+  "commented_at": "2026-07-10T17:44:39+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2026-04-10T08:49:49Z",
+    "fixed_by": "https://github.com/streamlit/streamlit/pull/14553"
+  },
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

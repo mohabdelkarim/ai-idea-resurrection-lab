@@ -22,5 +22,12 @@
   "comment_posted": false,
   "comment_status": "forbidden_or_locked",
   "comment_url": "",
-  "commented_at": "2026-07-07T15:47:17+00:00"
+  "commented_at": "2026-07-07T15:47:17+00:00",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2024-06-28T21:40:36Z",
+    "fixed_by": "https://github.com/starship/starship/pull/6017"
+  },
+  "pipeline_version": 1
 }

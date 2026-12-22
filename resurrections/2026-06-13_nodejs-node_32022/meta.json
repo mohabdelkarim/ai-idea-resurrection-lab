@@ -16,5 +16,15 @@
     "typescript",
     "types"
   ],
-  "original_url": "https://github.com/nodejs/node/issues/32022"
+  "original_url": "https://github.com/nodejs/node/issues/32022",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2023-05-05T01:26:53Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error TS1002: Unterminated string literal.",
+  "poc_check_version": 2
 }

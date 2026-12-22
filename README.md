@@ -1,145 +1,68 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=AI%20Idea%20Resurrection%20Lab&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Abandoned%20issues%20brought%20back%20to%20life%20by%20AI&descAlignY=58&descSize=16&animation=fadeIn" />
+<img alt="AI Idea Resurrection Lab" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=AI%20Idea%20Resurrection%20Lab&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Open%20feature%20requests%20that%20went%20quiet&descAlignY=58&descSize=16" />
 
-<!-- SECTION:header -->
+**Popular feature requests that are still open and that nobody has touched for a year.**<br/>
+Each week the lab picks one, reads the thread and the code's dependencies, and publishes a sourced write-up.
 
-> **Every abandoned GitHub issue is a spark that never ignited.**
-> This lab finds them, analyses them with Groq, and ships a daily analysis — plus a syntax-validated PoC when the language is supported.
+[![CI](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/ci.yml)
+[![Weekly run](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/daily-resurrection.yml/badge.svg)](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/daily-resurrection.yml)
+[![License MIT](https://img.shields.io/badge/License-MIT-6C63FF)](LICENSE)
 
-<br/>
-
-[![updates daily](https://img.shields.io/badge/updates-daily-00D9A5?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions)
-[![powered by Groq](https://img.shields.io/badge/Powered%20by-Groq-FF6B35?style=for-the-badge&logoColor=white)](https://groq.com)
-[![license MIT](https://img.shields.io/badge/License-MIT-6C63FF?style=for-the-badge)](LICENSE)
-[![built by Mo](https://img.shields.io/badge/Built%20by-Mo%20Abdelkarim-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohamed-abdelkarim-56771b316/)
-<!-- END:header -->
+**[Browse and search the lab &rarr;](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/)**
 
 </div>
 
 ---
 
-## 💡 What Is This?
+## 🔬 Latest
 
-```python
-def resurrect(issue):
-    """
-    SCAN   -> find forgotten, stale & abandoned GitHub issues
-    FEED   -> run them through Groq-powered AI analysis
-    GET    -> technical breakdown + PoC code + impact score
-    SHIP   -> auto-publish results daily via GitHub Actions
-    """
-    return Revival(issue).analyze().score().publish()  # every single day
+The first sourced analysis is on its way.
+
+## 📊 Numbers
+
+| Sourced analyses | Still open upstream | Repos | Compiled PoCs | Archive |
+|:---:|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 | 213 |
+
+## How it works
+
+1. **Scan.** Search 56 well-known repositories for open issues with 20+ reactions and no activity for 12 months.
+2. **Re-check.** Ask GitHub whether the issue is still open right before the analysis.
+3. **Collect sources.** The issue, its most supported and latest comments, the repository facts and the dependency files.
+4. **Write.** An LLM (gpt-oss-120b on Groq) drafts the analysis from those sources only.
+5. **Verify.** Code, not the model, checks the draft. Quotes must appear word for word in the cited source, and known technologies or version numbers that no source mentions cause a rejection.
+6. **Compile.** A proof of concept is published only if it passes a syntax or compile check. It is never run.
+
+The **demand score** is arithmetic, not opinion: reactions 60%, comments 20%, stars 20%, each on a log scale ([scoring.py](scripts/scoring.py)).
+
+**Limits.** Quote checks prove that a source says something, not that the conclusion drawn from it is right. Designs and hour estimates are model output. Treat a write-up as a starting point for reading the thread.
+
+## The archive
+
+The first 213 write-ups (May to December 2026) came from an earlier version of this pipeline. An audit in December 2026 found that it scanned *closed* issues and let the model write from memory, so many of its ideas were not abandoned and some claims are wrong.
+
+- 105 were closed upstream as completed, 27 of them by a linked commit or merged PR
+- 107 were closed as not planned
+- 103 of 146 PoC files pass today's syntax or compile check
+
+They stay online with a warning and their real upstream status, and count toward nothing above.
+
+## Run it yourself
+
+```bash
+cp .env.example .env    # set GITHUB_TOKEN and GROQ_API_KEY
+pip install -r requirements.txt
+python scripts/runner.py
 ```
-
-Think of it as **a robot archaeologist for open source**, unearthing buried potential
-and turning forgotten ideas into actionable engineering.
-
----
-
-<div align="center">
-
-<!-- SECTION:stats -->
-## 📊 Live Stats
-
-<table>
-  <tr>
-    <td align="center"><b>🧬 Resurrections</b></td>
-    <td align="center"><b>🗂️ Repos Covered</b></td>
-    <td align="center"><b>💥 Avg Impact</b></td>
-    <td align="center"><b>⏱️ Avg Effort</b></td>
-  </tr>
-  <tr>
-    <td align="center"><code>213</code></td>
-    <td align="center"><code>42</code></td>
-    <td align="center"><code>6.44 / 10</code></td>
-    <td align="center"><code>~61.71h</code></td>
-  </tr>
-</table>
-
-<sub>💬 Comments posted: 4/137 &nbsp;&#183;&nbsp; 🔬 PoC coverage: 146/213 &nbsp;&#183;&nbsp; 📜 RFC coverage: 189/213</sub><br/>
-<sub>🕐 Last updated: 2026-12-21T21:45:22</sub>
-<!-- END:stats -->
-
-</div>
-
----
-
-<!-- SECTION:last -->
-## 🔬 Latest Resurrection
-
-<table>
-  <tr>
-    <td>
-      <b><a href="https://github.com/open-webui/open-webui/issues/715">feat: Improvments to Collections RAG</a></b><br/>
-      <sub>📦 <code>open-webui/open-webui</code> &nbsp;&#183;&nbsp; 💥 Impact: <b>6/10</b> &nbsp;&#183;&nbsp; 🗓️ 2026-12-21</sub><br/><br/>
-      <i>LangChain 0.2 introduced multi‑tenant support, simplifying per‑user collection handling in Open WebUI.</i>
-    </td>
-  </tr>
-</table><!-- END:last -->
-
----
-
-<!-- SECTION:hall-of-fame -->
-## 🏆 Hall of Fame
-
-| Rank | Title | Repo | Impact | Why It Matters |
-|:----:|-------|------|:------:|----------------|
-| 🥇 | [[React 19] Disabling prerendering siblings of suspended components breaking common pattern](https://github.com/facebook/react/issues/29898) | `facebook/react` | **9/10** | React's concurrent rendering advancements and new Cache API enable a solution. |
-| 🥈 | [Consider re-licensing to AL v2.0, as RocksDB has just done](https://github.com/facebook/react/issues/10191) | `facebook/react` | **9/10** | RocksDB re‑licensing to Apache‑2.0/GPL‑2 demonstrates feasibility for React and reflects broader open‑source license harmonization trends. |
-| 🥉 | [cmd/go: "package … is not in GOROOT" is confusing in module mode when the package would exist in GOPATH mode](https://github.com/golang/go/issues/38812) | `golang/go` | **9/10** | Go modules became the default build system in Go 1.16, changing module vs GOPATH behavior. |<!-- END:hall-of-fame -->
-
----
-
-## ⚙️ Tech Stack
-
-<table>
-  <tr>
-    <th>Layer</th>
-    <th>Technology</th>
-    <th>Why</th>
-  </tr>
-  <tr>
-    <td>🤖 AI Engine</td>
-    <td><a href="https://groq.com">Groq LPU</a></td>
-    <td>Fastest inference available, sub-second responses at scale</td>
-  </tr>
-  <tr>
-    <td>🔎 Data Source</td>
-    <td>GitHub Issues API</td>
-    <td>Scans thousands of repos for stale, high-upvote abandoned issues</td>
-  </tr>
-  <tr>
-    <td>🔄 Automation</td>
-    <td>GitHub Actions</td>
-    <td>Daily weekday cron (1×) + manual dispatch</td>
-  </tr>
-  <tr>
-    <td>📝 Output</td>
-    <td>Structured Markdown</td>
-    <td>Technical analysis + optional syntax-validated PoC + impact score</td>
-  </tr>
-  <tr>
-    <td>🐍 Language</td>
-    <td>Python 3.12</td>
-    <td>Clean pipeline: scanner → analyzer → generator → publisher</td>
-  </tr>
-</table>
-
----
-
-## Setup
-
-1. Copy `.env.example` → `.env` and set `GITHUB_TOKEN`, `GROQ_API_KEY`, and optionally `COMMENT_GITHUB_TOKEN` (PAT for upstream issue comments).
-2. `pip install -r requirements.txt`
-3. `python scripts/runner.py`
-
-**Quality rules:** max 1 resurrection/weekday · `has_poc` only when `poc_validated` · unsupported languages ship analysis/RFC only · see `CONTRIBUTING.md`.
 
 ```bash
 pytest -q
 ruff check scripts tests
+python scripts/site_generator.py --out _site
 ```
+
+PoC checks use `tsc`, `go` and `rustc` when installed. See [CONTRIBUTING.md](CONTRIBUTING.md) for the pipeline rules.
 
 ---
 
@@ -189,10 +112,6 @@ ruff check scripts tests
 
 ---
 
-<!-- SECTION:footer -->
 <div align="center">
-<sub>🧬 Auto-generated by <b>Resurrection Bot 🧬</b> &nbsp;·&nbsp; Last run: 2026-12-21T21:45:22 &nbsp;·&nbsp; <a href="LICENSE">MIT License</a></sub>
+<sub>Generated by <b>Resurrection Bot 🧬</b> &middot; 2026-12-22 &middot; <a href="LICENSE">MIT License</a></sub>
 </div>
-<!-- END:footer -->
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=120&section=footer" />

@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [still open](https://github.com/kubernetes/kubernetes/issues/122753).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: DaemonSet dynamic/scaled resources based on node type
 
 > Introduce dynamic and scaled resource allocation for DaemonSets based on node type in Kubernetes.

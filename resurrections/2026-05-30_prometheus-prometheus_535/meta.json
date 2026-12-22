@@ -17,5 +17,12 @@
     "ingestion",
     "bulk-import"
   ],
-  "original_url": "https://github.com/prometheus/prometheus/issues/535"
+  "original_url": "https://github.com/prometheus/prometheus/issues/535",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2020-11-26T05:26:27Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

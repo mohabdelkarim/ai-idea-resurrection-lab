@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/Comfy-Org/ComfyUI/issues/12985) on 2026-04-26.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Feedback on update frequency and stability
 
 > ComfyUI should adopt a stable release channel to reduce breaking changes for active users.

@@ -1,1 +1,86 @@
-import { promises as fs } from \"fs\";\n\n/**\n * A value that can be awaited – either a direct value or a PromiseLike.\n */\nexport type Awaitable<T> = T | PromiseLike<T>;\n\n/**\n * Executes a callback that may return a value synchronously or asynchronously.\n * The result is always returned as a Promise.\n */\nexport async function runCallback<T>(cb: () => Awaitable<T>): Promise<T> {\n  try {\n    const result = await cb();\n    return result;\n  } catch (err) {\n    console.error(\"runCallback error:\", err);\n    throw err;\n  }\n}\n\n/**\n * Demonstrates usage of runCallback with synchronous, asynchronous, and real async I/O.\n */\nexport async function demo(): Promise<void> {\n  // Synchronous callback\n  const sync = await runCallback(() => 123);\n  console.log(\"sync result:\", sync);\n\n  // Asynchronous callback returning a Promise\n  const asyncRes = await runCallback(() => Promise.resolve(456));\n  console.log(\"async result:\", asyncRes);\n\n  // Real async work – reading this source file\n  const fileSnippet = await runCallback(async () => {\n    const data = await fs.readFile(__filename, \"utf8\");\n    return data.slice(0, 30);\n  });\n  console.log(\"file snippet:\", fileSnippet);\n}\n\n/**\n * Mimics Promise.then but accepts an Awaitable as the initial value and the callback.\n */\nexport function thenLike<T, U>(value: Awaitable<T>, fn: (arg: T) => Awaitable<U>): Promise<U> {\n  return Promise.resolve(value).then(arg => fn(arg));\n}\n\n/**\n * Utility that maps over an Awaitable, preserving the Awaitable nature of the result.\n */\nexport async function mapAwaitable<T, U>(input: Awaitable<T>, mapper: (v: T) => Awaitable<U>): Promise<U> {\n  try {\n    const val = await input;\n    return await mapper(val);\n  } catch (e) {\n    console.error(\"mapAwaitable error:\", e);\n    throw e;\n  }\n}\n\n/**\n * Tests for thenLike with both sync and async callbacks.\n */\nexport async function testThenLike(): Promise<void> {\n  const resSync = await thenLike(10, x => x * 2);\n  console.log(\"thenLike sync:\", resSync);\n\n  const resAsync = await thenLike(Promise.resolve(20), async x => {\n    return x + 5;\n  });\n  console.log(\"thenLike async:\", resAsync);\n}\n\n// Execute demos with top‑level error handling\n(async () => {\n  try {\n    await demo();\n    await testThenLike();\n    // Demonstrate mapAwaitable\n    const mapped = await mapAwaitable(\"hello\", s => s.toUpperCase());\n    console.log(\"mapped result:\", mapped);\n  } catch (e) {\n    console.error(\"Unexpected error in demo execution:\", e);\n  }\n})();
+import { promises as fs } from "fs";
+
+/**
+ * A value that can be awaited – either a direct value or a PromiseLike.
+ */
+export type Awaitable<T> = T | PromiseLike<T>;
+
+/**
+ * Executes a callback that may return a value synchronously or asynchronously.
+ * The result is always returned as a Promise.
+ */
+export async function runCallback<T>(cb: () => Awaitable<T>): Promise<T> {
+  try {
+    const result = await cb();
+    return result;
+  } catch (err) {
+    console.error("runCallback error:", err);
+    throw err;
+  }
+}
+
+/**
+ * Demonstrates usage of runCallback with synchronous, asynchronous, and real async I/O.
+ */
+export async function demo(): Promise<void> {
+  // Synchronous callback
+  const sync = await runCallback(() => 123);
+  console.log("sync result:", sync);
+
+  // Asynchronous callback returning a Promise
+  const asyncRes = await runCallback(() => Promise.resolve(456));
+  console.log("async result:", asyncRes);
+
+  // Real async work – reading this source file
+  const fileSnippet = await runCallback(async () => {
+    const data = await fs.readFile(__filename, "utf8");
+    return data.slice(0, 30);
+  });
+  console.log("file snippet:", fileSnippet);
+}
+
+/**
+ * Mimics Promise.then but accepts an Awaitable as the initial value and the callback.
+ */
+export function thenLike<T, U>(value: Awaitable<T>, fn: (arg: T) => Awaitable<U>): Promise<U> {
+  return Promise.resolve(value).then(arg => fn(arg));
+}
+
+/**
+ * Utility that maps over an Awaitable, preserving the Awaitable nature of the result.
+ */
+export async function mapAwaitable<T, U>(input: Awaitable<T>, mapper: (v: T) => Awaitable<U>): Promise<U> {
+  try {
+    const val = await input;
+    return await mapper(val);
+  } catch (e) {
+    console.error("mapAwaitable error:", e);
+    throw e;
+  }
+}
+
+/**
+ * Tests for thenLike with both sync and async callbacks.
+ */
+export async function testThenLike(): Promise<void> {
+  const resSync = await thenLike(10, x => x * 2);
+  console.log("thenLike sync:", resSync);
+
+  const resAsync = await thenLike(Promise.resolve(20), async x => {
+    return x + 5;
+  });
+  console.log("thenLike async:", resAsync);
+}
+
+// Execute demos with top‑level error handling
+(async () => {
+  try {
+    await demo();
+    await testThenLike();
+    // Demonstrate mapAwaitable
+    const mapped = await mapAwaitable("hello", s => s.toUpperCase());
+    console.log("mapped result:", mapped);
+  } catch (e) {
+    console.error("Unexpected error in demo execution:", e);
+  }
+})();

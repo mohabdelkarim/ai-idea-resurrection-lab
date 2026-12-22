@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/nodejs/node/issues/50963) on 2025-03-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: enable corepack by default
 
 > Enable corepack by default for Node.js projects using 'packageManager' in package.json.

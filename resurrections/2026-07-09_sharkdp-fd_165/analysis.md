@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/sharkdp/fd/issues/165) on 2018-10-27.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Search based on file timestamps (atime, ctime, mtime)
 
 > Implement timestamp-based file search in fd, similar to find's -atime, -ctime, and -mtime flags.

@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/kubernetes/kubernetes/issues/53248) on 2024-04-03.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: kubectl provides a way to find which RoleBinding/ClusterRoleBinding is related to a serviceAccount
 
 > kubectl should provide a command to find RoleBinding/ClusterRoleBinding related to a serviceAccount.

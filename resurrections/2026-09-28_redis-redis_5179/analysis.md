@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/redis/redis/issues/5179) on 2020-08-09.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: maybe an optimizable point for zadd operation
 
 > Redis can skip node removal in ZADD when score delta does not alter element rank.

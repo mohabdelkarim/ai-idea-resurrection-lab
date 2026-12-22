@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/BurntSushi/ripgrep/issues/665) on 2023-09-25 by [this change](https://github.com/BurntSushi/ripgrep/pull/2610).
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Option to print file paths as file URLs
 
 > Add a `--file-url` flag to ripgrep so matched file paths are printed as `file://` URLs,

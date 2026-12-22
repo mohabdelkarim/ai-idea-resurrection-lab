@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/kubernetes/kubernetes/issues/85963) on 2020-10-14.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: Add Support to Deny RBAC Rules
 
 > Add deny rules to Kubernetes RBAC to enhance access control and restrict permissions more effectively.

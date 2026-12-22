@@ -16,5 +16,12 @@
     "compiler",
     "ppc32"
   ],
-  "original_url": "https://github.com/golang/go/issues/22885"
+  "original_url": "https://github.com/golang/go/issues/22885",
+  "upstream": {
+    "state": "closed",
+    "reason": "not_planned",
+    "closed_at": "2026-01-02T13:57:30Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

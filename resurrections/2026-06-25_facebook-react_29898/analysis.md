@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/29898) on 2025-01-08.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: [React 19] Disabling prerendering siblings of suspended components breaking common pattern
 
 > The React 19 change breaks a common data fetching pattern, causing performance issues.

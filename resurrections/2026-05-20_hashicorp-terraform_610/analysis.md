@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/hashicorp/terraform/issues/610) on 2022-08-30.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: capture output of provisioners into variables
 
 > Capture the output of provisioners into Terraform variables for use in other resources.

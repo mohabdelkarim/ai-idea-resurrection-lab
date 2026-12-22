@@ -17,5 +17,12 @@
     "authentication",
     "typescript"
   ],
-  "original_url": "https://github.com/open-webui/open-webui/issues/483"
+  "original_url": "https://github.com/open-webui/open-webui/issues/483",
+  "upstream": {
+    "state": "closed",
+    "reason": "completed",
+    "closed_at": "2024-08-19T14:52:24Z",
+    "fixed_by": ""
+  },
+  "pipeline_version": 1
 }

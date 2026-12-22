@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/1437) on 2025-05-24.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: feat: Tier 1 support for LocalAI
 
 > Open-webui will natively support LocalAI tier‑1 features, enabling seamless TTS, STT, and image generation.

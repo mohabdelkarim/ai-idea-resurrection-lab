@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/sveltejs/svelte/issues/5312) on 2024-10-29.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: $$slots with conditional/reactive content?
 
 > Enhance Svelte's $$slots feature to support conditional and reactive content.

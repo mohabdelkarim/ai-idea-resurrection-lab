@@ -1,3 +1,12 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as completed](https://github.com/prometheus/prometheus/issues/4633) on 2020-03-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+>
+> The proof of concept does not pass a syntax or standalone compile check.
+<!-- /STATUS -->
+
 # Analysis: Monitoring kubernetes with prometheus from outside of k8s cluster.
 
 > Enable Prometheus to monitor Kubernetes clusters from outside the cluster securely and efficiently.

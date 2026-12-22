@@ -1,3 +1,10 @@
+<!-- STATUS -->
+> [!WARNING]
+> **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/21291) on 2023-08-23.
+>
+> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+<!-- /STATUS -->
+
 # Analysis: proposal: Go 2: remove bare return
 
 > The proposal to remove bare returns in Go 2 was abandoned but can be revisited with modern tooling and community.
