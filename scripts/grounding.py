@@ -26,8 +26,34 @@ BODY_MAX_CHARS = 1500
 COMMENT_MAX_CHARS = 450
 MAX_COMMENTS = 6
 MAX_LINKED_PRS = 12
+MAX_REFERENCED = 2
 MIN_QUOTE_CHARS = 12
 MIN_CITATIONS = 2
+
+
+_ISSUE_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/issues/(\d+)")
+
+
+def referenced_issues(texts: list[str], number: int) -> list[int]:
+    """Issue numbers linked from the thread, latest first, without the issue itself.
+
+    Only the number is used, so links that predate a repository rename still work.
+    """
+    found = [int(match) for text in texts for match in _ISSUE_URL.findall(str(text))]
+    return [n for n in dict.fromkeys(reversed(found)) if n != number][:MAX_REFERENCED]
+
+
+def _referenced_source(repo: str, number: int, index: int, token: str) -> Source | None:
+    issue = _get(f"/repos/{repo}/issues/{number}", token)
+    if not isinstance(issue, dict) or "pull_request" in issue:
+        return None
+    comments = _get(f"/repos/{repo}/issues/{number}/comments", token, {"per_page": 100}) or []
+    insiders = [c for c in comments if c.get("author_association") in ("MEMBER", "OWNER", "COLLABORATOR")]
+    lines = [f"{issue.get('title', '')} [{issue.get('state')} {issue.get('state_reason') or ''}]",
+             str(issue.get("body") or "")[:COMMENT_MAX_CHARS]]
+    lines += [f"{c['user']['login']}: {str(c.get('body') or '')[:COMMENT_MAX_CHARS]}" for c in insiders[:2]]
+    return Source(f"REF{index}", f"Issue #{number} linked from the thread", str(issue.get("html_url") or ""),
+                  "\n".join(lines))
 
 
 @dataclass(frozen=True)
@@ -126,6 +152,13 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
             Source(f"C{index}", f"Comment by {author} ({role}, {date})", str(comment.get("html_url") or issue_url),
                    str(comment["body"]).strip()[:COMMENT_MAX_CHARS])
         )
+
+    # Discussions often move to another issue; without it the analysis misses what happened.
+    texts = [str(c.get("body") or "") for c in comments]
+    for index, ref in enumerate(referenced_issues(texts, number), start=1):
+        source = _referenced_source(repo, ref, index, token)
+        if source:
+            sources.append(source)
 
     total = int(issue.get("comments") or 0)
     if total > len(picked):

@@ -925,6 +925,15 @@ def _review(client: Groq, draft: str, sources: list[Source], issue_id: Any) -> l
     return [str(problem)[:300] for problem in problems][:8]
 
 
+_SOURCE_ID = r"(?:C\d+|REF\d+|ISSUE|REPO|PRS|NOTE)"
+_SOURCE_REFS = re.compile(rf"\s*[(\[]{_SOURCE_ID}(?:\s*[,;&]\s*{_SOURCE_ID})*[)\]]")
+
+
+def _strip_source_ids(text: str) -> str:
+    """Source ids are prompt plumbing and must not reach a published page."""
+    return _SOURCE_REFS.sub("", str(text))
+
+
 def _generate_metadata(client: Groq, issue: dict[str, Any], sources: list[Source], score: int) -> dict[str, Any]:
     """Generate the analysis. A draft must pass the checks in code and then a review."""
     issue_id = issue.get("issue_number", "?")
@@ -937,6 +946,8 @@ def _generate_metadata(client: Groq, issue: dict[str, Any], sources: list[Source
         if raw.get("__skip__"):
             raise AnalysisRejected(f"__skip__: {str(raw.get('reason', 'model requested skip')).strip()}")
         metadata = _coerce_metadata(raw, issue)
+        for field in _PROSE_FIELDS:
+            metadata[field] = _strip_source_ids(metadata.get(field, ""))
         metadata["impact_score"] = score
         metadata["evidence"] = verified_citations(raw.get("evidence"), sources)
         # PoC and RFC are produced later and checked on their own.
@@ -985,7 +996,7 @@ def _generate_rfc(client: Groq, issue: dict[str, Any], metadata: dict[str, Any],
     """Return a complete, grounded RFC, or an empty string."""
     issue_id = issue.get("issue_number", "?")
     raw = _call_api(client, _SYSTEM_RFC, _build_rfc_prompt(issue, metadata), MAX_TOKENS_RFC, f"#{issue_id} rfc")
-    text = _format_rfc(str(raw.get("rfc_content", "")))
+    text = _format_rfc(_strip_source_ids(raw.get("rfc_content", "")))
     invented = ungrounded_terms(text, sources)
     if invented:
         LOGGER.warning("[Analyzer #%s] RFC dropped, ungrounded: %s", issue_id, ", ".join(invented))

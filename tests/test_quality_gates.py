@@ -26,6 +26,7 @@ from analyzer import (  # noqa: E402
     _normalize_tags,
     _rfc_has_required_sections,
     _sanitize_raw_json,
+    _strip_source_ids,
     _triage,
     validate_analysis,
 )
@@ -34,7 +35,7 @@ from poc_validator import normalize_code, validate_poc_code  # noqa: E402
 from scanner import build_search_query, is_abandoned  # noqa: E402
 from scoring import demand_score  # noqa: E402
 from archive_audit import build_banner  # noqa: E402
-from grounding import Source, ungrounded_terms, verified_citations  # noqa: E402
+from grounding import Source, referenced_issues, ungrounded_terms, verified_citations  # noqa: E402
 from site_generator import build_site, site_entry  # noqa: E402
 from stats import compute_progress  # noqa: E402
 from upstream import parse_issue_node  # noqa: E402
@@ -354,3 +355,13 @@ def test_rfc_titles_become_headings() -> None:
     assert _rfc_has_required_sections(text)
     assert text.startswith("## Summary\n\nText")
     assert not _rfc_has_required_sections(_format_rfc("Summary\nonly"))
+
+
+def test_source_ids_never_reach_the_page() -> None:
+    assert _strip_source_ids("Concerns were raised (C4) and moved (C5, C6). See [REF1].") == "Concerns were raised and moved. See."
+    assert _strip_source_ids("Call passive() (optional).") == "Call passive() (optional)."
+
+
+def test_follow_up_issues_are_found_across_renames() -> None:
+    texts = ["see https://github.com/facebook/react/issues/6436", "Filed https://github.com/facebook/react/issues/19651 now"]
+    assert referenced_issues(texts, 6436) == [19651]
