@@ -9,6 +9,10 @@ on:
         description: Refresh upstream status only, without a new analysis
         type: boolean
         default: false
+      extra:
+        description: Publish another analysis even if one was already made today
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -49,6 +53,7 @@ jobs:
         if: ${{ !inputs.archive_only }}
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ALLOW_EXTRA: ${{ inputs.extra }}
         run: python scripts/runner.py
 
       # A failed analysis must not discard the refreshed statuses; the job still ends red.

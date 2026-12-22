@@ -96,7 +96,8 @@ def run_pipeline() -> None:
     results: dict[str, bool] = {}
 
     already_today = count_todays_resurrections()
-    if already_today >= MAX_DAILY_RESURRECTIONS:
+    extra = os.environ.get("ALLOW_EXTRA", "").lower() == "true"
+    if already_today >= MAX_DAILY_RESURRECTIONS and not extra:
         LOGGER.info(
             "[Runner] Daily cap reached (%d/%d). Skipping pipeline.",
             already_today,
