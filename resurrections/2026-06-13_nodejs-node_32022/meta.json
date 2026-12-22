@@ -19,6 +19,7 @@
   "original_url": "https://github.com/nodejs/node/issues/32022",
   "upstream": {
     "state": "closed",
+    "created_at": "2020-02-29T10:21:05Z",
     "reason": "not_planned",
     "closed_at": "2023-05-05T01:26:53Z",
     "fixed_by": ""

@@ -20,6 +20,7 @@
   "original_url": "https://github.com/prometheus/prometheus/issues/535",
   "upstream": {
     "state": "closed",
+    "created_at": "2015-02-17T22:30:21Z",
     "reason": "completed",
     "closed_at": "2020-11-26T05:26:27Z",
     "fixed_by": ""

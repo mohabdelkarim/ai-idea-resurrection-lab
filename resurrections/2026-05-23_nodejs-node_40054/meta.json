@@ -20,6 +20,7 @@
   "original_url": "https://github.com/nodejs/node/issues/40054",
   "upstream": {
     "state": "closed",
+    "created_at": "2021-09-09T15:30:42Z",
     "reason": "not_planned",
     "closed_at": "2023-05-07T09:23:07Z",
     "fixed_by": ""

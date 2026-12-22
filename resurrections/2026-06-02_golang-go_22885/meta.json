@@ -19,6 +19,7 @@
   "original_url": "https://github.com/golang/go/issues/22885",
   "upstream": {
     "state": "closed",
+    "created_at": "2017-11-27T08:58:21Z",
     "reason": "not_planned",
     "closed_at": "2026-01-02T13:57:30Z",
     "fixed_by": ""

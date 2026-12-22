@@ -24,6 +24,7 @@
   "commented_at": "2026-07-10T15:34:13+00:00",
   "upstream": {
     "state": "closed",
+    "created_at": "2024-02-13T14:14:11Z",
     "reason": "completed",
     "closed_at": "2025-01-16T23:39:12Z",
     "fixed_by": "https://github.com/react/react/pull/30774"

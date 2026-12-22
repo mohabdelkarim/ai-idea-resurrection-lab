@@ -24,6 +24,7 @@
   "commented_at": "2026-06-25T18:04:58+00:00",
   "upstream": {
     "state": "closed",
+    "created_at": "2024-06-14T13:19:59Z",
     "reason": "completed",
     "closed_at": "2025-01-08T16:15:44Z",
     "fixed_by": ""

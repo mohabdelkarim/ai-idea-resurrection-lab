@@ -19,6 +19,7 @@
   "original_url": "https://github.com/kubernetes/kubernetes/issues/484",
   "upstream": {
     "state": "closed",
+    "created_at": "2014-07-16T05:26:24Z",
     "reason": "not_planned",
     "closed_at": "2024-04-28T22:50:51Z",
     "fixed_by": ""

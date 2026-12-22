@@ -20,6 +20,7 @@
   "original_url": "https://github.com/alacritty/alacritty/issues/607",
   "upstream": {
     "state": "closed",
+    "created_at": "2017-06-11T06:33:40Z",
     "reason": "completed",
     "closed_at": "2021-10-23T07:16:48Z",
     "fixed_by": "https://github.com/alacritty/alacritty/pull/5403"
