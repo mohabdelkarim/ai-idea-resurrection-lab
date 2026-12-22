@@ -1,13 +1,13 @@
-"""poc_validator.py
+"""Syntax and compile gate for generated PoCs.
 
-Language-aware syntax / parse gate for generated PoCs.
-No network access and no arbitrary execution beyond compiler front-ends.
+Python is byte-compiled, TypeScript/JavaScript are parsed by `tsc`, Go and Rust
+are compiled. PoC code is never executed.
 """
 from __future__ import annotations
 
 import logging
 import os
-import py_compile
+import re
 import shutil
 import subprocess
 import tempfile
@@ -17,6 +17,11 @@ from pathlib import Path
 LOGGER = logging.getLogger(__name__)
 
 SUPPORTED_LANGUAGES = frozenset({"python", "typescript", "javascript", "go", "rust"})
+COMPILE_TIMEOUT = 90
+# TS1xxx are parser errors. Anything else (unresolved modules, missing types) is
+# expected for a standalone sketch and does not mean the file is malformed.
+_TS_SYNTAX_ERROR = re.compile(r"error TS1\d{3}:.*")
+_ESCAPES = {"n": "\n", "t": "\t", "r": "", '"': '"', "'": "'", "\\": "\\"}
 
 
 @dataclass(frozen=True)
@@ -24,126 +29,71 @@ class PocValidationResult:
     ok: bool
     language: str
     error: str = ""
+    # True when the toolchain is missing, so nothing was learned about the code.
+    skipped: bool = False
 
 
-def _run(cmd: list[str], cwd: Path | None = None, timeout: int = 60) -> tuple[int, str]:
+def normalize_code(code: str) -> str:
+    """Undo double-escaped output, where a whole file arrives as one line of \\n."""
+    source = str(code or "").strip()
+    if len(source.splitlines()) <= 3 and source.count("\\n") >= 3:
+        source = re.sub(r"\\(.)", lambda m: _ESCAPES.get(m.group(1), m.group(0)), source)
+    return source.strip() + "\n" if source.strip() else ""
+
+
+def _compile(cmd: list[str], language: str, cwd: Path) -> PocValidationResult:
+    binary = shutil.which(cmd[0])
+    if binary is None:
+        return PocValidationResult(False, language, f"{cmd[0]} not available", skipped=True)
     try:
-        completed = subprocess.run(
-            cmd,
-            cwd=str(cwd) if cwd else None,
-            capture_output=True,
-            text=True,
-            timeout=timeout,
-            check=False,
+        done = subprocess.run(
+            [binary, *cmd[1:]], cwd=cwd, capture_output=True, text=True,
+            encoding="utf-8", errors="replace", timeout=COMPILE_TIMEOUT, check=False,
         )
-    except FileNotFoundError as err:
-        return 127, str(err)
     except subprocess.TimeoutExpired:
-        return 124, f"timed out after {timeout}s"
-    stderr = (completed.stderr or "").strip()
-    stdout = (completed.stdout or "").strip()
-    detail = stderr or stdout
-    return completed.returncode, detail
+        return PocValidationResult(False, language, f"timed out after {COMPILE_TIMEOUT}s", skipped=True)
+    detail = (done.stderr.strip() or done.stdout.strip()).replace(str(cwd) + os.sep, "")
+    if cmd[0] == "tsc":
+        syntax_error = _TS_SYNTAX_ERROR.search(detail)
+        return PocValidationResult(syntax_error is None, language, syntax_error.group(0) if syntax_error else "")
+    return PocValidationResult(done.returncode == 0, language, detail if done.returncode else "")
 
 
 def _validate_python(code: str) -> PocValidationResult:
-    with tempfile.TemporaryDirectory(prefix="poc_py_") as tmp:
-        path = Path(tmp) / "main.py"
-        path.write_text(code, encoding="utf-8")
-        try:
-            py_compile.compile(str(path), doraise=True)
-        except py_compile.PyCompileError as err:
-            return PocValidationResult(False, "python", str(err))
+    try:
+        compile(code, "main.py", "exec")
+    except (SyntaxError, ValueError) as error:
+        return PocValidationResult(False, "python", str(error))
     return PocValidationResult(True, "python")
 
 
-def _validate_node(code: str, language: str) -> PocValidationResult:
-    if shutil.which("node") is None:
-        return PocValidationResult(False, language, "node binary not available")
-    with tempfile.TemporaryDirectory(prefix="poc_js_") as tmp:
-        ext = ".ts" if language == "typescript" else ".js"
-        path = Path(tmp) / f"main{ext}"
-        path.write_text(code, encoding="utf-8")
-        # node --check works for JS; for TS we still use --check which parses as JS
-        # unless the file uses TS-only syntax that breaks parse — acceptable gate.
-        code_rc, detail = _run(["node", "--check", str(path)])
-        if code_rc != 0:
-            return PocValidationResult(False, language, detail or f"exit {code_rc}")
-    return PocValidationResult(True, language)
-
-
-def _validate_go(code: str) -> PocValidationResult:
-    if shutil.which("go") is None:
-        return PocValidationResult(False, "go", "go binary not available")
-    with tempfile.TemporaryDirectory(prefix="poc_go_") as tmp:
-        root = Path(tmp)
-        (root / "go.mod").write_text("module poc\n\ngo 1.22\n", encoding="utf-8")
-        (root / "main.go").write_text(code, encoding="utf-8")
-        env = os.environ.copy()
-        env["GO111MODULE"] = "on"
-        try:
-            completed = subprocess.run(
-                ["go", "build", "-o", os.devnull, "."],
-                cwd=str(root),
-                capture_output=True,
-                text=True,
-                timeout=90,
-                check=False,
-                env=env,
-            )
-        except (FileNotFoundError, subprocess.TimeoutExpired) as err:
-            return PocValidationResult(False, "go", str(err))
-        if completed.returncode != 0:
-            detail = (completed.stderr or completed.stdout or "").strip()
-            return PocValidationResult(False, "go", detail or f"exit {completed.returncode}")
-    return PocValidationResult(True, "go")
-
-
-def _validate_rust(code: str) -> PocValidationResult:
-    if shutil.which("rustc") is None:
-        return PocValidationResult(False, "rust", "rustc binary not available")
-    with tempfile.TemporaryDirectory(prefix="poc_rs_") as tmp:
-        path = Path(tmp) / "lib.rs"
-        path.write_text(code, encoding="utf-8")
-        out = Path(tmp) / "lib.rlib"
-        code_rc, detail = _run(
-            ["rustc", "--edition", "2021", "--crate-type", "lib", str(path), "-o", str(out)],
-            timeout=90,
-        )
-        if code_rc != 0:
-            return PocValidationResult(False, "rust", detail or f"exit {code_rc}")
-    return PocValidationResult(True, "rust")
-
-
 def validate_poc_code(code: str, language: str) -> PocValidationResult:
-    """
-    Validate PoC source for the given language.
-    Returns ok=False with an error message when validation fails or language is unsupported.
-    """
     lang = str(language or "").strip().lower()
     source = str(code or "").strip()
     if not source:
         return PocValidationResult(False, lang or "unknown", "empty PoC code")
     if lang not in SUPPORTED_LANGUAGES:
-        return PocValidationResult(
-            False,
-            lang or "unknown",
-            f"unsupported PoC language '{lang}' — ship analysis/RFC only",
-        )
+        return PocValidationResult(False, lang or "unknown", f"unsupported PoC language '{lang}'")
 
     if lang == "python":
         result = _validate_python(source)
-    elif lang in {"typescript", "javascript"}:
-        result = _validate_node(source, lang)
-    elif lang == "go":
-        result = _validate_go(source)
-    elif lang == "rust":
-        result = _validate_rust(source)
     else:
-        result = PocValidationResult(False, lang, f"no validator for {lang}")
+        with tempfile.TemporaryDirectory(prefix="poc_") as tmp:
+            root = Path(tmp)
+            name = {"typescript": "main.ts", "javascript": "main.js", "go": "main.go", "rust": "lib.rs"}[lang]
+            # JSX is only legal in .tsx files.
+            if lang == "typescript" and re.search(r"</\w|/>", source):
+                name = "main.tsx"
+            (root / name).write_text(source, encoding="utf-8")
+            if lang == "go":
+                (root / "go.mod").write_text("module poc\n\ngo 1.22\n", encoding="utf-8")
+                cmd = ["go", "build", "-o", os.devnull, "."]
+            elif lang == "rust":
+                cmd = ["rustc", "--edition", "2021", "--crate-type", "lib", "--emit", "metadata", name]
+            else:
+                cmd = ["tsc", "--noEmit", "--allowJs", "--skipLibCheck", "--target", "es2022",
+                       "--module", "esnext", "--moduleResolution", "bundler", "--jsx", "preserve", name]
+            result = _compile(cmd, lang, root)
 
-    if result.ok:
-        LOGGER.info("[PoCValidator] %s PoC passed syntax gate.", lang)
-    else:
-        LOGGER.warning("[PoCValidator] %s PoC failed: %s", lang, result.error[:400])
+    LOGGER.info("[PoCValidator] %s: %s", lang, "ok" if result.ok else result.error[:300])
     return result

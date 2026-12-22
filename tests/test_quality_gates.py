@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -22,12 +24,14 @@ from analyzer import (  # noqa: E402
     validate_analysis,
 )
 from generator import _safe_format, build_meta  # noqa: E402
-from issue_commenter import _build_comment, _poc_note  # noqa: E402
-from poc_validator import validate_poc_code  # noqa: E402
-from scanner import (  # noqa: E402
-    _is_closed_as_completed,
-    is_abandoned,
-)
+from poc_validator import normalize_code, validate_poc_code  # noqa: E402
+from scanner import build_search_query, is_abandoned  # noqa: E402
+from scoring import demand_score  # noqa: E402
+from archive_audit import build_banner  # noqa: E402
+from grounding import Source, ungrounded_terms, verified_citations  # noqa: E402
+from site_generator import build_site, site_entry  # noqa: E402
+from stats import compute_progress  # noqa: E402
+from upstream import parse_issue_node  # noqa: E402
 
 
 def test_sanitize_raw_json_escapes_newlines_inside_strings() -> None:
@@ -135,42 +139,6 @@ def test_build_meta_includes_validation_fields() -> None:
     assert "poc_validation_error" in meta
 
 
-def test_comment_does_not_claim_working_code_without_validation() -> None:
-    meta = {
-        "impact_score": 5,
-        "effort_hours": 10,
-        "has_poc": True,
-        "poc_validated": False,
-        "poc_language": "python",
-        "one_line_why": "why it might work now - with better APIs",
-        "one_line_summary": "short summary of the idea",
-        "date": "2026-08-15",
-        "abandoned_date": "2020-01-01",
-        "reactions": 10,
-        "technology_tags": ["python"],
-        "repo": "psf/requests",
-        "issue_number": 1,
-    }
-    note = _poc_note(meta)
-    assert "Working" not in note
-    assert "notes" in note.lower() or "draft" in note.lower()
-    body = _build_comment(meta)
-    assert "Working" not in body
-    assert "automated pipeline" not in body.lower()
-    assert "Resurrection Score" not in body
-    assert "AI Idea Resurrection Lab" not in body
-    assert "Hey," in body
-    assert "analysis" in body.lower()
-    # No separator dashes in the comment prose (URLs may still use hyphens in paths)
-    prose = "\n".join(
-        line for line in body.splitlines()
-        if not line.startswith("<!--") and "http" not in line and "](" not in line
-    )
-    assert " - " not in prose
-    assert "—" not in prose
-    assert "–" not in prose
-
-
 def test_poc_validator_python_ok() -> None:
     code = "def main() -> None:\n    print(1)\n\nif __name__ == '__main__':\n    main()\n"
     result = validate_poc_code(code, "python")
@@ -187,22 +155,126 @@ def test_poc_validator_unsupported_language() -> None:
     assert result.ok is False
 
 
-def test_state_reason_completed() -> None:
-    assert _is_closed_as_completed({"state_reason": "completed"})
-    assert not _is_closed_as_completed({"state_reason": "not_planned"})
-
-
-def test_is_abandoned_skips_prs() -> None:
-    issue = {
-        "pull_request": {"url": "x"},
-        "reactions": {"+1": 100},
-        "state": "closed",
-        "updated_at": "2020-01-01T00:00:00Z",
-        "labels": [{"name": "feature-request"}],
-    }
-    assert is_abandoned(issue) is False
-
-
 def test_analysis_rejected_type() -> None:
     with pytest.raises(AnalysisRejected):
         raise AnalysisRejected("bad")
+
+
+# --- Source of issues -------------------------------------------------------
+
+def _raw_issue(**overrides: object) -> dict:
+    return {"state": "open", "reactions": {"+1": 100}, "updated_at": "2020-01-01T00:00:00Z", **overrides}
+
+
+def test_only_stale_open_issues_with_demand_qualify() -> None:
+    assert is_abandoned(_raw_issue())
+    assert not is_abandoned(_raw_issue(state="closed"))
+    assert not is_abandoned(_raw_issue(reactions={"+1": 3}))
+    assert not is_abandoned(_raw_issue(updated_at=datetime.now(timezone.utc).isoformat()))
+    assert not is_abandoned(_raw_issue(pull_request={"url": "x"}))
+
+
+def test_search_query_targets_open_stale_issues() -> None:
+    query = build_search_query("cli/cli", datetime(2026, 12, 22, tzinfo=timezone.utc))
+    assert query == "repo:cli/cli is:issue is:open reactions:>=20 updated:<2025-12-21"
+
+
+def test_upstream_status_reports_the_fixing_pr() -> None:
+    closer = {"__typename": "PullRequest", "merged": True, "url": "https://x/pull/1"}
+    node = {"state": "CLOSED", "stateReason": "COMPLETED", "closedAt": "2025-01-01T00:00:00Z",
+            "timelineItems": {"nodes": [{"closer": closer}]}}
+    assert parse_issue_node(node)["fixed_by"] == "https://x/pull/1"
+    closer["merged"] = False
+    assert parse_issue_node(node)["fixed_by"] == ""
+    assert parse_issue_node({"state": "OPEN"})["state"] == "open"
+
+
+# --- Grounding --------------------------------------------------------------
+
+OPEN_WEBUI = [
+    Source("ISSUE", "Original issue", "https://i", "Users should be able to create **collections** for themselves"),
+    Source("REPO", "Repository facts", "https://r", "Languages: Svelte, Python"),
+    Source("package.json", "Dependencies", "https://p", "svelte ^5.59.2\nvite ^5.4.0"),
+]
+
+
+def test_invented_stack_is_detected() -> None:
+    # Published on 2026-12-21 for a Svelte and FastAPI project.
+    text = "Prisma 5 offers multi\u2011tenant patterns and NextAuth.js 5 integrates with Next.js. LangChain 0.2 helps."
+    found = ungrounded_terms(text, OPEN_WEBUI)
+    assert {"Prisma", "NextAuth.js", "Next.js", "LangChain", "0.2"} <= set(found)
+
+
+def test_real_stack_and_plain_words_are_accepted() -> None:
+    assert ungrounded_terms("Add a Svelte page, built with Vite, and express the rule once.", OPEN_WEBUI) == []
+
+
+def test_only_verbatim_quotes_survive() -> None:
+    kept = verified_citations(
+        [
+            {"claim": "ok", "source": "ISSUE", "quote": "able to create collections for themselves."},
+            {"claim": "made up", "source": "ISSUE", "quote": "admins can already do this everywhere"},
+            {"claim": "wrong source", "source": "C9", "quote": "able to create collections"},
+            {"claim": "too short", "source": "ISSUE", "quote": "Users"},
+            "not a dict",
+        ],
+        OPEN_WEBUI,
+    )
+    assert [item["claim"] for item in kept] == ["ok"]
+
+
+def test_demand_score_is_monotonic_and_bounded() -> None:
+    assert demand_score(0, 0, 0) == 1
+    assert demand_score(10**6, 10**6, 10**6) == 10
+    assert demand_score(25, 10, 50_000) < demand_score(400, 10, 50_000)
+
+
+# --- PoC gate ---------------------------------------------------------------
+
+def test_double_escaped_code_is_restored() -> None:
+    assert normalize_code('import os\\nprint(\\"a\\")\\n\\nx = 1') == 'import os\nprint("a")\n\nx = 1\n'
+    untouched = 'a = 1\nb = 2\nc = 3\nprint("x\\n\\n\\n")\n'
+    assert normalize_code(untouched) == untouched
+
+
+@pytest.mark.skipif(shutil.which("tsc") is None, reason="tsc not installed")
+def test_typescript_is_parsed_as_typescript() -> None:
+    good = 'import * as vscode from "vscode";\ninterface Doc { id: string }\nclass A { constructor(private readonly d: Doc) {} }\n'
+    assert validate_poc_code(good, "typescript").ok
+    assert not validate_poc_code("interface Doc { id: ", "typescript").ok
+
+
+def test_missing_toolchain_is_reported_as_skipped(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("poc_validator.shutil.which", lambda _name: None)
+    assert validate_poc_code("package main", "go").skipped
+
+
+# --- Publishing -------------------------------------------------------------
+
+def _meta(**overrides: object) -> dict:
+    return {"title": "</script><b>x", "repo": "a/b", "issue_number": 1, "date": "2026-12-28", "impact_score": 7,
+            "one_line_why": "why", "original_url": "https://i", "resurrection_slug": "s", "pipeline_version": 2,
+            "upstream": {"state": "open"}, **overrides}
+
+
+def test_archive_never_mixes_into_headline_numbers() -> None:
+    old = _meta(pipeline_version=1, has_poc=True, impact_score=9, upstream={"state": "closed", "reason": "not_planned"})
+    progress = compute_progress([old, _meta(poc_validated=True)], datetime(2026, 12, 28, tzinfo=timezone.utc))
+    assert (progress["sourced_total"], progress["archive_total"]) == (1, 1)
+    assert progress["archive_upstream"]["not_planned"] == 1
+    assert [e["impact_score"] for e in progress["top_demand"]] == [7]
+
+
+def test_banner_only_where_needed() -> None:
+    assert build_banner(_meta()) == ""
+    assert "closed as completed" in build_banner(_meta(upstream={"state": "closed", "reason": "completed"}))
+    assert "Archived" in build_banner(_meta(pipeline_version=1))
+
+
+def test_site_escapes_titles_and_hides_unchecked_claims(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr("site_generator.load_all_metas", lambda: [_meta()])
+    assert build_site(tmp_path) == 1
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "</script><b>x" not in html and "{{" not in html
+    assert site_entry(_meta(pipeline_version=1))["why"] == ""

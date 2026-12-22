@@ -1,18 +1,18 @@
-# Proof of Concept: {issue_title}
+# Proof of concept: {issue_title}
 
 **Language:** {language}
-**Estimated run time:** < 5 minutes
+**Status:** passed a syntax or compile check; it has not been run or tested.
 
 ## Prerequisites
 
 {prerequisites}
 
-## How to Run
+## How to run
 
 ```bash
 {run_commands}
 ```
 
-## What This Demonstrates
+## What this demonstrates
 
 {one_line_summary}

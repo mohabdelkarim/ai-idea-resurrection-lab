@@ -6,25 +6,20 @@ import os
 import re
 import time
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 import requests
 
 from config import (
-    ABANDONED_LABELS,
     GRAVEYARD_FOLDER,
-    HIGH_DEMAND_UPVOTES_OVERRIDE,
     MAX_ISSUES_PER_REPO,
     MIN_QUALITY_BODY_CHARS,
-    MIN_QUALITY_COMMENTS,
-    MIN_QUALITY_REACTIONS,
     MIN_UPVOTES,
     MONTHS_STALE_THRESHOLD,
-    REPOS_TO_SCAN,
-    SCAN_PAGES_PER_REPO,
     REPO_ROTATION_COOLDOWN_DAYS,
+    REPOS_TO_SCAN,
     STATS_FOLDER,
 )
 
@@ -37,81 +32,8 @@ logging.basicConfig(
 LOGGER = logging.getLogger(__name__)
 MAX_BODY_LENGTH = 3000
 SECONDS_BETWEEN_REPOS = 2
-MAX_COMMENTS_TO_INSPECT = 12
-
-# Minimum upvotes (reactions +1) for an issue to be considered
-MIN_REACTIONS = MIN_UPVOTES  # from config
-# If reactions >= this, skip label check entirely
-HIGH_REACTIONS_OVERRIDE = HIGH_DEMAND_UPVOTES_OVERRIDE  # from config
-
 # File that tracks last-used date per repo slug
 REPO_ROTATION_FILE = Path(STATS_FOLDER) / "repo_rotation.json"
-
-# Labels that indicate an issue is already resolved / closed-as-done
-# (wontfix / by-design are handled separately as hard skips, not "solved")
-RESOLVED_LABELS = {
-    "completed", "done", "duplicate", "fixed", "implemented",
-    "released", "resolved",
-}
-
-# GitHub state_reason values that mean the issue was intentionally closed as done.
-# "not_planned" is a conscious decline — skipped by analyzer by-design gate.
-# "completed" / "duplicate" mean the work already shipped or was merged elsewhere.
-RESOLVED_STATE_REASONS = {"completed", "duplicate"}
-
-# Text patterns that signal the issue is already solved in practice.
-# Rules:
-#   - Each pattern must be specific enough to avoid false positives.
-#   - "not_planned" / "wontfix" issues are still wanted — do NOT add patterns
-#     that would accidentally match rejection language.
-#   - Add patterns here only for unambiguous "it ships / it exists" language.
-RESOLVED_TEXT_PATTERNS = [
-    re.compile(pattern, re.IGNORECASE) for pattern in [
-        # Generic "it already works" signals
-        r"\balready (?:available|implemented|supported|possible|works?|added)\b",
-        r"\bthis (?:is|was) (?:already )?(?:available|implemented|supported|fixed|done)\b",
-        r"\b(?:fixed|resolved|implemented|released|shipped) (?:in|by|since|with)\b",
-        r"\bduplicate of\b",
-        r"\byou can already\b",
-        r"\buse (?:the )?.+ instead\b",
-        r"\bavailable (?:in|via|through|as of)\b",
-        # Package-manager install signals (issue is packaged → already exists)
-        r"\bpackaged (?:for|in|on)\b",
-        r"\bhomebrew\b",
-        r"\bapt(?:-get)? install\b",
-        r"\bwinget install\b",
-        r"\bpacman -S\b",
-        r"\bscoop install\b",
-        r"\bchoco install\b",
-        r"\bsnapcraft\b",
-        r"\bflatpak install\b",
-        # Explicit close-as-done language
-        r"\bclosing (?:as|this as) (?:resolved|done|fixed|duplicate|complete)\b",
-        r"\bhas been (?:added|merged|implemented|shipped|released)\b",
-        # Version-shipped signals — e.g. "merged in v1.3", "shipped in v2.0.0"
-        # These catch cases where maintainers close an issue with a release note
-        # comment rather than a linked PR (e.g. Terraform, Go, Grafana style).
-        r"\bmerged (?:in|into) (?:main|master|v?\d)",
-        r"\bshipped (?:in|with) v?\d[\d\.]*",
-        r"\breleased (?:in|as part of) v?\d[\d\.]*",
-        r"\bimplemented (?:in|as of) v?\d[\d\.]*",
-        r"\badded (?:in|as of|since) v?\d[\d\.]*",
-        r"\bsince v?\d[\d\.]*\b",
-        r"\bas of v?\d[\d\.]*\b",
-        r"\bintroduced in v?\d[\d\.]*",
-        r"\bpart of the v?\d[\d\.]* release",
-    ]
-]
-
-_ACTIONABLE_REQUEST_PATTERNS = [
-    re.compile(pattern, re.IGNORECASE) for pattern in [
-        r"\b(add|allow|support|enable|implement|provide|expose|introduce|make|include|offer)\b",
-        r"\b(feature|option|flag|setting|config|configuration|api|command|mode)\b",
-        r"\bshould\b",
-        r"\bi want\b",
-        r"\bit would be (?:useful|helpful|nice)\b",
-    ]
-]
 
 _LOW_QUALITY_TITLE_PATTERNS = [
     re.compile(pattern, re.IGNORECASE) for pattern in [
@@ -243,6 +165,7 @@ class GraveyardEntry:
     author_login: str
     author_profile: str
     comments: int = 0
+    state: str = "open"
     state_reason: str = ""
     closed_at: str = ""
     already_resurrected: bool = False
@@ -363,9 +286,9 @@ def _request_with_backoff(
             time.sleep(2 ** attempt)
             continue
 
-        if response.status_code == 429:
+        if response.status_code in (403, 429):
             retry_after = int(response.headers.get("Retry-After", 60))
-            LOGGER.warning("Rate limit (429) for %s. Waiting %ss.", url, retry_after)
+            LOGGER.warning("Rate limit for %s. Waiting %ss.", url, retry_after)
             time.sleep(retry_after)
             continue
 
@@ -380,170 +303,29 @@ def _request_with_backoff(
     return None
 
 
+def build_search_query(repo: str, now: datetime | None = None) -> str:
+    """Open issues with real demand and no activity for MONTHS_STALE_THRESHOLD months."""
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=MONTHS_STALE_THRESHOLD * 30.4375)
+    return f"repo:{repo} is:issue is:open reactions:>={MIN_UPVOTES} updated:<{cutoff:%Y-%m-%d}"
+
+
 def get_repo_issues(repo: str, token: str) -> list[dict[str, Any]]:
-    """
-    Fetch closed issues for a repo, ranked by reactions via the Search API.
-
-    List Issues does not support sort=reactions; Search Issues does.
-    """
-    url = "https://api.github.com/search/issues"
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "Authorization": f"Bearer {token}",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
-
-    page = 1
-    all_issues: list[dict[str, Any]] = []
-    per_page = min(100, MAX_ISSUES_PER_REPO)
-    query = f"repo:{repo} is:issue is:closed"
-
-    while page <= SCAN_PAGES_PER_REPO and len(all_issues) < MAX_ISSUES_PER_REPO:
-        params = {
-            "q": query,
-            "per_page": per_page,
-            "page": page,
-            "sort": "reactions",
-            "order": "desc",
-        }
-        response = _request_with_backoff(url, headers=headers, params=params)
-        if response is None:
-            break
-
-        if response.status_code == 404:
-            LOGGER.error("Repository not found: %s", repo)
-            return []
-
-        if response.status_code == 403:
-            LOGGER.warning("Search rate limit (403) for %s. Waiting 60s.", repo)
-            time.sleep(60)
-            response = _request_with_backoff(url, headers=headers, params=params, max_attempts=1)
-            if response is None or response.status_code == 403:
-                LOGGER.error("Search rate limit retry failed for %s.", repo)
-                return all_issues
-
-        if response.status_code == 422:
-            LOGGER.error("Invalid search query for %s: %s", repo, response.text[:300])
-            return all_issues
-
-        if response.status_code != 200:
-            LOGGER.error("Failed to search issues for %s. HTTP %s", repo, response.status_code)
-            return all_issues
-
-        try:
-            payload = response.json()
-        except ValueError:
-            LOGGER.error("Failed to decode search JSON for %s page %d.", repo, page)
-            return all_issues
-
-        page_issues = payload.get("items", []) if isinstance(payload, dict) else []
-        if not isinstance(page_issues, list) or not page_issues:
-            break
-
-        remaining = MAX_ISSUES_PER_REPO - len(all_issues)
-        all_issues.extend(page_issues[:remaining])
-        LOGGER.info(
-            "Fetched %d issues from %s search page %d (total_count≈%s).",
-            len(page_issues),
-            repo,
-            page,
-            payload.get("total_count", "?") if isinstance(payload, dict) else "?",
-        )
-        page += 1
-        # Secondary Search API rate limit is tight — be polite between pages.
-        time.sleep(1.2)
-
-    return all_issues[:MAX_ISSUES_PER_REPO]
-
-
-def get_issue_comments(repo: str, issue_number: int, token: str) -> list[dict[str, Any]]:
-    """Fetch the first MAX_COMMENTS_TO_INSPECT comments for a given issue."""
-    url = f"https://api.github.com/repos/{repo}/issues/{issue_number}/comments"
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "Authorization": f"Bearer {token}",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
+    """Return the most-wanted stale open issues of a repo (Search API)."""
     response = _request_with_backoff(
-        url, headers=headers, params={"per_page": MAX_COMMENTS_TO_INSPECT}
+        "https://api.github.com/search/issues",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+        },
+        params={"q": build_search_query(repo), "per_page": MAX_ISSUES_PER_REPO, "sort": "reactions", "order": "desc"},
     )
-    if response is None or response.status_code != 200:
+    if response is None:
         return []
-    try:
-        data = response.json()
-    except ValueError:
+    if response.status_code != 200:
+        LOGGER.error("Search failed for %s: HTTP %s %s", repo, response.status_code, response.text[:200])
         return []
-    return data if isinstance(data, list) else []
-
-
-def _has_resolved_label(issue: dict[str, Any]) -> bool:
-    labels = issue.get("labels", [])
-    label_names = {
-        str(label.get("name", "")).strip().lower()
-        for label in labels
-        if isinstance(label, dict)
-    }
-    return any(label in RESOLVED_LABELS for label in label_names)
-
-
-def _has_resolved_signal(text: str) -> bool:
-    """Return True if the text contains language suggesting the issue is solved."""
-    compact = re.sub(r"\s+", " ", text).strip()
-    if not compact:
-        return False
-    return any(pattern.search(compact) for pattern in RESOLVED_TEXT_PATTERNS)
-
-
-def _is_closed_as_completed(issue: dict[str, Any]) -> bool:
-    """
-    Return True if GitHub's state_reason for this issue is 'completed' or 'duplicate'.
-
-    state_reason is set by whoever closed the issue:
-      - 'completed'  → the work is done, issue is resolved
-      - 'not_planned' → abandoned/wontfix — we still want these
-      - 'duplicate'  → resolved via another issue
-      - None         → old issues closed before state_reason was introduced (2022)
-    """
-    state_reason = str(issue.get("state_reason") or "").strip().lower()
-    return state_reason in RESOLVED_STATE_REASONS
-
-
-def is_already_solved(repo: str, issue: dict[str, Any], token: str) -> bool:
-    """
-    Return True if the issue appears to be already solved / obsolete.
-
-    Checks (in order, cheapest first — no extra API calls for checks 0-2):
-      0. GitHub state_reason is 'completed' or 'duplicate' → solved.
-      1. Label contains a resolved signal.
-      2. Title or body contains a resolved text pattern.
-      3. Any of the first MAX_COMMENTS_TO_INSPECT comments contains a resolved pattern
-         (one API call).
-
-    Note: a `pull_request` key on a list/search item means the item *is* a PR,
-    not that an issue was closed by a PR. PRs are filtered in is_abandoned().
-    """
-    if _is_closed_as_completed(issue):
-        LOGGER.debug(
-            "[SolvedCheck] %s#%s: state_reason=%s — skipping.",
-            repo, issue.get("number"), issue.get("state_reason"),
-        )
-        return True
-
-    if _has_resolved_label(issue):
-        return True
-
-    title = str(issue.get("title", ""))
-    body = str(issue.get("body") or "")
-    if _has_resolved_signal(title) or _has_resolved_signal(body):
-        return True
-
-    comments = get_issue_comments(repo, int(issue.get("number", 0)), token)
-    for comment in comments:
-        comment_body = str(comment.get("body") or "")
-        if _has_resolved_signal(comment_body):
-            return True
-
-    return False
+    return response.json().get("items", [])
 
 
 def _get_reactions_count(issue: dict[str, Any]) -> int:
@@ -560,79 +342,24 @@ def _get_reactions_count(issue: dict[str, Any]) -> int:
     return 0
 
 
-def _has_actionable_request_signal(issue: dict[str, Any]) -> bool:
-    title = str(issue.get("title", "")).strip()
-    body = str(issue.get("body") or "").strip()
-    text = f"{title}\n{body}"
-    return any(pattern.search(text) for pattern in _ACTIONABLE_REQUEST_PATTERNS)
-
-
 def _looks_low_quality_issue(issue: dict[str, Any]) -> bool:
-    """Return True for low-signal joke/praise issues that should never enter the graveyard."""
-    reactions = _get_reactions_count(issue)
-    comments = int(issue.get("comments", 0) or 0)
+    """Return True for jokes, praise and issues without a usable description."""
     title = str(issue.get("title", "")).strip()
     body = str(issue.get("body") or "").strip()
-
-    # Strong social proof can override weak prose unless the title is explicit joke/troll bait.
-    has_strong_social_proof = (
-        reactions >= HIGH_REACTIONS_OVERRIDE or comments >= MIN_QUALITY_COMMENTS
-    )
-    title_looks_low_quality = any(pattern.search(title) for pattern in _LOW_QUALITY_TITLE_PATTERNS)
-    body_too_short = len(body) < MIN_QUALITY_BODY_CHARS
-    reactions_too_low = reactions < MIN_QUALITY_REACTIONS
-    actionable = _has_actionable_request_signal(issue)
-
-    if title_looks_low_quality and body_too_short and not has_strong_social_proof:
-        return True
-    if reactions_too_low and body_too_short and not actionable:
-        return True
-    return False
+    return len(body) < MIN_QUALITY_BODY_CHARS or any(p.search(title) for p in _LOW_QUALITY_TITLE_PATTERNS)
 
 
 def is_abandoned(issue: dict[str, Any]) -> bool:
-    """Determine if a GitHub issue qualifies as abandoned and worth resurrecting.
-
-    Rules (in order):
-    1. Skip pull requests.
-    2. Must have >= MIN_REACTIONS upvotes.
-    3. Must be closed OR last updated >= MONTHS_STALE_THRESHOLD months ago.
-    4. If reactions >= HIGH_REACTIONS_OVERRIDE, always qualifies (ignore labels).
-    5. Otherwise must have at least one label from ABANDONED_LABELS (from config).
-    """
-    # 1. Skip PRs
-    if "pull_request" in issue:
+    """An abandoned idea is an open issue with demand that nobody has touched for a year."""
+    if "pull_request" in issue or str(issue.get("state", "")).lower() != "open":
         return False
-
-    # 2. Upvote threshold
-    reactions = _get_reactions_count(issue)
-    if reactions < MIN_REACTIONS:
+    if _get_reactions_count(issue) < MIN_UPVOTES:
         return False
-
-    # 3. Must be stale or closed
-    updated_at = str(issue.get("updated_at", ""))
-    is_closed = str(issue.get("state", "")).lower() == "closed"
     try:
-        stale_enough = months_since(updated_at) >= MONTHS_STALE_THRESHOLD if updated_at else False
+        return months_since(str(issue.get("updated_at", ""))) >= MONTHS_STALE_THRESHOLD
     except ValueError:
         LOGGER.warning("Invalid updated_at on issue #%s; skipping.", issue.get("number"))
         return False
-
-    if not (is_closed or stale_enough):
-        return False
-
-    # 4. High-demand override: skip label check
-    if reactions >= HIGH_REACTIONS_OVERRIDE:
-        return True
-
-    # 5. Must have at least one qualifying label (sourced from config.ABANDONED_LABELS)
-    labels = issue.get("labels", [])
-    label_names = {
-        str(label.get("name", "")).strip().lower()
-        for label in labels
-        if isinstance(label, dict)
-    }
-    return any(label in ABANDONED_LABELS for label in label_names)
 
 
 def _entry_from_issue(repo: str, issue: dict[str, Any]) -> GraveyardEntry:
@@ -657,6 +384,7 @@ def _entry_from_issue(repo: str, issue: dict[str, Any]) -> GraveyardEntry:
         author_login=author_login,
         author_profile=f"https://github.com/{author_login}",
         comments=int(issue.get("comments", 0) or 0),
+        state=str(issue.get("state") or "open"),
         state_reason=str(issue.get("state_reason") or ""),
         closed_at=str(issue.get("closed_at") or ""),
         already_resurrected=False,
@@ -689,10 +417,6 @@ def scan_repo(repo: str, token: str) -> int:
         if _looks_low_quality_issue(raw_issue):
             LOGGER.info("Skipping low-quality/non-actionable issue: %s#%d", repo, issue_number)
             continue
-        # Skip issues that appear to already be solved in practice
-        if is_already_solved(repo, raw_issue, token):
-            LOGGER.info("Skipping solved/obsolete issue: %s#%d", repo, issue_number)
-            continue
         entry = _entry_from_issue(repo, raw_issue)
         new_entries.append(asdict(entry))
         LOGGER.info("Qualified issue found: %s#%d (reactions=%d)", repo, issue_number, entry.reactions)
@@ -706,18 +430,13 @@ def scan_repo(repo: str, token: str) -> int:
     return len(new_entries)
 
 
-def _timestamp() -> str:
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-
 def scan_issues() -> None:
     """
     Scan repos for abandoned issues, skipping any repo that was recently used
     (within REPO_ROTATION_COOLDOWN_DAYS). This prevents the same repo from
     being picked every single day.
     """
-    import os
-    token = os.environ.get("GITHUB_TOKEN", "")
+    token = os.environ["GITHUB_TOKEN"]
     rotation = _load_rotation()
 
     skipped = 0
@@ -733,34 +452,3 @@ def scan_issues() -> None:
 
     if skipped:
         LOGGER.info("[Rotation] %d repo(s) skipped due to cooldown.", skipped)
-
-
-def main() -> None:
-    from dotenv import load_dotenv
-    load_dotenv()
-    token = os.environ.get("GITHUB_TOKEN")
-    if not token:
-        raise EnvironmentError("GITHUB_TOKEN not set")
-
-    rotation = _load_rotation()
-    total = 0
-    for index, repo in enumerate(REPOS_TO_SCAN):
-        if is_repo_on_cooldown(repo, rotation):
-            print(f"[{_timestamp()}] Skipping {repo} (cooldown)")
-            continue
-        print(f"[{_timestamp()}] Scanning {repo}...")
-        try:
-            added = scan_repo(repo, token)
-        except Exception as error:
-            LOGGER.error("Error scanning %s: %s", repo, error)
-            added = 0
-        total += added
-        print(f"[{_timestamp()}] {repo}: {added} new issues added to graveyard")
-        if index < len(REPOS_TO_SCAN) - 1:
-            time.sleep(SECONDS_BETWEEN_REPOS)
-
-    print(f"\u2705 Scan complete. Total new issues found: {total}")
-
-
-if __name__ == "__main__":
-    main()

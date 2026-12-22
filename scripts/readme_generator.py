@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from config import BOT_NAME, STATS_FILE
+from config import BOT_NAME, REPO_URL, REPOS_TO_SCAN, SITE_URL, STATS_FILE
 
 
 logging.basicConfig(
@@ -36,25 +36,6 @@ def _deep_sanitize(value: Any) -> Any:
     return value
 
 
-def replace_section(content: str, section_name: str, new_section: str) -> str:
-    """
-    Replace a <!-- SECTION:name --> ... <!-- END:name --> block in content.
-    If the block is not found, appends the new section at the end.
-    This function is used by the README updater and other scripts.
-    """
-    start_tag = f"<!-- SECTION:{section_name} -->"
-    end_tag = f"<!-- END:{section_name} -->"
-    pattern = re.compile(
-        re.escape(start_tag) + r".*?" + re.escape(end_tag),
-        re.DOTALL,
-    )
-    replacement = f"{start_tag}\n{new_section}\n{end_tag}"
-    if pattern.search(content):
-        return pattern.sub(replacement, content)
-    # Block not found — append at end
-    return content.rstrip() + "\n\n" + replacement + "\n"
-
-
 # ---------------------------------------------------------------------------
 # README template — {{ and }} are literal braces; {name} are format slots
 # ---------------------------------------------------------------------------
@@ -62,101 +43,61 @@ def replace_section(content: str, section_name: str, new_section: str) -> str:
 README_TEMPLATE = """\
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=AI%20Idea%20Resurrection%20Lab&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Abandoned%20issues%20brought%20back%20to%20life%20by%20AI&descAlignY=58&descSize=16&animation=fadeIn" />
+<img alt="AI Idea Resurrection Lab" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=AI%20Idea%20Resurrection%20Lab&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Open%20feature%20requests%20that%20went%20quiet&descAlignY=58&descSize=16" />
 
-<!-- SECTION:header -->
-{header}<!-- END:header -->
+**Popular feature requests that are still open and that nobody has touched for a year.**<br/>
+Each week the lab picks one, reads the thread and the code's dependencies, and publishes a sourced write-up.
+
+[![CI]({repo_url}/actions/workflows/ci.yml/badge.svg)]({repo_url}/actions/workflows/ci.yml)
+[![Weekly run]({repo_url}/actions/workflows/daily-resurrection.yml/badge.svg)]({repo_url}/actions/workflows/daily-resurrection.yml)
+[![License MIT](https://img.shields.io/badge/License-MIT-6C63FF)](LICENSE)
+
+**[Browse and search the lab &rarr;]({site_url})**
 
 </div>
 
 ---
 
-## \U0001f4a1 What Is This?
+{latest}
 
-```python
-def resurrect(issue):
-    \"\"\"
-    SCAN   -> find forgotten, stale & abandoned GitHub issues
-    FEED   -> run them through Groq-powered AI analysis
-    GET    -> technical breakdown + PoC code + impact score
-    SHIP   -> auto-publish results daily via GitHub Actions
-    \"\"\"
-    return Revival(issue).analyze().score().publish()  # every single day
+{top}
+
+## \U0001f4ca Numbers
+
+{stats}
+
+## How it works
+
+1. **Scan.** Search {repo_count} well-known repositories for open issues with 20+ reactions and no activity for 12 months.
+2. **Re-check.** Ask GitHub whether the issue is still open right before the analysis.
+3. **Collect sources.** The issue, its most supported and latest comments, the repository facts and the dependency files.
+4. **Write.** An LLM (gpt-oss-120b on Groq) drafts the analysis from those sources only.
+5. **Verify.** Code, not the model, checks the draft. Quotes must appear word for word in the cited source, and known technologies or version numbers that no source mentions cause a rejection.
+6. **Compile.** A proof of concept is published only if it passes a syntax or compile check. It is never run.
+
+The **demand score** is arithmetic, not opinion: reactions 60%, comments 20%, stars 20%, each on a log scale ([scoring.py](scripts/scoring.py)).
+
+**Limits.** Quote checks prove that a source says something, not that the conclusion drawn from it is right. Designs and hour estimates are model output. Treat a write-up as a starting point for reading the thread.
+
+## The archive
+
+{archive}
+
+## Run it yourself
+
+```bash
+cp .env.example .env    # set GITHUB_TOKEN and GROQ_API_KEY
+pip install -r requirements.txt
+python scripts/runner.py
 ```
-
-Think of it as **a robot archaeologist for open source**, unearthing buried potential
-and turning forgotten ideas into actionable engineering.
-
----
-
-<div align="center">
-
-<!-- SECTION:stats -->
-{stats}<!-- END:stats -->
-
-</div>
-
----
-
-<!-- SECTION:last -->
-{last}<!-- END:last -->
-
----
-
-<!-- SECTION:hall-of-fame -->
-{hof}<!-- END:hall-of-fame -->
-
----
-
-## \u2699\ufe0f Tech Stack
-
-<table>
-  <tr>
-    <th>Layer</th>
-    <th>Technology</th>
-    <th>Why</th>
-  </tr>
-  <tr>
-    <td>\U0001f916 AI Engine</td>
-    <td><a href="https://groq.com">Groq LPU</a></td>
-    <td>Fastest inference available, sub-second responses at scale</td>
-  </tr>
-  <tr>
-    <td>\U0001f50e Data Source</td>
-    <td>GitHub Issues API</td>
-    <td>Scans thousands of repos for stale, high-upvote abandoned issues</td>
-  </tr>
-  <tr>
-    <td>\U0001f504 Automation</td>
-    <td>GitHub Actions</td>
-    <td>Daily weekday cron (1×) + manual dispatch</td>
-  </tr>
-  <tr>
-    <td>\U0001f4dd Output</td>
-    <td>Structured Markdown</td>
-    <td>Technical analysis + optional syntax-validated PoC + impact score</td>
-  </tr>
-  <tr>
-    <td>\U0001f40d Language</td>
-    <td>Python 3.12</td>
-    <td>Clean pipeline: scanner \u2192 analyzer \u2192 generator \u2192 publisher</td>
-  </tr>
-</table>
-
----
-
-## Setup
-
-1. Copy `.env.example` \u2192 `.env` and set `GITHUB_TOKEN`, `GROQ_API_KEY`, and optionally `COMMENT_GITHUB_TOKEN` (PAT for upstream issue comments).
-2. `pip install -r requirements.txt`
-3. `python scripts/runner.py`
-
-**Quality rules:** max 1 resurrection/weekday · `has_poc` only when `poc_validated` · unsupported languages ship analysis/RFC only · see `CONTRIBUTING.md`.
 
 ```bash
 pytest -q
 ruff check scripts tests
+python scripts/site_generator.py --out _site
 ```
+
+PoC checks use `tsc`, `go` and `rustc` when installed. See [CONTRIBUTING.md](CONTRIBUTING.md) for the pipeline rules.
 
 ---
 
@@ -206,10 +147,7 @@ ruff check scripts tests
 
 ---
 
-<!-- SECTION:footer -->
-{footer}<!-- END:footer -->
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=120&section=footer" />
+{footer}
 """
 
 
@@ -217,113 +155,59 @@ ruff check scripts tests
 # Section builders
 # ---------------------------------------------------------------------------
 
-def build_header_section() -> str:
+def _entry_link(entry: dict[str, Any]) -> str:
+    title = _sanitize(entry["title"]).replace("[", "\\[").replace("]", "\\]")
+    return f"[{title}](resurrections/{entry['resurrection_slug']}/analysis.md)"
+
+
+def build_latest_section(progress: dict[str, Any]) -> str:
+    entry = progress.get("latest")
+    if not entry:
+        return "## \U0001f52c Latest\n\nThe first sourced analysis is on its way."
     return (
-        "\n> **Every abandoned GitHub issue is a spark that never ignited.**\n"
-        "> This lab finds them, analyses them with Groq, and ships a daily analysis — "
-        "plus a syntax-validated PoC when the language is supported.\n\n"
-        "<br/>\n\n"
-        "[![updates daily](https://img.shields.io/badge/updates-daily-00D9A5?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions)\n"
-        "[![powered by Groq](https://img.shields.io/badge/Powered%20by-Groq-FF6B35?style=for-the-badge&logoColor=white)](https://groq.com)\n"
-        "[![license MIT](https://img.shields.io/badge/License-MIT-6C63FF?style=for-the-badge)](LICENSE)\n"
-        "[![built by Mo](https://img.shields.io/badge/Built%20by-Mo%20Abdelkarim-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohamed-abdelkarim-56771b316/)\n"
+        f"## \U0001f52c Latest\n\n### {_entry_link(entry)}\n\n"
+        f"`{entry['repo']}` &middot; demand {entry['impact_score']}/10 &middot; {entry['date']} "
+        f"&middot; [original issue]({entry['original_url']})\n\n{_sanitize(entry['one_line_why'])}"
     )
+
+
+def build_top_section(progress: dict[str, Any]) -> str:
+    entries = progress.get("top_demand") or []
+    if len(entries) < 2:
+        return ""
+    rows = [f"| {_entry_link(e)} | `{e['repo']}` | {e['impact_score']}/10 |" for e in entries]
+    return "\n".join(["## \U0001f3c6 Most wanted, still open", "", "| Idea | Repo | Demand |", "|---|---|:---:|", *rows])
 
 
 def build_stats_section(progress: dict[str, Any]) -> str:
-    total_resurrections = int(progress.get("total_resurrections", 0))
-    total_repos_covered = int(progress.get("total_repos_covered", 0))
-    average_impact_score = float(progress.get("average_impact_score", 0.0))
-    average_effort_hours = float(progress.get("average_effort_hours", 0.0))
-    total_with_poc = int(progress.get("total_with_poc", 0))
-    total_with_rfc = int(progress.get("total_with_rfc", 0))
-    comment_stats = progress.get("comment_stats", {})
-    comments_posted = int(comment_stats.get("posted", 0)) if isinstance(comment_stats, dict) else 0
-    comments_attempted = int(comment_stats.get("attempted", 0)) if isinstance(comment_stats, dict) else 0
-    last_updated = _sanitize(progress.get("last_updated", ""))
     return (
-        "## \U0001f4ca Live Stats\n\n"
-        "<table>\n"
-        "  <tr>\n"
-        "    <td align=\"center\"><b>\U0001f9ec Resurrections</b></td>\n"
-        "    <td align=\"center\"><b>\U0001f5c2\ufe0f Repos Covered</b></td>\n"
-        "    <td align=\"center\"><b>\U0001f4a5 Avg Impact</b></td>\n"
-        "    <td align=\"center\"><b>\u23f1\ufe0f Avg Effort</b></td>\n"
-        "  </tr>\n"
-        "  <tr>\n"
-        f"    <td align=\"center\"><code>{total_resurrections}</code></td>\n"
-        f"    <td align=\"center\"><code>{total_repos_covered}</code></td>\n"
-        f"    <td align=\"center\"><code>{average_impact_score} / 10</code></td>\n"
-        f"    <td align=\"center\"><code>~{average_effort_hours}h</code></td>\n"
-        "  </tr>\n"
-        "</table>\n\n"
-        f"<sub>\U0001f4ac Comments posted: {comments_posted}/{comments_attempted or total_resurrections} "
-        f"&nbsp;&#183;&nbsp; \U0001f52c PoC coverage: {total_with_poc}/{total_resurrections} "
-        f"&nbsp;&#183;&nbsp; \U0001f4dc RFC coverage: {total_with_rfc}/{total_resurrections}</sub><br/>\n"
-        f"<sub>\U0001f550 Last updated: {last_updated}</sub>\n"
+        "| Sourced analyses | Still open upstream | Repos | Compiled PoCs | Archive |\n"
+        "|:---:|:---:|:---:|:---:|:---:|\n"
+        f"| {progress['sourced_total']} | {progress['sourced_still_open']} | {progress['sourced_repos']} "
+        f"| {progress['sourced_with_poc']} | {progress['archive_total']} |"
     )
 
 
-def build_hall_of_fame_section(progress: dict[str, Any]) -> str:
-    hall = progress.get("hall_of_fame", [])
-    lines: list[str] = ["## \U0001f3c6 Hall of Fame", ""]
-    if not isinstance(hall, list) or not hall:
-        lines.append("> *No resurrections yet. Check back tomorrow.*")
-        return "\n".join(lines)
-    medals = ["\U0001f947", "\U0001f948", "\U0001f949"]
-    lines.append("| Rank | Title | Repo | Impact | Why It Matters |")
-    lines.append("|:----:|-------|------|:------:|----------------|")
-    for rank, entry in enumerate(hall[:3], start=1):
-        if not isinstance(entry, dict):
-            continue
-        title = _sanitize(entry.get("title", "Untitled"))
-        repo = _sanitize(entry.get("repo", ""))
-        impact_score = int(entry.get("impact_score", 0))
-        one_line_why = _sanitize(entry.get("one_line_why", ""))
-        original_url = _sanitize(entry.get("original_url", ""))
-        medal = medals[rank - 1] if rank - 1 < len(medals) else str(rank)
-        lines.append(
-            f"| {medal} | [{title}]({original_url}) | `{repo}` | **{impact_score}/10** | {one_line_why} |"
-        )
-    return "\n".join(lines).strip()
-
-
-def build_last_section(progress: dict[str, Any]) -> str:
-    last = progress.get("last_resurrection")
-    lines: list[str] = ["## \U0001f52c Latest Resurrection", ""]
-    if isinstance(last, dict):
-        title = _sanitize(last.get("title", "Untitled"))
-        original_url = _sanitize(last.get("original_url", ""))
-        repo = _sanitize(last.get("repo", ""))
-        impact_score = int(last.get("impact_score", 0))
-        date = _sanitize(last.get("date", ""))
-        one_line_why = _sanitize(last.get("one_line_why", ""))
-        lines += [
-            "<table>",
-            "  <tr>",
-            "    <td>",
-            f"      <b><a href=\"{original_url}\">{title}</a></b><br/>",
-            f"      <sub>\U0001f4e6 <code>{repo}</code> &nbsp;&#183;&nbsp; "
-            f"\U0001f4a5 Impact: <b>{impact_score}/10</b> &nbsp;&#183;&nbsp; "
-            f"\U0001f5d3\ufe0f {date}</sub><br/><br/>",
-            f"      <i>{one_line_why}</i>",
-            "    </td>",
-            "  </tr>",
-            "</table>",
-        ]
-    else:
-        lines.append("> *The first resurrection is coming soon.*")
-    return "\n".join(lines)
+def build_archive_section(progress: dict[str, Any]) -> str:
+    upstream = progress["archive_upstream"]
+    return (
+        f"The first {progress['archive_total']} write-ups (May to December 2026) came from an earlier version "
+        "of this pipeline. An audit in December 2026 found that it scanned *closed* issues and let the model "
+        "write from memory, so many of its ideas were not abandoned and some claims are wrong.\n\n"
+        f"- {upstream['completed']} were closed upstream as completed, "
+        f"{progress['archive_fixed_by_change']} of them by a linked commit or merged PR\n"
+        f"- {upstream['not_planned']} were closed as not planned\n"
+        f"- {progress['archive_poc_valid']} of {progress['archive_poc_total']} PoC files pass today's syntax or compile check\n\n"
+        "They stay online with a warning and their real upstream status, and count toward nothing above."
+    )
 
 
 def build_footer_section(progress: dict[str, Any]) -> str:
-    last_updated = _sanitize(progress.get("last_updated", ""))
     return (
-        "<div align=\"center\">\n"
-        f"<sub>\U0001f9ec Auto-generated by <b>{BOT_NAME}</b> &nbsp;\u00b7&nbsp; "
-        f"Last run: {last_updated} &nbsp;\u00b7&nbsp; "
-        "<a href=\"LICENSE\">MIT License</a></sub>\n"
-        "</div>\n"
+        '<div align="center">\n'
+        f"<sub>Generated by <b>{BOT_NAME}</b> &middot; {progress['last_updated']} &middot; "
+        '<a href="LICENSE">MIT License</a></sub>\n'
+        "</div>"
     )
 
 
@@ -335,13 +219,15 @@ def generate_readme(progress: dict[str, Any]) -> str:
     """Generate the full README string from progress data."""
     progress = _deep_sanitize(progress)
 
-    # Build each dynamic section first, then do a simple string replacement
-    # to avoid str.format() crashing on { } chars inside issue titles.
+    # Plain replacement: str.format() would trip over braces inside issue titles.
     sections = {
-        "header": build_header_section(),
+        "repo_url": REPO_URL,
+        "site_url": SITE_URL,
+        "repo_count": str(len(REPOS_TO_SCAN)),
+        "latest": build_latest_section(progress),
+        "top": build_top_section(progress),
         "stats": build_stats_section(progress),
-        "hof": build_hall_of_fame_section(progress),
-        "last": build_last_section(progress),
+        "archive": build_archive_section(progress),
         "footer": build_footer_section(progress),
     }
 
@@ -349,7 +235,7 @@ def generate_readme(progress: dict[str, Any]) -> str:
     for key, value in sections.items():
         content = content.replace("{" + key + "}", value)
 
-    return content.rstrip() + "\n"
+    return re.sub(r"\n{3,}", "\n\n", content).rstrip() + "\n"
 
 
 def update_readme() -> None:

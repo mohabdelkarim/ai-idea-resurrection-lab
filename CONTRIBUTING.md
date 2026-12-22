@@ -1,39 +1,43 @@
-# Contributing / local development
+# Contributing
 
 ## Secrets
 
-| Variable | Required | Purpose |
-|----------|----------|---------|
-| `GROQ_API_KEY` | yes | Analyzer model calls |
-| `GITHUB_TOKEN` | yes | Scan issues, write to this repo |
-| `COMMENT_GITHUB_TOKEN` | no | Cross-repo issue comments (PAT) |
+| Variable | Purpose |
+|----------|---------|
+| `GROQ_API_KEY` | Model calls |
+| `GITHUB_TOKEN` | Read public issues; provided automatically in Actions |
+| `SLACK_WEBHOOK_AI_PIPELINES` | Optional weekly digest |
 
-Create `COMMENT_GITHUB_TOKEN` as a classic PAT with `public_repo`, or a fine-grained token with Issues: Write on public repositories. Add it under GitHub → Settings → Secrets → Actions.
+## Pipeline rules
 
-## Pipeline contract
+1. Only **open** issues with 20+ reactions and 12 months without activity qualify. The live status is checked again right before the analysis.
+2. The model sees only numbered sources. An analysis needs at least two quotes that match their source word for word.
+3. Technologies and version numbers that appear in no source cause a rejection.
+4. The demand score comes from `scripts/scoring.py`, never from the model.
+5. A PoC is published only after a syntax or compile check. It is never executed.
+6. Every weekly run refreshes the upstream status of all published analyses.
+7. The lab does not comment on other projects' issues.
 
-1. Scanner writes graveyard entries (includes `state_reason`).
-2. Analyzer hard-rejects junk / by-design / already-solved / failed validation.
-3. PoC syntax validation runs before ship; failure demotes to analysis/RFC-only.
-4. Generator raises on failure; `mark_resurrected` / `mark_repo_used` only after artifacts exist.
-5. Commenter uses `COMMENT_GITHUB_TOKEN` and truthful copy.
+## Layout
 
-## Discoverability (why the repo may look “invisible”)
+| Script | Role |
+|--------|------|
+| `scanner.py` | Finds candidates and stores them in `graveyard/` |
+| `upstream.py` | Live issue status |
+| `grounding.py` | Collects sources, checks quotes and names |
+| `analyzer.py` | Picks a candidate and drives the model |
+| `poc_validator.py` | Syntax and compile gate |
+| `generator.py` | Writes `resurrections/<slug>/` |
+| `archive_audit.py` | Refreshes status and banners |
+| `stats.py`, `readme_generator.py`, `site_generator.py` | Publish the results |
 
-GitHub Explore/search heavily weights: stars, topics, accurate description, recent activity, and social shares.
+`README.md` is generated. Edit the template in `scripts/readme_generator.py`.
 
-This repo previously had:
-- **0 topics** (now set: ai, groq, github-actions, llm, …)
-- **Outdated description** saying OpenAI while the stack is Groq
-- **No homepage**
-- Soft social proof (0 stars) until people find it via topics + LinkedIn/Twitter/Show HN
-
-After pushing these changes, share the repo URL with the updated About blurb. Stars come from distribution, not from more resurrections.
-
-## Tests
+## Checks
 
 ```bash
 pip install -r requirements.txt
+npm install --global typescript@5
 pytest -q
 ruff check scripts tests
 ```
