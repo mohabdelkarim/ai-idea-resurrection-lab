@@ -65,7 +65,7 @@ Popular feature requests that are still open on GitHub and that nobody has touch
 3. **Collect sources.** The issue, its most supported and latest comments, merged pull requests that mention it, the repository facts and the dependency files.
 4. **Triage.** Drop requests that were already delivered, declined or are not a concrete feature.
 5. **Write.** An LLM (gpt-oss-120b on Groq) drafts the analysis from those sources only.
-6. **Verify.** Code, not the model, checks the draft. Quotes must appear word for word in the cited source, and known technologies or version numbers that no source mentions cause a rejection.
+6. **Verify.** Code, not the model, checks the draft. Quotes must appear word for word in the cited source, and known technologies or version numbers that no source mentions cause a rejection. A second model call then reviews the draft for unsupported claims.
 7. **Compile.** Ideas that fit in one dependency-free file get a proof of concept, published only if it passes a syntax or compile check. It is never run.
 
 The **demand score** is arithmetic, not opinion: reactions 60%, comments 20%, stars 20%, each on a log scale ([scoring.py](scripts/scoring.py)).

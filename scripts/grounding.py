@@ -103,8 +103,11 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
     repo = str(issue["repo"])
     number = int(issue["issue_number"])
     issue_url = str(issue.get("html_url") or f"https://github.com/{repo}/issues/{number}")
+    details = _get(f"/repos/{repo}/issues/{number}", token) or {}
+    author = (details.get("user") or {}).get("login", "unknown")
+    author_role = str(details.get("author_association") or "unknown").lower()
     sources = [
-        Source("ISSUE", "Original issue", issue_url,
+        Source("ISSUE", f"Original issue by {author} ({author_role})", issue_url,
                f"{issue.get('title', '')}\n{str(issue.get('body') or '')[:BODY_MAX_CHARS]}")
     ]
 
@@ -114,7 +117,8 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
     for page in dict.fromkeys((1, last_page)):
         batch = _get(f"/repos/{repo}/issues/{number}/comments", token, {"per_page": 100, "page": page})
         comments.extend(batch if isinstance(batch, list) else [])
-    for index, comment in enumerate(_pick_comments(comments), start=1):
+    picked = _pick_comments(comments)
+    for index, comment in enumerate(picked, start=1):
         author = (comment.get("user") or {}).get("login", "unknown")
         role = str(comment.get("author_association") or "").lower()
         date = str(comment.get("created_at") or "")[:10]
@@ -123,6 +127,9 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
                    str(comment["body"]).strip()[:COMMENT_MAX_CHARS])
         )
 
+    total = int(issue.get("comments") or 0)
+    if total > len(picked):
+        sources.append(Source("NOTE", "Coverage", issue_url, f"Only {len(picked)} of {total} comments are shown."))
     merged = fetch_linked_prs(repo, number, token)[-MAX_LINKED_PRS:]
     if merged:
         lines = "\n".join(f"{pr['merged_at']}: {pr['title'][:140]}" for pr in merged)
