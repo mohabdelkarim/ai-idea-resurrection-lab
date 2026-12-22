@@ -32,5 +32,6 @@
     "closed_at": "2025-03-07T10:33:05Z",
     "fixed_by": "https://github.com/prometheus/prometheus/pull/16073"
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_check_version": 2
 }

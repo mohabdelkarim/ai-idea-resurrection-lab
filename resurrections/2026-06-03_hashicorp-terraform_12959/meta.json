@@ -24,5 +24,8 @@
     "closed_at": "2023-07-27T15:18:34Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:15:2: no required module provides package github.com/hashicorp/hcl/v2; to add it:\n\tgo get github.com/hashicorp/hcl/v2\nmain.go:16:2: no required module provides package github.com/hashicorp/hcl/v2/hclparse; to add it:\n\tgo get github.com/hashicorp/hcl/v2/hclparse",
+  "poc_check_version": 2
 }

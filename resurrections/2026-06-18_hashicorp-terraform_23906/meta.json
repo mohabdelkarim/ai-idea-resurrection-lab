@@ -24,5 +24,8 @@
     "closed_at": "2024-06-14T01:47:42Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }

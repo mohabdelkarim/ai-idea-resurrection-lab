@@ -30,5 +30,8 @@
     "closed_at": "2024-11-13T19:10:52Z",
     "fixed_by": "https://github.com/sharkdp/bat/pull/2896"
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error[E0432]: unresolved import `nu_ansi_term`\n --> lib.rs:2:5\n  |\n2 | use nu_ansi_term::{Colour, Style};\n  |     ^^^^^^^^^^^^ use of unresolved module or unlinked crate `nu_ansi_term`\n  |\n  = help: you might be missing a crate named `nu_ansi_term`\n\nerror[E0433]: cannot find module or crate `terminal_colorsaurus` in this scope\n --> lib.rs:7:19\n  |\n7 |     let termenv = terminal_colorsaurus::TermEnv::new();\n  |                   ^^^^^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `ter",
+  "poc_check_version": 2
 }

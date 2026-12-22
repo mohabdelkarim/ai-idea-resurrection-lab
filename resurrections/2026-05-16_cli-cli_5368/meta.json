@@ -24,5 +24,8 @@
     "closed_at": "2024-03-08T12:40:07Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:13:2: no required module provides package github.com/cli/go-gh/v2/pkg/api; to add it:\n\tgo get github.com/cli/go-gh/v2/pkg/api",
+  "poc_check_version": 2
 }

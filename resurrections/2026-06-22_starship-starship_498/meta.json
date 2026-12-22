@@ -29,5 +29,8 @@
     "closed_at": "2021-10-17T15:07:40Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error: argument never used\n  --> lib.rs:56:39\n   |\n56 |         let content = format!(\"{{}}\", module.name);\n   |                               ------  ^^^^^^^^^^^ argument never used\n   |                               |\n   |                               formatting specifier missing\n   |\nhelp: format specifiers use curly braces, consider adding a format specifier\n   |\n56 |         let content = format!(\"{{}}{}\", module.name);\n   |                                    ++\n\nwarning: unused import: `s",
+  "poc_check_version": 2
 }

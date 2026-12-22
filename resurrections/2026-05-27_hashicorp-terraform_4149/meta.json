@@ -24,5 +24,8 @@
     "closed_at": "2022-04-26T22:03:30Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:12:2: no required module provides package github.com/hashicorp/cli; to add it:\n\tgo get github.com/hashicorp/cli\nmain.go:13:2: no required module provides package github.com/hashicorp/terraform/internal/legacy; to add it:\n\tgo get github.com/hashicorp/terraform/internal/legacy\nmain.go:14:2: no required module provides package github.com/hashicorp/terraform/internal/tfdiags; to add it:\n\tgo get github.com/hashicorp/terraform/internal/tfdiags",
+  "poc_check_version": 2
 }

@@ -32,5 +32,6 @@
     "closed_at": "2022-11-06T10:57:33Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_check_version": 2
 }

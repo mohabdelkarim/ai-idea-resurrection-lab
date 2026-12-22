@@ -24,5 +24,8 @@
     "closed_at": "2023-03-24T01:51:05Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:10:2: no required module provides package github.com/hashicorp/terraform/internal/backend; to add it:\n\tgo get github.com/hashicorp/terraform/internal/backend\nmain.go:11:2: no required module provides package github.com/hashicorp/terraform/internal/command; to add it:\n\tgo get github.com/hashicorp/terraform/internal/command\nmain.go:12:2: no required module provides package github.com/hashicorp/terraform/internal/configs; to add it:\n\tgo get github.com/hashicorp/terraform/internal/configs\nma",
+  "poc_check_version": 2
 }

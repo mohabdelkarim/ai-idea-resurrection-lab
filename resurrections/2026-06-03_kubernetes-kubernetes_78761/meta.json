@@ -24,5 +24,8 @@
     "closed_at": "2022-10-16T18:32:39Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:6:2: no required module provides package github.com/robfig/cron/v3; to add it:\n\tgo get github.com/robfig/cron/v3\nmain.go:7:2: no required module provides package golang.org/x/sync; to add it:\n\tgo get golang.org/x/sync",
+  "poc_check_version": 2
 }

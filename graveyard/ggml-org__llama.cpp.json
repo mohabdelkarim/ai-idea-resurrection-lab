@@ -1,0 +1,27 @@
+[
+  {
+    "repo": "ggml-org/llama.cpp",
+    "issue_number": 2164,
+    "title": "mpi : attempt inference of 65B LLaMA on a cluster of Raspberry Pis",
+    "body": "Now that distributed inference is supported thanks to the work of @evanmiller in #2099 it would be fun to try to utilize it for something cool. One such idea is to connect a bunch of [Raspberry Pis](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/) in a local network and run the inference using MPI:\r\n\r\n```bash\r\n# sample cluster of 8 devices (replace with actual IP addresses of the devices)\r\n$ cat ./hostfile\r\n192.168.0.1:1\r\n192.168.0.2:1\r\n192.168.0.3:1\r\n192.168.0.4:1\r\n192.168.0.5:1\r\n192.168.0.6:1\r\n192.168.0.7:1\r\n192.168.0.8:1\r\n\r\n# build with MPI support\r\n$ make CC=mpicc CXX=mpicxx LLAMA_MPI=1 -j\r\n\r\n# run distributed inference over 8 nodes\r\n$ mpirun -hostfile ./hostfile -n 8 ./main -m /mnt/models/65B/ggml-model-q4_0.bin -p \"I believe the meaning of life is\" -n 64\r\n```\r\n\r\nHere we assume that the 65B model data is located on a network share in `/mnt` and that `mmap` works over a network share.\r\nNot sure if that is the case - if not, then it would be more difficult to perform this experiment.\r\n\r\nLooking for people with access to the necessary hardware to perform this experiment",
+    "reactions": 29,
+    "created_at": "2023-07-10T16:12:22Z",
+    "updated_at": "2025-11-29T12:50:33Z",
+    "labels": [
+      "help wanted",
+      "hardware",
+      "research 🔬"
+    ],
+    "url": "https://api.github.com/repos/ggml-org/llama.cpp/issues/2164",
+    "html_url": "https://github.com/ggml-org/llama.cpp/issues/2164",
+    "author_login": "ggerganov",
+    "author_profile": "https://github.com/ggerganov",
+    "comments": 54,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  }
+]

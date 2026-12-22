@@ -3,8 +3,6 @@
 > **Upstream status:** [closed as not planned](https://github.com/hashicorp/terraform/issues/23906) on 2024-06-14.
 >
 > **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
->
-> The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
 
 # Analysis: Request: Enable simple/native way to read .env files

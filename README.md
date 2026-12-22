@@ -9,13 +9,17 @@ Popular feature requests that are still open on GitHub and that nobody has touch
 
 ## Latest
 
-The first sourced analysis is on its way.
+### [Support Passive Event Listeners](resurrections/2026-12-22_react-react_6436/analysis.md)
+
+`react/react`, demand 8/10, 2026-12-22. [Original issue](https://github.com/react/react/issues/6436)
+
+Adding a general passive option remains relevant to give developers fine‑grained control over event behavior.
 
 ## Numbers
 
 | Sourced analyses | Still open upstream | Repos | Compiled PoCs | Archive |
 |:---:|:---:|:---:|:---:|:---:|
-| 0 | 0 | 0 | 0 | 213 |
+| 1 | 1 | 1 | 0 | 213 |
 
 ## How it works
 
@@ -37,7 +41,7 @@ The first 213 write-ups (May to December 2026) came from an earlier version of t
 
 - 105 were closed upstream as completed, 27 of them by a linked commit or merged PR
 - 107 were closed as not planned
-- 103 of 146 PoC files pass today's syntax or compile check
+- 112 of 146 PoC files pass today's syntax or compile check
 
 They stay online with a warning and their real upstream status, and count toward nothing above.
 

@@ -32,5 +32,6 @@
     "closed_at": "2026-03-03T03:18:51Z",
     "fixed_by": "https://github.com/sharkdp/bat/pull/3597"
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_check_version": 2
 }

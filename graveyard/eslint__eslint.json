@@ -16,9 +16,37 @@
     "html_url": "https://github.com/eslint/eslint/issues/13430",
     "author_login": "mysticatea",
     "author_profile": "https://github.com/mysticatea",
+    "comments": 0,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
     "already_resurrected": false,
     "quality_rejected": true,
     "quality_rejection_reason": "upstream closed as not planned"
+  },
+  {
+    "repo": "eslint/eslint",
+    "issue_number": 14745,
+    "title": "Allow processor API to be configurable and to formally be able to lint  both a file and its blocks",
+    "body": "**Update**: see updated description [below](https://github.com/eslint/eslint/issues/14745#issuecomment-888205829)\r\n\r\n**The version of ESLint you are using.**\r\n\r\n7.29.0\r\n\r\n**The problem you want to solve.**\r\n\r\nA few facts:\r\n\r\n1. Per [the v7.29.0 blog release](https://eslint.org/blog/2021/06/eslint-v7.29.0-released), further changes are anticpated toward dropping `CLIEngine`.\r\n\r\n2. Its replacement, the ESLint class, relies on some async-only methods.\r\n\r\n3. However, ESLint rules do not, and per @nzakas in [this comment](https://github.com/eslint/eslint/issues/3565#issuecomment-868099012), there have been no discussions or apparent interest in making `Linter` async so that asynchronous rules could be supported.\r\n\r\nThis all means that if `CLIEngine` is dropped, rules cannot take advantage of ESLint linting within their own rules.\r\n\r\nWhy would one want to run linting within a linting rule?\r\n\r\nIn `eslint-plugin-jsdoc`, we allow it in three cases all within our [jsdoc/check-examples](https://github.com/gajus/eslint-plugin-jsdoc/#eslint-plugin-jsdoc-rules-check-examples) rule:\r\n\r\n1. To lint JavaScript code within `@example` tags\r\n\r\n2. To lint a JavaScript value within [@default/@defaultvalue](https://jsdoc.app/tags-default.html) tags\r\n\r\n3. To lint a JavaScript expression within the likes of `@param {type} [name=default]` or `@property {type} [name=default]`\r\n\r\n**Your take on the correct solution to problem.**\r\n\r\nBesides adding synchronous methods, I would think that allowing some config to be passed to the `ESLint` class which triggered use of the synchronous rather than asynchronous methods would be sufficient.\r\n\r\n**Are you willing to submit a pull request to implement this change?**\r\n\r\nYes (if my health-based limits on energy and concentration allow).",
+    "reactions": 20,
+    "created_at": "2021-06-25T09:11:35Z",
+    "updated_at": "2025-12-04T18:58:47Z",
+    "labels": [
+      "enhancement",
+      "core"
+    ],
+    "url": "https://api.github.com/repos/eslint/eslint/issues/14745",
+    "html_url": "https://github.com/eslint/eslint/issues/14745",
+    "author_login": "brettz9",
+    "author_profile": "https://github.com/brettz9",
+    "comments": 32,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
   },
   {
     "repo": "eslint/eslint",
@@ -37,6 +65,10 @@
     "html_url": "https://github.com/eslint/eslint/issues/19978",
     "author_login": "privatenumber",
     "author_profile": "https://github.com/privatenumber",
+    "comments": 0,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
     "already_resurrected": false,
     "quality_rejected": true,
     "quality_rejection_reason": "upstream closed as not planned"

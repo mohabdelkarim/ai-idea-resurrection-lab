@@ -29,5 +29,8 @@
     "closed_at": "2023-05-03T15:52:24Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:11:2: no required module provides package github.com/compose-spec/compose-go/v2; to add it:\n\tgo get github.com/compose-spec/compose-go/v2\nmain.go:12:2: no required module provides package github.com/docker/compose/v5/cli; to add it:\n\tgo get github.com/docker/compose/v5/cli\nmain.go:13:2: no required module provides package github.com/docker/compose/v5/config; to add it:\n\tgo get github.com/docker/compose/v5/config\nmain.go:14:2: no required module provides package github.com/docker/compose/",
+  "poc_check_version": 2
 }

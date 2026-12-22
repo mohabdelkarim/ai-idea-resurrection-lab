@@ -25,5 +25,8 @@
     "closed_at": "2023-09-25T18:39:55Z",
     "fixed_by": "https://github.com/BurntSushi/ripgrep/pull/2610"
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error[E0432]: unresolved import `clap`\n --> lib.rs:1:5\n  |\n1 | use clap::Parser;\n  |     ^^^^ use of unresolved module or unlinked crate `clap`\n  |\n  = help: you might be missing a crate named `clap`\n\nerror[E0432]: unresolved import `regex`\n --> lib.rs:2:5\n  |\n2 | use regex::Regex;\n  |     ^^^^^ use of unresolved module or unlinked crate `regex`\n  |\n  = help: you might be missing a crate named `regex`\n\nerror[E0432]: unresolved import `url`\n --> lib.rs:5:5\n  |\n5 | use url::Url;\n  |     ^^^ use of",
+  "poc_check_version": 2
 }

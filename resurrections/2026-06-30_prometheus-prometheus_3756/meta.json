@@ -29,5 +29,8 @@
     "closed_at": "2024-02-28T10:20:02Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "# poc\n./main.go:6:2: \"fmt\" imported and not used",
+  "poc_check_version": 2
 }

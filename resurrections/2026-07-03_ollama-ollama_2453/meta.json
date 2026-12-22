@@ -29,5 +29,8 @@
     "closed_at": "2026-07-02T19:02:13Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:9:2: no required module provides package golang.org/x/sys; to add it:\n\tgo get golang.org/x/sys",
+  "poc_check_version": 2
 }

@@ -29,5 +29,8 @@
     "closed_at": "2024-04-03T13:57:17Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:10:2: no required module provides package k8s.io/apimachinery/pkg/api/errors; to add it:\n\tgo get k8s.io/apimachinery/pkg/api/errors\nmain.go:11:2: no required module provides package k8s.io/apimachinery/pkg/runtime/schema; to add it:\n\tgo get k8s.io/apimachinery/pkg/runtime/schema\nmain.go:12:2: no required module provides package k8s.io/client-go/dynamic; to add it:\n\tgo get k8s.io/client-go/dynamic\nmain.go:13:2: no required module provides package k8s.io/client-go/informers; to add it:\n\tgo",
+  "poc_check_version": 2
 }

@@ -3,8 +3,6 @@
 > **Upstream status:** [closed as completed](https://github.com/ajeetdsouza/zoxide/issues/283) on 2022-04-25.
 >
 > **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
->
-> The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
 
 # Analysis: [Feature Request] Zoxide Library

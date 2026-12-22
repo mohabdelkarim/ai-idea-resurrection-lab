@@ -30,5 +30,8 @@
     "closed_at": "2024-06-28T21:40:36Z",
     "fixed_by": "https://github.com/starship/starship/pull/6017"
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error[E0433]: cannot find module or crate `crossterm` in this scope\n --> lib.rs:5:5\n  |\n5 | use crossterm::style::{Color, PrintColor, ResetColor};\n  |     ^^^^^^^^^ use of unresolved module or unlinked crate `crossterm`\n  |\n  = help: you might be missing a crate named `crossterm`\n\nerror[E0433]: cannot find module or crate `crossterm` in this scope\n --> lib.rs:6:5\n  |\n6 | use crossterm::terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen};\n  |     ^^^^^^^^^ us",
+  "poc_check_version": 2
 }

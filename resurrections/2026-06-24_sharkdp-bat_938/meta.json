@@ -30,5 +30,8 @@
     "closed_at": "2021-05-13T09:48:15Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error: mismatched closing delimiter: `]`\n  --> lib.rs:21:13\n   |\n21 |     writeln!(cargo_toml, \"default = [\"]?;\n   |             ^ unclosed delimiter      ^ mismatched closing delimiter\n\nerror: aborting due to 1 previous error",
+  "poc_check_version": 2
 }

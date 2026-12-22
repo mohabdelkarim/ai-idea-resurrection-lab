@@ -1,8 +1,8 @@
 {
   "last_updated": "2026-12-22",
-  "sourced_total": 0,
-  "sourced_still_open": 0,
-  "sourced_repos": 0,
+  "sourced_total": 1,
+  "sourced_still_open": 1,
+  "sourced_repos": 1,
   "sourced_with_poc": 0,
   "archive_total": 213,
   "archive_upstream": {
@@ -13,7 +13,27 @@
   },
   "archive_fixed_by_change": 27,
   "archive_poc_total": 146,
-  "archive_poc_valid": 103,
-  "top_demand": [],
-  "latest": null
+  "archive_poc_valid": 112,
+  "top_demand": [
+    {
+      "date": "2026-12-22",
+      "repo": "react/react",
+      "issue_number": 6436,
+      "title": "Support Passive Event Listeners",
+      "impact_score": 8,
+      "one_line_why": "Adding a general passive option remains relevant to give developers fine\u2011grained control over event behavior.",
+      "original_url": "https://github.com/react/react/issues/6436",
+      "resurrection_slug": "2026-12-22_react-react_6436"
+    }
+  ],
+  "latest": {
+    "date": "2026-12-22",
+    "repo": "react/react",
+    "issue_number": 6436,
+    "title": "Support Passive Event Listeners",
+    "impact_score": 8,
+    "one_line_why": "Adding a general passive option remains relevant to give developers fine\u2011grained control over event behavior.",
+    "original_url": "https://github.com/react/react/issues/6436",
+    "resurrection_slug": "2026-12-22_react-react_6436"
+  }
 }

@@ -30,5 +30,8 @@
     "closed_at": "2018-10-27T13:39:03Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error: prefix `directory` is unknown\n  --> lib.rs:43:61\n   |\n43 |     for entry in fs::read_dir(path).context(\"Failed to read directory\")? {\n   |                                                             ^^^^^^^^^ unknown prefix\n   |\n   = note: prefixed identifiers and literals are reserved since Rust 2021\nhelp: consider inserting whitespace here\n   |\n43 |     for entry in fs::read_dir(path).context(\"Failed to read directory \")? {\n   |                                                           ",
+  "poc_check_version": 2
 }

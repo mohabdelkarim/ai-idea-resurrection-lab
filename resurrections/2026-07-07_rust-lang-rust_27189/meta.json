@@ -29,5 +29,8 @@
     "closed_at": "2023-03-01T09:43:25Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error[E0432]: unresolved import `rustc_errors`\n --> lib.rs:3:5\n  |\n3 | use rustc_errors::{ErrorGuaranteed, FatalError};\n  |     ^^^^^^^^^^^^ use of unresolved module or unlinked crate `rustc_errors`\n  |\n  = help: you might be missing a crate named `rustc_errors`\n\nerror[E0433]: cannot find module or crate `rustc_middle` in this scope\n --> lib.rs:5:5\n  |\n5 | use rustc_middle::ty::TyCtxt;\n  |     ^^^^^^^^^^^^ use of unresolved module or unlinked crate `rustc_middle`\n  |\n  = help: you might be missi",
+  "poc_check_version": 2
 }

@@ -25,5 +25,8 @@
     "closed_at": "",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:9:2: no required module provides package golang.org/x/sys; to add it:\n\tgo get golang.org/x/sys\nmain.go:10:2: no required module provides package k8s.io/api/apps/v1; to add it:\n\tgo get k8s.io/api/apps/v1\nmain.go:11:2: no required module provides package k8s.io/client-go/informers; to add it:\n\tgo get k8s.io/client-go/informers\nmain.go:12:2: no required module provides package k8s.io/client-go/kubernetes; to add it:\n\tgo get k8s.io/client-go/kubernetes\nmain.go:13:2: no required module provid",
+  "poc_check_version": 2
 }

@@ -29,5 +29,8 @@
     "closed_at": "2020-05-18T19:11:35Z",
     "fixed_by": "https://github.com/sharkdp/fd/pull/581"
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error[E0432]: unresolved import `clap`\n --> lib.rs:5:5\n  |\n5 | use clap::{Parser, Subcommand, Args};\n  |     ^^^^ use of unresolved module or unlinked crate `clap`\n  |\n  = help: you might be missing a crate named `clap`\n\nerror[E0433]: cannot find module or crate `nix` in this scope\n --> lib.rs:7:5\n  |\n7 | use nix::unistd::Uid;\n  |     ^^^ use of unresolved module or unlinked crate `nix`\n  |\n  = help: you might be missing a crate named `nix`\n\nerror[E0433]: cannot find module or crate `nix` in thi",
+  "poc_check_version": 2
 }

@@ -3,8 +3,6 @@
 > **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/15959) on 2025-07-15.
 >
 > **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
->
-> The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
 
 # Analysis: cmd/go: go get download progress and download speed status 

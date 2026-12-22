@@ -29,5 +29,8 @@
     "closed_at": "2025-09-03T08:05:56Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "error[E0432]: unresolved import `anyhow`\n --> lib.rs:4:5\n  |\n4 | use anyhow::{Context, Result};\n  |     ^^^^^^ use of unresolved module or unlinked crate `anyhow`\n  |\n  = help: you might be missing a crate named `anyhow`\n\nerror[E0432]: unresolved import `xshell`\n --> lib.rs:5:5\n  |\n5 | use xshell::{Shell, Target};\n  |     ^^^^^^ use of unresolved module or unlinked crate `xshell`\n  |\n  = help: you might be missing a crate named `xshell`\n\nerror[E0433]: cannot find module or crate `anyhow` in this",
+  "poc_check_version": 2
 }

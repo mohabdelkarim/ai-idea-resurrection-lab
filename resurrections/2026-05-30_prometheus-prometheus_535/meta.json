@@ -25,5 +25,8 @@
     "closed_at": "2020-11-26T05:26:27Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:11:2: no required module provides package github.com/prometheus/client_golang/api; to add it:\n\tgo get github.com/prometheus/client_golang/api\nmain.go:12:2: no required module provides package github.com/prometheus/client_golang/api/prometheus/v1; to add it:\n\tgo get github.com/prometheus/client_golang/api/prometheus/v1\nmain.go:13:2: no required module provides package github.com/prometheus/common/model; to add it:\n\tgo get github.com/prometheus/common/model",
+  "poc_check_version": 2
 }

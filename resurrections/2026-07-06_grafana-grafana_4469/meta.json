@@ -29,5 +29,8 @@
     "closed_at": "2024-12-12T17:13:40Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "# poc\n./main.go:4:2: \"bytes\" imported and not used\n./main.go:9:2: \"math\" imported and not used",
+  "poc_check_version": 2
 }

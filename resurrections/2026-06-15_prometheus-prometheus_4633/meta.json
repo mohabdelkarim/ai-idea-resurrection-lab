@@ -24,5 +24,8 @@
     "closed_at": "2020-03-23T14:54:57Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:16:2: no required module provides package github.com/golang/snappy; to add it:\n\tgo get github.com/golang/snappy\nmain.go:17:2: no required module provides package github.com/grpc-ecosystem/grpc-gateway/v2/protoc_gen_openapiv2/options; to add it:\n\tgo get github.com/grpc-ecosystem/grpc-gateway/v2/protoc_gen_openapiv2/options\nmain.go:18:2: no required module provides package github.com/prometheus/client_golang/api; to add it:\n\tgo get github.com/prometheus/client_golang/api\nmain.go:19:2: no r",
+  "poc_check_version": 2
 }

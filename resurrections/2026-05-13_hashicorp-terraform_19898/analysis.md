@@ -3,8 +3,6 @@
 > **Upstream status:** [closed as completed](https://github.com/hashicorp/terraform/issues/19898) on 2022-08-29.
 >
 > **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
->
-> The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
 
 # Analysis: Optional arguments in object variable type definition

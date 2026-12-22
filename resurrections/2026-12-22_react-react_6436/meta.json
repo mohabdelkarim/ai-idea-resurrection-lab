@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-22",
+  "repo": "react/react",
+  "issue_number": 6436,
+  "title": "Support Passive Event Listeners",
+  "reactions": 280,
+  "abandoned_date": "2020-08-19T14:35:25Z",
+  "one_line_why": "Adding a general passive option remains relevant to give developers fine\u2011grained control over event behavior.",
+  "one_line_summary": "The original passive\u2011event request stalled, but React 17 already treats some events as passive by default.",
+  "impact_score": 8,
+  "effort_hours": 40.0,
+  "has_poc": false,
+  "has_rfc": false,
+  "poc_language": "typescript",
+  "poc_validated": false,
+  "poc_validation_error": "",
+  "quality_flags": [
+    "rfc_failed_review"
+  ],
+  "technology_tags": [
+    "javascript",
+    "react",
+    "testing"
+  ],
+  "original_url": "https://github.com/react/react/issues/6436",
+  "resurrection_slug": "2026-12-22_react-react_6436",
+  "pipeline_version": 2,
+  "score_basis": {
+    "reactions": 280,
+    "comments": 62,
+    "stars": 251581
+  },
+  "evidence_count": 5,
+  "upstream": {
+    "state": "open",
+    "created_at": "2016-04-07T18:42:47Z",
+    "reason": "",
+    "closed_at": "",
+    "fixed_by": ""
+  }
+}

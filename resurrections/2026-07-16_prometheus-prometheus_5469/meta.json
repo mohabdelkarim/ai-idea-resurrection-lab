@@ -29,5 +29,8 @@
     "closed_at": "2024-03-19T11:24:17Z",
     "fixed_by": ""
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": false,
+  "poc_validation_error": "main.go:7:2: no required module provides package github.com/prometheus/client_golang/prometheus; to add it:\n\tgo get github.com/prometheus/client_golang/prometheus\nmain.go:8:2: no required module provides package github.com/prometheus/client_golang/prometheus/promhttp; to add it:\n\tgo get github.com/prometheus/client_golang/prometheus/promhttp",
+  "poc_check_version": 2
 }

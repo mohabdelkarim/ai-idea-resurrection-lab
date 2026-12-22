@@ -25,5 +25,8 @@
     "closed_at": "2017-03-13T01:21:29Z",
     "fixed_by": "https://github.com/BurntSushi/ripgrep/pull/406"
   },
-  "pipeline_version": 1
+  "pipeline_version": 1,
+  "poc_validated": true,
+  "poc_validation_error": "",
+  "poc_check_version": 2
 }
