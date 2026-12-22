@@ -3,64 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Idea Resurrection Lab: open feature requests that went quiet</title>
-<meta name="description" content="Search popular feature requests that are still open on GitHub and have had no activity for a year, each with a sourced write-up.">
+<title>AI Idea Resurrection Lab: feature requests that are still waiting</title>
+<meta name="description" content="A searchable register of popular GitHub feature requests that went quiet, showing how long each has waited and what it would take to build.">
 <link rel="canonical" href="{{SITE_URL}}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Idea Resurrection Lab">
-<meta property="og:description" content="Popular open feature requests that went quiet, each with a sourced write-up.">
+<meta property="og:description" content="Popular GitHub feature requests that went quiet, and how long each has waited.">
 <meta property="og:url" content="{{SITE_URL}}">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%231f4fa3' d='M0 5h7v6H0z'/><path fill='%23f2b705' d='M7 5h9v6H7z'/></svg>">
 <style>
-:root{color-scheme:light dark;--bg:#f7f8f6;--card:#fff;--ink:#17201b;--soft:#56625b;--line:#d9dfda;--accent:#0b6b46;--warn:#8a4b00}
-@media (prefers-color-scheme:dark){:root{--bg:#111613;--card:#19201c;--ink:#e8eeea;--soft:#a3b0a8;--line:#303a34;--accent:#5fd6a0;--warn:#f0b061}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main,header,footer{max-width:860px;margin:auto;padding:0 20px}
-header{padding-top:56px}
-h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
-header p{color:var(--soft);max-width:62ch;margin:0 0 12px}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-form{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 12px}
-label{display:grid;gap:4px;font-size:.85rem;color:var(--soft)}
-label:first-child{flex:1 1 260px}
-input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
-#count{color:var(--soft);margin:0 0 12px}
-ul{list-style:none;margin:0;padding:0}
-#list>li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px;overflow-wrap:anywhere}
-h2{font-size:1.08rem;line-height:1.35;margin:0 0 4px}
-#list p{margin:6px 0 0}
-.meta{color:var(--soft);font-size:.88rem}
-.open{color:var(--accent);font-weight:600}
-.old{color:var(--warn);font-weight:600}
-footer{padding:28px 20px 48px;color:var(--soft);font-size:.9rem}
+:root {
+  color-scheme: light;
+  --ink: #16213a; --soft: #55607a; --line: #cfd6e4; --field: #eef1f7;
+  --blue: #1f4fa3; --wait: #f2b705; --shut: #98a2b8;
+  --din: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; font: 1rem/1.5 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--blue); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--wait); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 20px; }
+.top strong { font-family: var(--din); }
+.intro { padding: 60px 0 44px; }
+h1 { font: 700 clamp(2.1rem, 5.4vw, 3.7rem)/1.04 var(--din); margin: 0; max-width: 17ch; text-wrap: balance; }
+.intro p { max-width: 58ch; margin: 18px 0 0; font-size: 1.08rem; }
+
+.latest { background: var(--field); padding: 34px 0 38px; }
+.latest h2 { font: 700 clamp(1.35rem, 3vw, 1.9rem)/1.2 var(--din); margin: 0 0 6px; max-width: 32ch; }
+.latest p { margin: 0 0 12px; max-width: 65ch; }
+.latest .bar { height: 22px; margin-top: 20px; }
+
+form { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; padding: 40px 0 18px; }
+label { font-size: .9rem; color: var(--soft); }
+label span { display: block; margin-bottom: 4px; }
+.find { flex: 1 1 280px; }
+input[type=search], select { font: inherit; color: var(--ink); width: 100%; height: 44px; padding: 0 10px; background: #fff; border: 1px solid var(--soft); border-radius: 3px; }
+.check { display: flex; gap: 8px; align-items: center; min-height: 44px; color: var(--ink); }
+.check input { width: 18px; height: 18px; accent-color: var(--blue); }
+
+.key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; padding: 0; list-style: none; font-size: .9rem; color: var(--soft); }
+.key i { display: inline-block; width: 26px; height: 10px; margin-right: 7px; }
+.talk { background: var(--blue); }
+.wait { background: repeating-linear-gradient(115deg, var(--wait) 0 5px, #fbdc74 5px 9px); }
+.shut { background: var(--shut); }
+
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 400; font-size: .9rem; color: var(--soft); padding: 0 0 6px; vertical-align: bottom; }
+td { padding: 11px 24px 11px 0; border-top: 1px solid var(--line); vertical-align: top; }
+td:last-child { padding-right: 0; vertical-align: middle; }
+.request { width: 44%; overflow-wrap: anywhere; }
+.request a { font-weight: 600; }
+.request small, .state small { display: block; color: var(--soft); font-size: .88rem; }
+.state { width: 17%; }
+.bar { position: relative; height: 12px; }
+.bar i { position: absolute; top: 0; height: 100%; min-width: 2px; }
+.axis { position: relative; height: 1.4em; }
+.axis span { position: absolute; font-variant-numeric: tabular-nums; }
+.axis span:last-child { transform: translateX(-100%); }
+#none { padding: 28px 0; }
+button { font: inherit; font-weight: 600; color: #fff; background: var(--blue); border: 0; border-radius: 3px; min-height: 44px; padding: 0 20px; margin-top: 22px; cursor: pointer; }
+button:hover { background: var(--ink); }
+footer { margin-top: 72px; padding: 28px 0 48px; background: var(--ink); color: #fff; }
+footer p { max-width: 70ch; margin: 0 0 10px; }
+footer a { color: #fff; }
+
+@media (max-width: 720px) {
+  .wrap { padding: 0 18px; }
+  .intro { padding: 40px 0 32px; }
+  thead { display: none; }
+  table, tbody, tr, td { display: block; width: auto; }
+  td { border: 0; padding: 0; }
+  tr { border-top: 1px solid var(--line); padding: 14px 0 16px; }
+  .request, .state { width: auto; }
+  .state { margin: 4px 0 10px; }
+  .state small { display: inline; margin-left: 8px; }
+}
 </style>
 </head>
 <body>
-<header>
-<h1>Feature requests people still want, quiet for a year</h1>
-<p>Each week this lab picks a popular GitHub issue that is still open but has been quiet for a year, and publishes a write-up with quotes checked against the thread.</p>
-<p><a href="{{REPO_URL}}">Source code and method on GitHub</a></p>
-</header>
-<main>
-<form role="search" onsubmit="return false">
-<label>Search title, repo or tag<input id="q" type="search" autocomplete="off"></label>
-<label>Show<select id="kind"><option value="sourced">Sourced analyses</option><option value="archive">Archive (unchecked)</option><option value="all">Everything</option></select></label>
-<label>Repository<select id="repo"><option value="">All</option></select></label>
-</form>
-<p id="count" role="status"></p>
-<ul id="list"></ul>
-<noscript><p>Search needs JavaScript. You can <a href="{{REPO_URL}}/tree/main/resurrections">browse the files on GitHub</a>.</p></noscript>
+<div class="wrap">
+  <header class="top"><strong>AI Idea Resurrection Lab</strong><a href="{{REPO_URL}}">Source and method</a></header>
+  <section class="intro">
+    <h1>Feature requests that are still waiting</h1>
+    <p>Some popular GitHub issues stay open for years after the conversation stops. Once a week this lab picks one, reads the thread and the project's code, and writes up what it would take to build.</p>
+  </section>
+</div>
+<section class="latest" id="latest" hidden><div class="wrap"></div></section>
+<main class="wrap">
+  <form role="search">
+    <label class="find"><span>Find a request</span><input id="q" type="search" autocomplete="off"></label>
+    <label><span>Repository</span><select id="repo"><option value="">All repositories</option></select></label>
+    <label class="check"><input id="archive" type="checkbox"> Include the unchecked archive</label>
+  </form>
+  <ul class="key">
+    <li><i class="talk"></i>Under discussion</li>
+    <li><i class="wait"></i>Open, no activity</li>
+    <li><i class="shut"></i>Closed later (archive)</li>
+  </ul>
+  <table>
+    <thead><tr><th scope="col">Request</th><th scope="col">Status</th><th scope="col"><div class="axis" id="axis"></div></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="none" role="status"></p>
+  <button id="more" type="button" hidden></button>
+  <noscript><p>The register needs JavaScript. You can also <a href="{{REPO_URL}}/tree/main/resurrections">browse the files on GitHub</a>.</p></noscript>
 </main>
-<footer>Write-ups are LLM drafts that pass automated source checks; they can still be wrong. Archive entries were written without source checks. Built by <a href="https://github.com/mohabdelkarim">Mo Abdelkarim</a>.</footer>
+<footer><div class="wrap">
+  <p>Write-ups are drafted by a language model. Their quotes are checked against the original thread, but the conclusions can still be wrong.</p>
+  <p>The archive holds earlier write-ups made without those checks, from issues that were already closed.</p>
+  <p>Built by <a href="https://github.com/mohabdelkarim">Mo Abdelkarim</a>.</p>
+</div></footer>
 <script id="data" type="application/json">{{DATA}}</script>
 <script>
-const entries = JSON.parse(document.getElementById("data").textContent);
-const [q, kind, repo, list, count] = ["q", "kind", "repo", "list", "count"].map(id => document.getElementById(id));
-for (const name of [...new Set(entries.map(e => e.repo))].sort((a, b) => a.localeCompare(b))) repo.add(new Option(name, name));
-if (!entries.some(e => e.sourced)) kind.value = "all";
+const PAGE = 30, YEAR = 31557600000;
+const $ = id => document.getElementById(id);
+const entries = JSON.parse($("data").textContent);
+const sourced = entries.filter(e => e.sourced);
+const now = Date.now();
+const start = Date.UTC(Math.min(...entries.filter(e => e.opened).map(e => +e.opened.slice(0, 4))), 0);
+const place = (time, from = start) => (Math.min(Math.max(time, from), now) - from) / (now - from) * 100;
+const month = date => new Date(date).toLocaleDateString("en", {month: "short", year: "numeric", timeZone: "UTC"});
+let limit = PAGE;
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -73,27 +140,72 @@ function link(text, href) {
   node.href = href;
   return node;
 }
-function render() {
-  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-  const shown = entries.filter(e => {
-    const text = [e.title, e.repo, e.number, ...e.tags].join(" ").toLowerCase();
-    return (kind.value === "all" || e.sourced === (kind.value === "sourced"))
-      && (!repo.value || e.repo === repo.value) && words.every(w => text.includes(w));
-  });
-  count.textContent = shown.length ? `${shown.length} ${shown.length === 1 ? "entry" : "entries"}` : "Nothing matches. Try fewer words or show everything.";
-  list.replaceChildren(...shown.map(e => {
-    const item = el("li"), title = el("h2"), meta = el("p", "", "meta");
-    title.append(link(e.title, e.page));
-    const facts = [`${e.repo}#${e.number}`, e.date];
-    if (e.sourced) facts.push(`demand ${e.demand}/10`);
-    if (e.poc) facts.push("compiled PoC");
-    meta.append(el("span", e.sourced ? e.status : `Archived, ${e.status}`, e.sourced && e.open ? "open" : "old"), ` · ${facts.join(" · ")} · `, link("original issue", e.issue));
-    item.append(title, meta);
-    if (e.why) item.append(el("p", e.why));
-    return item;
-  }));
+function age(from, to) {
+  const years = Math.floor((to - from) / YEAR);
+  return years < 1 ? "under a year" : years === 1 ? "1 year" : `${years} years`;
 }
-for (const control of [q, kind, repo]) control.addEventListener("input", render);
+function bar(e, axisStart) {
+  const node = el("div", "", "bar");
+  if (!e.opened) return node;
+  const opened = Date.parse(e.opened);
+  const parts = e.closed
+    ? [["shut", opened, Date.parse(e.closed)]]
+    : [["talk", opened, Date.parse(e.quiet)], ["wait", Date.parse(e.quiet), now]];
+  for (const [kind, from, to] of parts) {
+    const part = el("i", "", kind);
+    part.style.left = `${place(from, axisStart)}%`;
+    part.style.width = `${place(to, axisStart) - place(from, axisStart)}%`;
+    node.append(part);
+  }
+  node.setAttribute("role", "img");
+  node.setAttribute("aria-label", `Opened ${month(e.opened)}, ` + (e.closed ? `closed ${month(e.closed)}` : `quiet since ${month(e.quiet)}`));
+  return node;
+}
+function row(e) {
+  const tr = el("tr"), request = el("td", "", "request"), state = el("td", "", "state"), time = el("td");
+  const from = el("small", `${e.repo} `);
+  from.append(link(`#${e.number}`, e.issue));
+  request.append(link(e.title, e.page), from);
+  if (e.open && e.opened) state.append(`Open for ${age(Date.parse(e.opened), now)}`);
+  else state.append(e.status[0].toUpperCase() + e.status.slice(1));
+  state.append(el("small", e.sourced ? `Demand ${e.demand} of 10` : "Unchecked write-up"));
+  time.append(bar(e));
+  tr.append(request, state, time);
+  return tr;
+}
+function render() {
+  const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = entries.filter(e => {
+    const text = [e.title, e.repo, e.number, ...e.tags].join(" ").toLowerCase();
+    return (e.sourced || $("archive").checked) && (!$("repo").value || e.repo === $("repo").value) && words.every(w => text.includes(w));
+  });
+  $("rows").replaceChildren(...found.slice(0, limit).map(row));
+  $("none").textContent = found.length ? "" : $("archive").checked
+    ? "No request matches. Try fewer words or another repository."
+    : "No checked write-up matches. Include the archive to search older ones.";
+  $("more").hidden = found.length <= limit;
+  $("more").textContent = `Show ${Math.min(PAGE, found.length - limit)} more of ${found.length}`;
+}
+
+for (const name of [...new Set(entries.map(e => e.repo))].sort((a, b) => a.localeCompare(b))) $("repo").add(new Option(name, name));
+const first = new Date(start).getUTCFullYear(), last = new Date(now).getUTCFullYear();
+for (const year of [first, Math.round((2 * first + last) / 3), Math.round((first + 2 * last) / 3), last]) {
+  const mark = el("span", String(year));
+  mark.style.left = year === last ? "100%" : `${place(Date.UTC(year, 0))}%`;
+  $("axis").append(mark);
+}
+if (sourced.length) {
+  const e = sourced[0], box = $("latest").firstElementChild, title = el("h2"), facts = el("p");
+  title.append(link(e.title, e.page));
+  facts.append(`This week, from ${e.repo}. Opened ${month(e.opened)}, quiet since ${month(e.quiet)}. `, link("Read the original issue", e.issue));
+  box.append(title, el("p", e.why), facts, bar(e, Date.parse(e.opened)));
+  $("latest").hidden = false;
+}
+// Until there are enough checked write-ups to browse, show the archive too.
+$("archive").checked = sourced.length < 10;
+for (const id of ["q", "repo", "archive"]) $(id).addEventListener("input", () => { limit = PAGE; render(); });
+$("more").addEventListener("click", () => { limit += PAGE; render(); });
+document.querySelector("form").addEventListener("submit", event => event.preventDefault());
 render();
 </script>
 </body>
