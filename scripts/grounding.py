@@ -1,0 +1,185 @@
+"""Evidence collection and deterministic grounding checks.
+
+The model only sees numbered sources fetched from GitHub. Every citation must
+quote its source verbatim, and technologies or versions that appear in no
+source are rejected. This does not prove an analysis right, but it stops
+invented stacks (for example proposing Prisma for a FastAPI project).
+"""
+from __future__ import annotations
+
+import base64
+import json
+import logging
+import re
+from dataclasses import dataclass
+from typing import Any
+
+import requests
+
+LOGGER = logging.getLogger(__name__)
+API = "https://api.github.com"
+MANIFESTS = ("package.json", "pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml")
+MANIFEST_MAX_CHARS = 1300
+BODY_MAX_CHARS = 1500
+COMMENT_MAX_CHARS = 450
+MAX_COMMENTS = 6
+MIN_QUOTE_CHARS = 12
+MIN_CITATIONS = 2
+
+
+@dataclass(frozen=True)
+class Source:
+    id: str
+    label: str
+    url: str
+    text: str
+
+
+# Names a model likes to reach for. Matching is case-sensitive where the lower
+# case form is an ordinary English word.
+_TECH = re.compile(
+    r"(?<![\w-])(Next\.js|NextAuth(?:\.js)?|Prisma|React Native|React|Vue|Angular|Svelte(?:Kit)?|"
+    r"Solid\.js|HTMX|htmx|Django|Flask|FastAPI|Pydantic|SQLAlchemy|LangChain|LlamaIndex|"
+    r"Express|NestJS|Fastify|tRPC|GraphQL|gRPC|Redux|Zustand|Tailwind|Electron|Tauri|"
+    r"Tokio|tokio|Rayon|rayon|Serde|serde|clap|anyhow|Kubernetes|Docker|Terraform|Helm|Redis|"
+    r"PostgreSQL|Postgres|MongoDB|SQLite|Kafka|RabbitMQ|Celery|Elasticsearch|"
+    r"WebAssembly|WASM|WebGPU|WebRTC|PyTorch|TensorFlow|JAX|ONNX|OpenTelemetry|"
+    r"Jest|Vitest|Playwright|Cypress|webpack|Vite|esbuild|Turbopack|Rollup|Babel|Bun|Deno|"
+    r"tree-sitter|OAuth|OpenAI|Ollama|Zod|zod)(?![\w-])"
+)
+_VERSION = re.compile(r"(?<![\w.])v?(\d+\.\d+(?:\.\d+)?)(?![\w%]|\.\d)")
+_NAMED_MAJOR = re.compile(
+    r"\b(React|Angular|Vue|Svelte|Next\.js|Node(?:\.js)?|TypeScript|Prisma|Django|Rust|Java|Swift)"
+    r"\s+v?(\d+)\b"
+)
+
+
+def _headers(token: str) -> dict[str, str]:
+    return {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+
+def _get(path: str, token: str, params: dict[str, Any] | None = None) -> Any:
+    try:
+        response = requests.get(f"{API}{path}", headers=_headers(token), params=params, timeout=20)
+    except requests.RequestException as error:
+        LOGGER.warning("[Grounding] %s: %s", path, error)
+        return None
+    return response.json() if response.status_code == 200 else None
+
+
+def _compact_manifest(name: str, text: str) -> str:
+    """Keep dependency information; package.json files are mostly scripts."""
+    if name == "package.json":
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            return text[:MANIFEST_MAX_CHARS]
+        deps = {**(data.get("dependencies") or {}), **(data.get("devDependencies") or {})}
+        text = "\n".join(f"{key} {value}" for key, value in deps.items())
+    elif name == "pyproject.toml" and "dependencies" in text:
+        text = text[text.index("dependencies") :]
+    elif name == "Cargo.toml" and "[dependencies]" in text:
+        text = text[text.index("[dependencies]") :]
+    return text[:MANIFEST_MAX_CHARS]
+
+
+def _pick_comments(comments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Most-supported comments plus the latest ones, in chronological order."""
+    human = [c for c in comments if (c.get("user") or {}).get("type") != "Bot" and str(c.get("body") or "").strip()]
+    top = sorted(human, key=lambda c: -int((c.get("reactions") or {}).get("total_count", 0)))
+    chosen = {id(c) for c in top[: MAX_COMMENTS // 2] + human[-(MAX_COMMENTS // 2) :]}
+    return [c for c in human if id(c) in chosen]
+
+
+def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], int]:
+    """Return numbered sources for one issue and the repository star count."""
+    repo = str(issue["repo"])
+    number = int(issue["issue_number"])
+    issue_url = str(issue.get("html_url") or f"https://github.com/{repo}/issues/{number}")
+    sources = [
+        Source("ISSUE", "Original issue", issue_url,
+               f"{issue.get('title', '')}\n{str(issue.get('body') or '')[:BODY_MAX_CHARS]}")
+    ]
+
+    # Comments are oldest-first, so the most recent discussion is on the last page.
+    last_page = max(1, -(-int(issue.get("comments") or 0) // 100))
+    comments: list[dict[str, Any]] = []
+    for page in dict.fromkeys((1, last_page)):
+        batch = _get(f"/repos/{repo}/issues/{number}/comments", token, {"per_page": 100, "page": page})
+        comments.extend(batch if isinstance(batch, list) else [])
+    for index, comment in enumerate(_pick_comments(comments), start=1):
+        author = (comment.get("user") or {}).get("login", "unknown")
+        role = str(comment.get("author_association") or "").lower()
+        date = str(comment.get("created_at") or "")[:10]
+        sources.append(
+            Source(f"C{index}", f"Comment by {author} ({role}, {date})", str(comment.get("html_url") or issue_url),
+                   str(comment["body"]).strip()[:COMMENT_MAX_CHARS])
+        )
+
+    info = _get(f"/repos/{repo}", token) or {}
+    if not info:
+        raise RuntimeError(f"Could not read repository facts for {repo}")
+    languages = _get(f"/repos/{repo}/languages", token) or {}
+    release = _get(f"/repos/{repo}/releases/latest", token) or {}
+    facts = [f"Description: {info.get('description') or ''}", f"Languages: {', '.join(list(languages)[:6])}"]
+    if release.get("tag_name"):
+        facts.append(f"Latest release: {release['tag_name']} ({str(release.get('published_at') or '')[:10]})")
+    sources.append(Source("REPO", "Repository facts", f"https://github.com/{repo}", "\n".join(facts)))
+
+    for name in MANIFESTS:
+        payload = _get(f"/repos/{repo}/contents/{name}", token)
+        if isinstance(payload, dict) and payload.get("content"):
+            text = base64.b64decode(payload["content"]).decode("utf-8", errors="replace")
+            sources.append(
+                Source(name, f"Dependencies ({name})", str(payload.get("html_url") or ""), _compact_manifest(name, text))
+            )
+    return sources, int(info.get("stargazers_count") or 0)
+
+
+def render_sources(sources: list[Source]) -> str:
+    return "\n\n".join(f"[{s.id}] {s.label}\n\"\"\"\n{s.text}\n\"\"\"" for s in sources)
+
+
+def _normalise(text: str) -> str:
+    table = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+                           "\u2010": "-", "\u2011": "-", "\u2013": "-", "\u2014": "-", "\u00a0": " ", "\u202f": " "})
+    text = str(text).translate(table).lower()
+    return re.sub(r"\s+", " ", re.sub(r"[`*_]", "", text)).strip()
+
+
+def verified_citations(raw: Any, sources: list[Source]) -> list[dict[str, str]]:
+    """Keep only citations whose quote really occurs in the cited source."""
+    by_id = {source.id: source for source in sources}
+    kept: list[dict[str, str]] = []
+    for item in raw if isinstance(raw, list) else []:
+        if not isinstance(item, dict):
+            continue
+        source = by_id.get(str(item.get("source", "")).strip("[] "))
+        claim = " ".join(str(item.get("claim", "")).split())
+        quote = " ".join(str(item.get("quote", "")).split())
+        if source is None or not claim or len(quote) < MIN_QUOTE_CHARS:
+            continue
+        if _normalise(quote).strip(" .") in _normalise(source.text):
+            kept.append({"claim": claim, "quote": quote, "label": source.label, "url": source.url})
+    return kept
+
+
+def ungrounded_terms(text: str, sources: list[Source]) -> list[str]:
+    """Technologies and version numbers in *text* that no source mentions."""
+    corpus = _normalise(" ".join(f"{s.label} {s.text}" for s in sources))
+    text = str(text).replace("\u2011", "-").replace("\u202f", " ").replace("\u00a0", " ")
+    found: list[str] = []
+    for name in _TECH.findall(text):
+        root = name.lower().removesuffix(".js")
+        if not re.search(rf"(?<![a-z0-9]){re.escape(root)}(?![a-z0-9])", corpus):
+            found.append(name)
+    found += [v for v in _VERSION.findall(text) if v not in corpus]
+    for name, major in _NAMED_MAJOR.findall(text):
+        root = re.escape(name.lower().removesuffix(".js"))
+        if not re.search(rf"{root}\S*\s*\D{{0,4}}{major}(?!\d)", corpus):
+            found.append(f"{name} {major}")
+    return list(dict.fromkeys(found))

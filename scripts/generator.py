@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from config import BOT_NAME, RESURRECTION_BASE_FOLDER, TEMPLATES_FOLDER
+from config import BOT_NAME, PIPELINE_VERSION, RESURRECTION_BASE_FOLDER, TEMPLATES_FOLDER
 
 
 logging.basicConfig(
@@ -100,9 +100,10 @@ def build_meta(issue: dict[str, Any], analysis: dict[str, Any], today: str, fold
         "technology_tags": list(analysis.get("technology_tags", [])),
         "original_url": str(issue.get("html_url", "")),
         "resurrection_slug": folder_name,
-        "comment_posted": False,
-        "comment_status": "not_attempted",
-        "comment_url": "",
+        "pipeline_version": PIPELINE_VERSION,
+        "score_basis": dict(analysis.get("score_basis", {})),
+        "evidence_count": len(analysis.get("evidence", [])),
+        "upstream": {"state": "open", "reason": "", "closed_at": "", "fixed_by": ""},
     }
     return _sanitize(meta)
 
@@ -153,6 +154,18 @@ def write_issue_md(folder: Path, issue: dict[str, Any]) -> None:
     LOGGER.info("Written: %s", path)
 
 
+def _evidence_text(evidence: list[dict[str, str]]) -> str:
+    blocks = []
+    for item in evidence:
+        quote = item["quote"].replace("<", "&lt;")
+        blocks.append(f"- {item['claim']}\n  > {quote}\n  >\n  > [{item['label']}]({item['url']})")
+    return "\n\n".join(blocks)
+
+
+def _basis_text(basis: dict[str, int]) -> str:
+    return ", ".join(f"{int(basis[key]):,} {key}" for key in ("reactions", "comments", "stars") if key in basis)
+
+
 def write_analysis_md(folder: Path, issue: dict[str, Any], analysis: dict[str, Any]) -> None:
     issue = _sanitize(issue)
     analysis = _sanitize(analysis)
@@ -169,7 +182,12 @@ def write_analysis_md(folder: Path, issue: dict[str, Any], analysis: dict[str, A
         impact_score=int(analysis.get("impact_score", 0)),
         effort_hours=int(analysis.get("effort_hours", 0)),
         tags_text=tags_text,
-        death_year=int(analysis.get("death_year", 0)),
+        last_activity=str(issue.get("updated_at", ""))[:10],
+        html_url=str(issue.get("html_url", "")),
+        repo=str(issue.get("repo", "")),
+        evidence_text=_evidence_text(analysis.get("evidence", [])),
+        basis_text=_basis_text(analysis.get("score_basis", {})),
+        effort_justification=str(analysis.get("effort_justification", "")).rstrip("."),
         has_poc="Yes" if bool(analysis.get("has_poc", False)) else "No",
         has_rfc="Yes" if bool(analysis.get("rfc_needed", False)) else "No",
         bot_name=BOT_NAME,
@@ -201,7 +219,7 @@ def _poc_run_commands(language: str, file_name: str, has_requirements: bool) -> 
             return f"pip install -r requirements.txt\npython {file_name}"
         return f"python {file_name}"
     commands = {
-        "typescript": f"npx --yes ts-node {file_name}",
+        "typescript": f"npx --yes tsx {file_name}",
         "javascript": f"node {file_name}",
         "rust": f"rustc {file_name} -o main && ./main",
         "go": f"go run {file_name}",

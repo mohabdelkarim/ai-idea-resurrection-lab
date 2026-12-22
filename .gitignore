@@ -19,3 +19,6 @@ stats/pipeline_log.json
 .coverage
 .coverage.*
 htmlcov/
+
+# Built site
+_site/

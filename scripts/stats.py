@@ -2,12 +2,11 @@ from __future__ import annotations
 
 import json
 import logging
-from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from config import RESURRECTION_BASE_FOLDER, STATS_FILE
+from config import PIPELINE_VERSION, RESURRECTION_BASE_FOLDER, STATS_FILE
 
 
 logging.basicConfig(
@@ -32,23 +31,17 @@ def _sanitize(value: Any) -> Any:
 def _default_progress() -> dict[str, Any]:
     return {
         "last_updated": "",
-        "total_resurrections": 0,
-        "total_repos_covered": 0,
-        "average_impact_score": 0.0,
-        "average_effort_hours": 0.0,
-        "total_with_poc": 0,
-        "total_with_rfc": 0,
-        "comment_stats": {
-            "attempted": 0,
-            "posted": 0,
-            "failed": 0,
-        },
-        "repo_diversity": {
-            "top_repeated_repos": [],
-        },
-        "top_tags": [],
-        "hall_of_fame": [],
-        "last_resurrection": None,
+        "sourced_total": 0,
+        "sourced_still_open": 0,
+        "sourced_repos": 0,
+        "sourced_with_poc": 0,
+        "archive_total": 0,
+        "archive_upstream": {"open": 0, "completed": 0, "not_planned": 0, "other": 0},
+        "archive_fixed_by_change": 0,
+        "archive_poc_total": 0,
+        "archive_poc_valid": 0,
+        "top_demand": [],
+        "latest": None,
     }
 
 
@@ -120,6 +113,7 @@ def load_all_metas() -> list[dict[str, Any]]:
             LOGGER.info("Dedup: skipping older duplicate for %s#%d", repo, issue_number)
             continue
         seen_keys.add(key)
+        parsed.setdefault("resurrection_slug", child.name)
         metas.append(parsed)
 
     # Sort ascending by date for hall-of-fame / chronological display
@@ -128,148 +122,47 @@ def load_all_metas() -> list[dict[str, Any]]:
     return metas
 
 
-def compute_top_tags(metas: list[dict[str, Any]], top_n: int = 5) -> list[str]:
-    counter: Counter[str] = Counter()
-    for meta in metas:
-        tags = meta.get("technology_tags", [])
-        if not isinstance(tags, list):
-            continue
-        for tag in tags:
-            if isinstance(tag, str) and tag.strip():
-                counter[tag] += 1
-    return [name for name, _count in counter.most_common(top_n)]
+def is_sourced(meta: dict[str, Any]) -> bool:
+    """True for analyses made from an open issue with verified quotes."""
+    return int(meta.get("pipeline_version", 1)) >= PIPELINE_VERSION
 
 
-def compute_hall_of_fame(metas: list[dict[str, Any]], top_n: int = 3) -> list[dict[str, Any]]:
-    def impact_score(meta: dict[str, Any]) -> int:
-        try:
-            return int(meta.get("impact_score", 0))
-        except (TypeError, ValueError):
-            return 0
-
-    top = sorted(metas, key=impact_score, reverse=True)[:top_n]
-    return [
-        {
-            "date": str(meta.get("date", "")),
-            "repo": str(meta.get("repo", "")),
-            "issue_number": int(meta.get("issue_number", 0)),
-            "title": str(meta.get("title", "")),
-            "impact_score": impact_score(meta),
-            "one_line_why": str(meta.get("one_line_why", "")),
-            "original_url": str(meta.get("original_url", "")),
-        }
-        for meta in top
-    ]
+def _summary(meta: dict[str, Any]) -> dict[str, Any]:
+    keys = ("date", "repo", "issue_number", "title", "impact_score", "one_line_why", "original_url", "resurrection_slug")
+    return {key: meta.get(key, "") for key in keys}
 
 
-def compute_repo_diversity(metas: list[dict[str, Any]], top_n: int = 5) -> dict[str, Any]:
-    counter: Counter[str] = Counter()
-    for meta in metas:
-        repo = str(meta.get("repo", "")).strip()
-        if repo:
-            counter[repo] += 1
-    top_repeated = [
-        {
-            "repo": repo,
-            "count": count,
-        }
-        for repo, count in counter.most_common(top_n)
-    ]
+def compute_progress(metas: list[dict[str, Any]], now: datetime) -> dict[str, Any]:
+    """Aggregate metas (oldest first). Archived analyses never mix with sourced ones."""
+    sourced = [m for m in metas if is_sourced(m)]
+    archive = [m for m in metas if not is_sourced(m)]
+    still_open = [m for m in sourced if (m.get("upstream") or {}).get("state") == "open"]
+
+    upstream = {"open": 0, "completed": 0, "not_planned": 0, "other": 0}
+    for meta in archive:
+        status = meta.get("upstream") or {}
+        key = "open" if status.get("state") == "open" else status.get("reason", "")
+        upstream[key if key in upstream else "other"] += 1
+
+    archive_pocs = [m for m in archive if m.get("has_poc")]
+    top = sorted(still_open, key=lambda m: (-int(m.get("impact_score", 0)), -int(m.get("reactions", 0))))[:5]
     return {
-        "top_repeated_repos": top_repeated,
+        "last_updated": now.strftime("%Y-%m-%d"),
+        "sourced_total": len(sourced),
+        "sourced_still_open": len(still_open),
+        "sourced_repos": len({m.get("repo") for m in sourced}),
+        "sourced_with_poc": sum(bool(m.get("poc_validated")) for m in sourced),
+        "archive_total": len(archive),
+        "archive_upstream": upstream,
+        "archive_fixed_by_change": sum(bool((m.get("upstream") or {}).get("fixed_by")) for m in archive),
+        "archive_poc_total": len(archive_pocs),
+        "archive_poc_valid": sum(bool(m.get("poc_validated")) for m in archive_pocs),
+        "top_demand": [_summary(m) for m in top],
+        "latest": _summary(sourced[-1]) if sourced else None,
     }
-
-
-def _pick_last_resurrection(metas: list[dict[str, Any]]) -> dict[str, Any] | None:
-    """
-    Pick the most recent resurrection.
-    Primary sort: date (YYYY-MM-DD) descending.
-    Tie-break: folder sort order (repo slug + issue number) — highest wins.
-    This is robust to multiple runs on the same day producing different issues.
-    """
-    if not metas:
-        return None
-
-    # Re-read folder names to get a reliable sort key (folder name = date_repo_number)
-    base = Path(RESURRECTION_BASE_FOLDER)
-    folder_order: dict[tuple[str, int], str] = {}
-    if base.exists():
-        for child in base.iterdir():
-            if not child.is_dir():
-                continue
-            meta_path = child / "meta.json"
-            if not meta_path.exists():
-                continue
-            try:
-                meta = json.loads(meta_path.read_text(encoding="utf-8", errors="ignore"))
-                repo = str(meta.get("repo", ""))
-                issue_number = int(meta.get("issue_number", 0))
-                folder_order[(repo, issue_number)] = child.name
-            except (json.JSONDecodeError, OSError, ValueError):
-                continue
-
-    def sort_key(meta: dict[str, Any]) -> str:
-        repo = str(meta.get("repo", ""))
-        issue_number = int(meta.get("issue_number", 0))
-        # Falls back to date string if folder not found
-        return folder_order.get((repo, issue_number), str(meta.get("date", "")))
-
-    return max(metas, key=sort_key)
 
 
 def update_stats() -> dict[str, Any]:
-    metas = load_all_metas()
-
-    total_resurrections = len(metas)
-    unique_repos = {
-        str(meta.get("repo", ""))
-        for meta in metas
-        if isinstance(meta, dict) and str(meta.get("repo", "")).strip()
-    }
-    total_with_poc = sum(1 for meta in metas if bool(meta.get("has_poc", False)))
-    total_with_rfc = sum(1 for meta in metas if bool(meta.get("has_rfc", False)))
-    comment_attempted = sum(1 for meta in metas if str(meta.get("comment_status", "not_attempted")) != "not_attempted")
-    comment_posted = sum(1 for meta in metas if bool(meta.get("comment_posted", False)))
-    comment_failed = max(0, comment_attempted - comment_posted)
-
-    if metas:
-        impact_values: list[int] = []
-        effort_values: list[int] = []
-        for meta in metas:
-            try:
-                impact_values.append(int(meta.get("impact_score", 0)))
-            except (TypeError, ValueError):
-                impact_values.append(0)
-            try:
-                effort_values.append(int(meta.get("effort_hours", 0)))
-            except (TypeError, ValueError):
-                effort_values.append(0)
-
-        average_impact_score = round(sum(impact_values) / len(impact_values), 2)
-        average_effort_hours = round(sum(effort_values) / len(effort_values), 2)
-        last_resurrection = _pick_last_resurrection(metas)
-    else:
-        average_impact_score = 0.0
-        average_effort_hours = 0.0
-        last_resurrection = None
-
-    new_progress = {
-        "last_updated": datetime.now().replace(microsecond=0).isoformat(),
-        "total_resurrections": total_resurrections,
-        "total_repos_covered": len(unique_repos),
-        "average_impact_score": average_impact_score,
-        "average_effort_hours": average_effort_hours,
-        "total_with_poc": total_with_poc,
-        "total_with_rfc": total_with_rfc,
-        "comment_stats": {
-            "attempted": comment_attempted,
-            "posted": comment_posted,
-            "failed": comment_failed,
-        },
-        "repo_diversity": compute_repo_diversity(metas, top_n=5),
-        "top_tags": compute_top_tags(metas, top_n=5),
-        "hall_of_fame": compute_hall_of_fame(metas, top_n=3),
-        "last_resurrection": _sanitize(last_resurrection) if last_resurrection is not None else None,
-    }
-    save_progress(new_progress)
-    return new_progress
+    progress = compute_progress(load_all_metas(), datetime.now(timezone.utc))
+    save_progress(progress)
+    return progress
