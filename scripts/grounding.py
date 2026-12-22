@@ -16,6 +16,8 @@ from typing import Any
 
 import requests
 
+from upstream import fetch_linked_prs
+
 LOGGER = logging.getLogger(__name__)
 API = "https://api.github.com"
 MANIFESTS = ("package.json", "pyproject.toml", "requirements.txt", "go.mod", "Cargo.toml")
@@ -23,6 +25,7 @@ MANIFEST_MAX_CHARS = 1300
 BODY_MAX_CHARS = 1500
 COMMENT_MAX_CHARS = 450
 MAX_COMMENTS = 6
+MAX_LINKED_PRS = 12
 MIN_QUOTE_CHARS = 12
 MIN_CITATIONS = 2
 
@@ -119,6 +122,11 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
             Source(f"C{index}", f"Comment by {author} ({role}, {date})", str(comment.get("html_url") or issue_url),
                    str(comment["body"]).strip()[:COMMENT_MAX_CHARS])
         )
+
+    merged = fetch_linked_prs(repo, number, token)[-MAX_LINKED_PRS:]
+    if merged:
+        lines = "\n".join(f"{pr['merged_at']}: {pr['title'][:140]}" for pr in merged)
+        sources.append(Source("PRS", "Merged pull requests that mention the issue", issue_url, lines))
 
     info = _get(f"/repos/{repo}", token) or {}
     if not info:

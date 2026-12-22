@@ -21,7 +21,7 @@ MAX_WORKERS = 4
 IssueKey = tuple[str, int]
 
 _ISSUE_FIELDS = """
-state stateReason closedAt
+state stateReason createdAt closedAt
 timelineItems(last: 1, itemTypes: [CLOSED_EVENT]) {
   nodes { ... on ClosedEvent { closer {
     __typename
@@ -57,6 +57,7 @@ def parse_issue_node(node: dict[str, Any]) -> dict[str, str]:
     is_open = node.get("state") == "OPEN"
     return {
         "state": "open" if is_open else "closed",
+        "created_at": str(node.get("createdAt") or ""),
         "reason": "" if is_open else str(node.get("stateReason") or "").lower(),
         "closed_at": "" if is_open else str(node.get("closedAt") or ""),
         "fixed_by": "" if is_open else fixed_by,
@@ -93,6 +94,34 @@ def fetch_statuses(keys: Iterable[IssueKey], token: str) -> dict[IssueKey, dict[
                 if node:
                     statuses[key] = parse_issue_node(node)
     return statuses
+
+
+_LINKED_PRS = """
+query($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) { issue(number: $number) {
+    timelineItems(last: 80, itemTypes: [CROSS_REFERENCED_EVENT]) { nodes {
+      ... on CrossReferencedEvent { source {
+        ... on PullRequest { title url merged mergedAt repository { nameWithOwner } }
+      } }
+    } }
+  } }
+}
+"""
+
+
+def fetch_linked_prs(repo: str, number: int, token: str) -> list[dict[str, str]]:
+    """Merged pull requests of the same repo that mention the issue, newest last."""
+    owner, name = repo.split("/", 1)
+    data = _post(_LINKED_PRS, {"owner": owner, "name": name, "number": number}, token)
+    issue = (data.get("repository") or {}).get("issue")
+    if not issue:
+        raise RuntimeError(f"Could not read linked pull requests for {repo}#{number}")
+    prs = [(node or {}).get("source") or {} for node in issue["timelineItems"]["nodes"]]
+    return [
+        {"title": pr["title"], "url": pr["url"], "merged_at": pr["mergedAt"][:10]}
+        for pr in prs
+        if pr.get("merged") and pr["repository"]["nameWithOwner"] == repo
+    ]
 
 
 def describe(status: dict[str, str]) -> str:

@@ -103,7 +103,7 @@ def build_meta(issue: dict[str, Any], analysis: dict[str, Any], today: str, fold
         "pipeline_version": PIPELINE_VERSION,
         "score_basis": dict(analysis.get("score_basis", {})),
         "evidence_count": len(analysis.get("evidence", [])),
-        "upstream": {"state": "open", "reason": "", "closed_at": "", "fixed_by": ""},
+        "upstream": {"state": "open", "created_at": str(issue.get("created_at", "")), "reason": "", "closed_at": "", "fixed_by": ""},
     }
     return _sanitize(meta)
 

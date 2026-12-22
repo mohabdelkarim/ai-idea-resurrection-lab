@@ -14,6 +14,8 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from analyzer import (  # noqa: E402
+    _DELIVERED,
+    _PRETEND_CODE,
     AnalysisRejected,
     _coerce_metadata,
     _fails_post_analysis_quality,
@@ -21,6 +23,7 @@ from analyzer import (  # noqa: E402
     _is_by_design_rejected,
     _normalize_tags,
     _sanitize_raw_json,
+    _triage,
     validate_analysis,
 )
 from generator import _safe_format, build_meta  # noqa: E402
@@ -278,3 +281,37 @@ def test_site_escapes_titles_and_hides_unchecked_claims(tmp_path: Path, monkeypa
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert "</script><b>x" not in html and "{{" not in html
     assert site_entry(_meta(pipeline_version=1))["why"] == ""
+
+
+def test_site_entry_carries_the_dates_behind_the_timeline() -> None:
+    status = {"state": "closed", "created_at": "2019-06-12T14:41:30Z", "closed_at": "2023-01-02T00:00:00Z"}
+    entry = site_entry(_meta(upstream=status, abandoned_date="2021-11-26T23:21:15Z"))
+    assert (entry["opened"], entry["quiet"], entry["closed"]) == ("2019-06-12", "2021-11-26", "2023-01-02")
+
+
+def test_long_summary_is_rejected_not_cut_in_half() -> None:
+    sentence = " ".join(["word"] * 35) + "."
+    out = _coerce_metadata({"one_line_summary": sentence, "effort_hours": 5}, {"repo": "cli/cli"})
+    assert out["one_line_summary"] == sentence
+
+
+def test_triage_accepts_only_unmet_requests(monkeypatch: pytest.MonkeyPatch) -> None:
+    verdict: dict = {"status": "unmet", "demo": True}
+    monkeypatch.setattr("analyzer._call_api", lambda *_args: verdict)
+    assert _triage(None, {}, OPEN_WEBUI) is True
+    for status in ("delivered", "declined", "not_a_feature", "", "maybe"):
+        verdict["status"] = status
+        with pytest.raises(AnalysisRejected):
+            _triage(None, {}, OPEN_WEBUI)
+
+
+def test_draft_that_admits_delivery_is_caught() -> None:
+    # From a trial run on pytorch/pytorch#47702.
+    assert _DELIVERED.search('The latest release supports the "mps" device, meaning the core request has been addressed.')
+    assert not _DELIVERED.search("Users still work around this with a shell script.")
+
+
+def test_pretend_code_is_caught() -> None:
+    assert _PRETEND_CODE.search("def matmul_mock(a, b):")
+    assert _PRETEND_CODE.search("# Thin wrapper simulating a device")
+    assert not _PRETEND_CODE.search("def parse(line: str) -> list[str]:")
