@@ -21,6 +21,7 @@ from analyzer import (  # noqa: E402
     _fails_post_analysis_quality,
     _has_generic_filler,
     _is_by_design_rejected,
+    _generate_metadata,
     _normalize_tags,
     _sanitize_raw_json,
     _triage,
@@ -315,3 +316,31 @@ def test_pretend_code_is_caught() -> None:
     assert _PRETEND_CODE.search("def matmul_mock(a, b):")
     assert _PRETEND_CODE.search("# Thin wrapper simulating a device")
     assert not _PRETEND_CODE.search("def parse(line: str) -> list[str]:")
+
+
+def test_draft_is_published_only_after_a_clean_review(monkeypatch: pytest.MonkeyPatch) -> None:
+    sentence = "Users want to create their own collections of documents in the Svelte interface."
+    draft = {
+        "why_it_died": sentence, "why_2026_changes_it": sentence, "modern_design": sentence,
+        "one_line_summary": sentence, "one_line_why": sentence, "effort_hours": 30,
+        "effort_justification": "Tests and docs.", "technology_tags": ["python"],
+        "evidence": [
+            {"claim": "need", "source": "ISSUE", "quote": "able to create collections"},
+            {"claim": "stack", "source": "REPO", "quote": "Languages: Svelte, Python"},
+        ],
+    }
+    reviews = [["unsupported claim"], []]
+    prompts: list[str] = []
+
+    def fake_api(_client: object, _system: str, prompt: str, _tokens: int, label: str) -> dict:
+        prompts.append(prompt)
+        return {"problems": reviews.pop(0)} if label.endswith("review") else dict(draft)
+
+    monkeypatch.setattr("analyzer._call_api", fake_api)
+    issue = {"repo": "open-webui/open-webui", "issue_number": 1, "updated_at": "2024-01-01"}
+    assert _generate_metadata(None, issue, OPEN_WEBUI, 6)["impact_score"] == 6
+    assert "unsupported claim" in prompts[2] and not reviews
+
+    reviews = [["bad"]] * 3
+    with pytest.raises(AnalysisRejected):
+        _generate_metadata(None, issue, OPEN_WEBUI, 6)
