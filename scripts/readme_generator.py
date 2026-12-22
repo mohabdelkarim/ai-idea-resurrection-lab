@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from config import BOT_NAME, REPO_URL, REPOS_TO_SCAN, SITE_URL, STATS_FILE
+from config import REPO_URL, REPOS_TO_SCAN, SITE_URL, STATS_FILE
 
 
 logging.basicConfig(
@@ -41,28 +41,20 @@ def _deep_sanitize(value: Any) -> Any:
 # ---------------------------------------------------------------------------
 
 README_TEMPLATE = """\
-<div align="center">
-
-<img alt="AI Idea Resurrection Lab" src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=200&section=header&text=AI%20Idea%20Resurrection%20Lab&fontSize=36&fontColor=ffffff&fontAlignY=38&desc=Open%20feature%20requests%20that%20went%20quiet&descAlignY=58&descSize=16" />
-
-**Popular feature requests that are still open and that nobody has touched for a year.**<br/>
-Each week the lab picks one, reads the thread and the code's dependencies, and publishes a sourced write-up.
+# AI Idea Resurrection Lab
 
 [![CI]({repo_url}/actions/workflows/ci.yml/badge.svg)]({repo_url}/actions/workflows/ci.yml)
 [![Weekly run]({repo_url}/actions/workflows/daily-resurrection.yml/badge.svg)]({repo_url}/actions/workflows/daily-resurrection.yml)
-[![License MIT](https://img.shields.io/badge/License-MIT-6C63FF)](LICENSE)
 
-**[Browse and search the lab &rarr;]({site_url})**
+Popular feature requests that are still open on GitHub and that nobody has touched for a year. Each week the lab picks one, reads the thread and the project's dependencies, and publishes a write-up with its sources.
 
-</div>
-
----
+**[Browse the register]({site_url})**
 
 {latest}
 
 {top}
 
-## \U0001f4ca Numbers
+## Numbers
 
 {stats}
 
@@ -70,10 +62,11 @@ Each week the lab picks one, reads the thread and the code's dependencies, and p
 
 1. **Scan.** Search {repo_count} well-known repositories for open issues with 20+ reactions and no activity for 12 months.
 2. **Re-check.** Ask GitHub whether the issue is still open right before the analysis.
-3. **Collect sources.** The issue, its most supported and latest comments, the repository facts and the dependency files.
-4. **Write.** An LLM (gpt-oss-120b on Groq) drafts the analysis from those sources only.
-5. **Verify.** Code, not the model, checks the draft. Quotes must appear word for word in the cited source, and known technologies or version numbers that no source mentions cause a rejection.
-6. **Compile.** A proof of concept is published only if it passes a syntax or compile check. It is never run.
+3. **Collect sources.** The issue, its most supported and latest comments, merged pull requests that mention it, the repository facts and the dependency files.
+4. **Triage.** Drop requests that were already delivered, declined or are not a concrete feature.
+5. **Write.** An LLM (gpt-oss-120b on Groq) drafts the analysis from those sources only.
+6. **Verify.** Code, not the model, checks the draft. Quotes must appear word for word in the cited source, and known technologies or version numbers that no source mentions cause a rejection.
+7. **Compile.** Ideas that fit in one dependency-free file get a proof of concept, published only if it passes a syntax or compile check. It is never run.
 
 The **demand score** is arithmetic, not opinion: reactions 60%, comments 20%, stars 20%, each on a log scale ([scoring.py](scripts/scoring.py)).
 
@@ -101,51 +94,9 @@ PoC checks use `tsc`, `go` and `rustc` when installed. See [CONTRIBUTING.md](CON
 
 ---
 
-## \U0001f4e8 AI Tool Drop &mdash; Weekly Newsletter
+## Author
 
-<div align="center">
-
-<br/>
-
-> *One AI tool. One workflow. One honest verdict. Every week. Free.*
-
-<br/>
-
-| | |
-|:---:|:---|
-| \U0001f6e0\ufe0f **Tested AI tool** | Picked & tried so you don't waste your time |
-| \u26a1 **Ready workflow** | Step-by-step, under 30 minutes to ship |
-| \U0001f3af **Honest verdict** | What works, what doesn't &mdash; no hype, no affiliates |
-| \U0001f4e5 **In your inbox** | Free, every week, no paywalls ever |
-
-<br/>
-
-**[Subscribe Free &rarr;](https://mohaabdelkarim.gumroad.com/l/ai-tool-drop)**
-
-<sub>Built for developers who want to stay sharp without the noise.</sub>
-
-<br/>
-
-</div>
-
----
-
-## \U0001f468\u200d\U0001f4bb About the Builder
-
-<div align="center">
-
-**Mo Abdelkarim** &mdash; Software Engineer
-
-*Building AI-powered tools that solve real engineering problems.*
-
-<br/>
-
-[![GitHub](https://img.shields.io/badge/GitHub-mohabdelkarim-181717?style=flat-square&logo=github)](https://github.com/mohabdelkarim)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mohamed-abdelkarim-56771b316/)
-
-</div>
-
----
+Built by [Mo Abdelkarim](https://github.com/mohabdelkarim), software engineer ([LinkedIn](https://www.linkedin.com/in/mohamed-abdelkarim-56771b316/)). I also write [AI Tool Drop](https://mohaabdelkarim.gumroad.com/l/ai-tool-drop), a free weekly newsletter that tests one AI tool per issue.
 
 {footer}
 """
@@ -163,11 +114,11 @@ def _entry_link(entry: dict[str, Any]) -> str:
 def build_latest_section(progress: dict[str, Any]) -> str:
     entry = progress.get("latest")
     if not entry:
-        return "## \U0001f52c Latest\n\nThe first sourced analysis is on its way."
+        return "## Latest\n\nThe first sourced analysis is on its way."
     return (
-        f"## \U0001f52c Latest\n\n### {_entry_link(entry)}\n\n"
-        f"`{entry['repo']}` &middot; demand {entry['impact_score']}/10 &middot; {entry['date']} "
-        f"&middot; [original issue]({entry['original_url']})\n\n{_sanitize(entry['one_line_why'])}"
+        f"## Latest\n\n### {_entry_link(entry)}\n\n"
+        f"`{entry['repo']}`, demand {entry['impact_score']}/10, {entry['date']}. "
+        f"[Original issue]({entry['original_url']})\n\n{_sanitize(entry['one_line_why'])}"
     )
 
 
@@ -176,7 +127,7 @@ def build_top_section(progress: dict[str, Any]) -> str:
     if len(entries) < 2:
         return ""
     rows = [f"| {_entry_link(e)} | `{e['repo']}` | {e['impact_score']}/10 |" for e in entries]
-    return "\n".join(["## \U0001f3c6 Most wanted, still open", "", "| Idea | Repo | Demand |", "|---|---|:---:|", *rows])
+    return "\n".join(["## Most wanted, still open", "", "| Idea | Repo | Demand |", "|---|---|:---:|", *rows])
 
 
 def build_stats_section(progress: dict[str, Any]) -> str:
@@ -204,10 +155,8 @@ def build_archive_section(progress: dict[str, Any]) -> str:
 
 def build_footer_section(progress: dict[str, Any]) -> str:
     return (
-        '<div align="center">\n'
-        f"<sub>Generated by <b>{BOT_NAME}</b> &middot; {progress['last_updated']} &middot; "
-        '<a href="LICENSE">MIT License</a></sub>\n'
-        "</div>"
+        f"This file is generated. Last updated {progress['last_updated']}. "
+        "Released under the [MIT License](LICENSE)."
     )
 
 
