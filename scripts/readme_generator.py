@@ -45,7 +45,7 @@ README_TEMPLATE = """\
 
 [![CI]({repo_url}/actions/workflows/ci.yml/badge.svg)]({repo_url}/actions/workflows/ci.yml)
 
-Find a long-quiet GitHub request, see what has already changed, and decide whether to build a small experiment. The weekly workflow checks upstream status and attempts one sourced analysis. It can skip publication when the checks fail.
+Find a long-quiet GitHub request, see what has already changed, and decide whether to build a small experiment. A weekly workflow rechecks upstream status. New analyses are started by hand and read by a person before they are merged.
 
 **[Browse the register]({site_url})** · [Run offline](#run-it-yourself) · [Workflow history]({repo_url}/actions/workflows/daily-resurrection.yml)
 
@@ -74,7 +74,7 @@ To follow new software releases alongside long-running requests, read [NexusFeed
 
 1. **Scan.** Search {repo_count} well-known repositories for open issues with 20+ positive reactions and no activity for 12 months.
 2. **Re-check.** Read a fresh issue snapshot before triage. Check status, activity and positive reactions again.
-3. **Collect sources.** The issue, a sample of popular and recent comments from the first and last pages, merged pull requests that mention it, the repository facts and the dependency files.
+3. **Collect sources.** The issue, a sample of popular, recent and project-member comments from the first and last pages, merged pull requests that mention it, the repository facts and the dependency files.
 4. **Triage.** Drop requests that were already delivered, declined or are not a concrete feature.
 5. **Write.** An LLM (gpt-oss-120b on Groq) drafts the analysis from those sources only.
 6. **Verify.** Require distinct quotes that match the cited text after normalizing case, whitespace, punctuation and Markdown. Flag recognized technologies and versions absent from the source bundle. A second model call then reviews the draft for unsupported claims.

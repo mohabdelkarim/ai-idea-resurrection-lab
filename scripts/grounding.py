@@ -25,6 +25,8 @@ MANIFEST_MAX_CHARS = 1300
 BODY_MAX_CHARS = 1500
 COMMENT_MAX_CHARS = 450
 MAX_COMMENTS = 6
+MAX_INSIDER_COMMENTS = 4
+INSIDER_ROLES = ("OWNER", "MEMBER", "COLLABORATOR", "CONTRIBUTOR")
 MAX_LINKED_PRS = 12
 MAX_REFERENCED = 2
 MIN_QUOTE_CHARS = 12
@@ -137,10 +139,13 @@ def _compact_manifest(name: str, text: str) -> str:
 
 
 def _pick_comments(comments: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Most-supported comments plus the latest ones, in chronological order."""
+    """Most-supported, latest and project-side comments, in chronological order."""
     human = [c for c in comments if (c.get("user") or {}).get("type") != "Bot" and str(c.get("body") or "").strip()]
     top = sorted(human, key=lambda c: -int((c.get("reactions") or {}).get("total_count", 0)))
     chosen = {id(c) for c in top[: MAX_COMMENTS // 2] + human[-(MAX_COMMENTS // 2) :]}
+    # "It already shipped" and "we will not do this" usually come from the project and collect few reactions.
+    insiders = [c for c in human if c.get("author_association") in INSIDER_ROLES]
+    chosen |= {id(c) for c in insiders[-MAX_INSIDER_COMMENTS:]}
     return [c for c in human if id(c) in chosen]
 
 
@@ -235,6 +240,8 @@ def verified_citations(raw: Any, sources: list[Source]) -> list[dict[str, str]]:
         key = _normalise(quote).strip(" .")
         if (source is None or source.id == "NOTE" or not claim or key in seen
                 or len(key) < MIN_QUOTE_CHARS or sum(c.isalnum() for c in key) < 6):
+            continue
+        if re.search(r"\bmaintainers?\b", claim, re.IGNORECASE) and "(none" in source.label:
             continue
         if key in _normalise(source.text):
             seen.add(key)

@@ -79,6 +79,7 @@ def write_case(out: Path, entry: dict[str, Any], meta: dict[str, Any]) -> str:
         evidence="".join(evidence), count=len(evidence), interest=int(entry["demand"]),
         basis=escape(" · ".join(f"{int(value):,} {key}" for key, value in meta.get("score_basis", {}).items())),
         correction=escape(f"{REPO_URL}/issues/new?{params}"),
+        edited=" Rewritten by hand after review." if "edited_by_hand" in meta.get("quality_flags", []) else "",
     )
     path.write_text(content, encoding="utf-8")
     return canonical

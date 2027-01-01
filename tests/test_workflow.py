@@ -80,3 +80,8 @@ def test_publish_identity_guard(tmp_path, account, email, allowed):
             "pull --rebase origin main", "push origin HEAD:main"]
     else:
         assert not (tmp_path / "commands").exists()
+
+
+def test_the_schedule_never_publishes_an_unreviewed_case():
+    step = WORKFLOW.split("id: analyse", 1)[1].split("env:", 1)[0]
+    assert "github.event_name == 'workflow_dispatch'" in step

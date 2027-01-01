@@ -931,6 +931,13 @@ _DELIVERED = re.compile(
     r"(?:support|request|feature|functionality) (?:was|has been) (?:added|shipped|merged|implemented))\b",
     re.IGNORECASE,
 )
+# Only excerpts of a thread are shown, so a draft cannot know that something never happened.
+_ABSENCE = re.compile(
+    r"\b(no indication|(?:repository|project|codebase) (?:still )?(?:contains|has) no\b|no (?:\w+ ){0,2}(?:implementation|integration)\b|no (?:maintainers?|members?)\b|"
+    r"(?:has|have) (?:not|never) (?:yet )?been (?:merged|integrated|implemented|released|added|shipped)|"
+    r"remains? (?:unimplemented|unintegrated|unaddressed))",
+    re.IGNORECASE,
+)
 # A sketch that only pretends to do the work demonstrates nothing.
 _PRETEND_CODE = re.compile(r"\b(mock\w*|simulat\w*|dummy|pretend\w*|placeholder|fake\w*|stub\w*)\b|_mock\b", re.IGNORECASE)
 
@@ -995,6 +1002,9 @@ def _generate_metadata(client: Groq, issue: dict[str, Any], sources: list[Source
         invented = ungrounded_terms(" ".join(str(metadata.get(f, "")) for f in _PROSE_FIELDS), sources)
         if invented:
             errors.append(f"these names or versions appear in no source, remove them: {', '.join(invented)}")
+        absent = _ABSENCE.search(" ".join(str(metadata.get(f, "")) for f in _PROSE_FIELDS))
+        if absent:
+            errors.append(f"remove the claim '{absent.group(0)}': excerpts cannot show that something is absent")
         delivered = _DELIVERED.search(" ".join(str(metadata.get(f, "")) for f in _PROSE_FIELDS))
         if delivered:
             raise AnalysisRejected(f"draft says the feature exists: '{delivered.group(0)}'")

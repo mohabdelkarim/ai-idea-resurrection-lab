@@ -14,6 +14,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from analyzer import (  # noqa: E402
+    _ABSENCE,
     _DELIVERED,
     _PRETEND_CODE,
     AnalysisRejected,
@@ -36,7 +37,13 @@ from poc_validator import normalize_code, validate_poc_code  # noqa: E402
 from scanner import build_search_query, is_abandoned  # noqa: E402
 from scoring import demand_score  # noqa: E402
 from archive_audit import build_banner  # noqa: E402
-from grounding import Source, referenced_issues, ungrounded_terms, verified_citations  # noqa: E402
+from grounding import (  # noqa: E402
+    Source,
+    _pick_comments,
+    referenced_issues,
+    ungrounded_terms,
+    verified_citations,
+)
 from site_generator import build_site, site_entry  # noqa: E402
 from stats import compute_progress  # noqa: E402
 from upstream import parse_issue_node  # noqa: E402
@@ -419,3 +426,46 @@ def test_experiment_and_api_link_are_published(tmp_path, monkeypatch: pytest.Mon
     write_analysis_md(tmp_path, {}, analysis)
     page = (tmp_path / "analysis.md").read_text(encoding="utf-8")
     assert "## First experiment" in page and analysis["next_step"] in page and "{next_step}" not in page
+
+
+@pytest.mark.parametrize("text", [
+    "As of the latest release there is no indication that NestedTensor has been merged into PyTorch.",
+    "The repository still contains no Hunyuan integration and the licensing concern remains unaddressed.",
+    "No maintainer has responded with a decision.",
+    "The feature is on the roadmap, but no implementation has been released up to the latest version.",
+])
+def test_absence_claims_are_caught(text: str) -> None:
+    assert _ABSENCE.search(text)
+
+
+@pytest.mark.parametrize("text", [
+    "The thread does not say why work stopped.",
+    "A member said the feature will be considered after the stable release.",
+    "There is no built-in way to choose this from a config file, the author writes.",
+])
+def test_ordinary_statements_are_not_absence_claims(text: str) -> None:
+    assert not _ABSENCE.search(text)
+
+
+def test_only_a_project_member_can_be_quoted_as_maintainer() -> None:
+    sources = [
+        Source("C1", "Comment by someone (none, 2025-06-06)", "https://x/1", "why do you mark it as completed?"),
+        Source("C2", "Comment by owner (member, 2025-06-06)", "https://x/2", "I put a very low priority on this."),
+    ]
+    kept = verified_citations([
+        {"source": "C1", "claim": "A maintainer asked why it was marked completed.",
+         "quote": "why do you mark it as completed?"},
+        {"source": "C2", "claim": "A maintainer gave it a very low priority.",
+         "quote": "I put a very low priority on this."},
+    ], sources)
+    assert [item["url"] for item in kept] == ["https://x/2"]
+
+
+def test_maintainer_replies_are_always_sampled() -> None:
+    def comment(number: int, role: str = "NONE", reactions: int = 0) -> dict:
+        return {"body": f"comment {number}", "author_association": role,
+                "reactions": {"total_count": reactions}, "user": {"type": "User"}}
+
+    comments = [comment(n, reactions=9 if n < 4 else 0) for n in range(16)]
+    comments[8] = comment(8, "MEMBER")
+    assert "comment 8" in [item["body"] for item in _pick_comments(comments)]

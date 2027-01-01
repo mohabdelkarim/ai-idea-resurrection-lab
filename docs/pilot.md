@@ -1,6 +1,6 @@
 # Can a contributor decide what to investigate next?
 
-Pilot review, 31 December 2026. These are editorial screening decisions. Only the React report has passed the full citation and model review pipeline. Maintainer approval is still unknown.
+Pilot review, 31 December 2026. These are editorial screening decisions. The published React and webpack reports were rewritten by hand after review, with their quotations rechecked. Maintainer approval is still unknown.
 
 | Request | Evidence | Decision and smallest useful experiment |
 |---|---|---|
@@ -28,7 +28,3 @@ Invite five contributors only with permission. Start on the register without hin
 After each real session, run `python scripts/pilot.py session SLOT SECONDS --source correct --decision justified --obstacle none` with the observed values. Use slots 1 through 5 once each. Other choices include `incorrect`, `unsupported` and obstacles `navigation`, `understanding`, `value` or `other`. Keep participant identities out of the report. Use `python scripts/pilot.py report` to rebuild it offline.
 
 After four cycles, check whether at least three reviewed cases span two projects, every publication passed its checks and four participants out of five reached a defensible decision. If readers cannot differentiate evidence from proposed work, revise the report before widening distribution. A five-person study is qualitative.
-
-## Portfolio copy
-
-I built a Python pipeline that finds long-quiet GitHub requests and checks quotations against the original discussions. After auditing 213 earlier reports, I separated unchecked entries, added live eligibility checks and built a reproducible offline demo.
