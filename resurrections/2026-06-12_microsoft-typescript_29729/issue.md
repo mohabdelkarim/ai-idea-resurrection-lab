@@ -44,4 +44,4 @@ const opts: Options = {borderColor: 'red'};
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -18,4 +18,4 @@ Follow on from #588.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -40,4 +40,4 @@ const roll: RandomDice = Math.floor(Math.random() * 6);
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

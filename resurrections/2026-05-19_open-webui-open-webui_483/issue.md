@@ -25,4 +25,4 @@ Being able to create a local account as an admin upon initialization should rema
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -43,4 +43,4 @@ multiple Python versions (3.6 up to 3.9) running on Docker containers inside Dro
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

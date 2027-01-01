@@ -16,4 +16,4 @@ The use case is if you have for example several containers in a pod, currently w
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

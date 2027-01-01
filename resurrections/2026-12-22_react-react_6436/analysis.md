@@ -54,10 +54,10 @@ Each quote below was checked against the linked source when this page was genera
 | Metric | Value |
 |--------|-------|
 | Historical interest | 8/10 (280 reactions, 62 comments, 251,581 stars) |
-| Effort estimate | ~40 hours (model estimate: Implementing object‑syntax handling, updating the event plugin, adding tests and documentation drives the effort) |
+| Effort estimate | ~40 hours (estimate: Implementing object‑syntax handling, updating the event plugin, adding tests and documentation drives the effort) |
 | Tags | javascript, react, testing |
 | Last activity | 2020-08-19 |
 | Checked PoC | No |
 | RFC | No |
 
-*Written by an LLM from the sources above and published by Resurrection Bot. It can still be wrong, so check before acting on it.*
+*Based on the sources above. It can still be wrong, so check before acting on it.*

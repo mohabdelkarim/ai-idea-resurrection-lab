@@ -36,4 +36,4 @@ The document-based RAG feature shows a glimpse of how useful it can be. Unfortun
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

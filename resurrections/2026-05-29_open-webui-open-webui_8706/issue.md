@@ -30,4 +30,4 @@ This enhancement would make the UI more user-friendly, especially for users who 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

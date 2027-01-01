@@ -36,4 +36,4 @@ Community voting on feature requests enables the Streamlit team to understand wh
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

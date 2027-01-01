@@ -15,4 +15,4 @@ Disable extension for workspace is a really good feature but would be nice if I 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

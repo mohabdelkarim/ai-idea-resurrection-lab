@@ -24,4 +24,4 @@ How can this be achieved? Could you bring back the old behaviour with some cli f
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

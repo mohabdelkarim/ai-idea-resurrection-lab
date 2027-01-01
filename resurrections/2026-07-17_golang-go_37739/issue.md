@@ -47,4 +47,4 @@ Similarly, in practice the only case where we are interested in delaying the eva
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

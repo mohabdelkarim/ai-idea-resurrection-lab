@@ -17,4 +17,4 @@ As part of developing ONCE #1, we built a tiny, no-config Go-based proxy that si
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

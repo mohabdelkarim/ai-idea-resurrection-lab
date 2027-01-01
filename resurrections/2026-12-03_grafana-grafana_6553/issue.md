@@ -22,4 +22,4 @@ This is very from from being worked on but is a placeholder issue for feature re
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

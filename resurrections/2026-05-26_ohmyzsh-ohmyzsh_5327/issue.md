@@ -59,4 +59,4 @@ Is this normal or can it be fixed?
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

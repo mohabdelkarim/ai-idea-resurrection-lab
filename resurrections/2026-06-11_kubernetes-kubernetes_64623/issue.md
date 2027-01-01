@@ -17,4 +17,4 @@ I am looking to see if it is possible to have a job run on each node in the clus
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

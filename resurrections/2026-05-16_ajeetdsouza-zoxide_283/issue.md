@@ -17,4 +17,4 @@ Linking [this issue](https://github.com/kamiyaa/joshuto/issues/97#issuecomment-9
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -31,10 +31,10 @@ Each quote below was checked against the linked source when this page was genera
 | Metric | Value |
 |--------|-------|
 | Historical interest | {impact_score}/10 ({basis_text}) |
-| Effort estimate | ~{effort_hours} hours (model estimate: {effort_justification}) |
+| Effort estimate | ~{effort_hours} hours (estimate: {effort_justification}) |
 | Tags | {tags_text} |
 | Last activity | {last_activity} |
 | Checked PoC | {has_poc} |
 | RFC | {has_rfc} |
 
-*Written by an LLM from the sources above and published by {bot_name}. It can still be wrong, so check before acting on it.*
+*Based on the sources above. It can still be wrong, so check before acting on it.*

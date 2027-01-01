@@ -67,4 +67,4 @@ can't load package: package my/test2 is not in GOROOT (/home/me/.gvm/gos/go1.14.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

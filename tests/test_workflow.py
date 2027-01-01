@@ -7,7 +7,8 @@ import textwrap
 
 import pytest
 
-WORKFLOW = (Path(__file__).resolve().parents[1] / ".github/workflows/daily-resurrection.yml").read_text(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = (ROOT / ".github/workflows/daily-resurrection.yml").read_text(encoding="utf-8")
 BASH = "C:/Program Files/Git/bin/bash.exe" if os.name == "nt" else shutil.which("bash")
 pytestmark = pytest.mark.skipif(not BASH or not Path(BASH).exists(), reason="requires Bash")
 
@@ -55,12 +56,25 @@ def test_preview_and_credentials_are_isolated():
     assert "workflow_run:" not in (Path(__file__).resolve().parents[1] / ".github/workflows/pages.yml").read_text()
 
 
-@pytest.mark.parametrize("account,allowed", [("mohabdelkarim", True), ("other", False)])
-def test_publish_identity_guard(tmp_path, account, allowed):
-    mocks = 'gh() { if [[ "$1" == api ]]; then echo "$ACCOUNT"; fi; }\ngit() { echo "$*" >> commands; }\n'
-    result = execute(tmp_path, mocks + snippet("Publish as repository owner"), ACCOUNT=account, RESULT="analysed")
+@pytest.mark.parametrize("account,email,allowed", [
+    ("mohabdelkarim", "owner@example.test", True), ("other", "owner@example.test", False),
+    ("mohabdelkarim", "", False),
+])
+def test_publish_identity_guard(tmp_path, account, email, allowed):
+    (tmp_path / ".github").mkdir()
+    shutil.copy(ROOT / ".github/owner-git.sh", tmp_path / ".github/owner-git.sh")
+    url = "https://github.com/mohabdelkarim/ai-idea-resurrection-lab"
+    mocks = (
+        'gh() { case "$*" in "api user --jq .login") echo "$ACCOUNT";; *) echo "$EMAIL";; esac; }\n'
+        'git() { case "$1" in branch) echo main;; remote) echo "' + url + '";; '
+        'var) echo "MOHAbdelkarim <$EMAIL> 0 +0000";; diff) return 1;; config) ;; *) echo "$*" >> commands;; esac; }\n'
+    )
+    result = execute(tmp_path, mocks + snippet("Publish as repository owner"), ACCOUNT=account, EMAIL=email,
+                     RESULT="analysed", GH_TOKEN="test", GITHUB_REF="refs/heads/main",
+                     GITHUB_REPOSITORY="mohabdelkarim/ai-idea-resurrection-lab")
     assert (result.returncode == 0) == allowed, result.stderr
     if allowed:
-        assert (tmp_path / "commands").read_text().strip() == "push origin HEAD:main"
+        assert (tmp_path / "commands").read_text().splitlines()[-2:] == [
+            "pull --rebase origin main", "push origin HEAD:main"]
     else:
         assert not (tmp_path / "commands").exists()

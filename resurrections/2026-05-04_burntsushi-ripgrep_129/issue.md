@@ -18,4 +18,4 @@ I don't think this should be enabled by default. It seems a little surprising fo
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

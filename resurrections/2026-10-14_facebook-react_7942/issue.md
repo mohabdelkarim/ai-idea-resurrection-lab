@@ -50,4 +50,4 @@ Why does it need to be this complicated?
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

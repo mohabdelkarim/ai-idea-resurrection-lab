@@ -39,4 +39,4 @@ Is this a good idea?
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -123,30 +123,19 @@ jobs:
         with:
           name: publication
           path: ${{ runner.temp }}
-      - name: Apply validated changes
-        env:
-          RESULT: ${{ needs.generate.outputs.outcome }}
-        run: |
-          git apply --index "$RUNNER_TEMP/publication.patch"
-          git config user.name "MOHAbdelkarim"
-          git config user.email "mohaabdelkarim2@gmail.com"
-          remote=$(git remote get-url --push origin)
-          test "${remote%.git}" = "https://github.com/mohabdelkarim/ai-idea-resurrection-lab"
-          for role in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
-            [[ "$(git var "$role")" == "MOHAbdelkarim <mohaabdelkarim2@gmail.com> "* ]]
-          done
-          if [[ "$RESULT" == analysed ]]; then
-            git commit -m "feat(resurrection): publish checked analysis"
-          else
-            git commit -m "chore(archive): refresh upstream status"
-          fi
       - name: Publish as repository owner
         env:
           GH_TOKEN: ${{ secrets.PUSH_TOKEN }}
           RESULT: ${{ needs.generate.outputs.outcome }}
         run: |
-          test "$(gh api user --jq .login)" = "mohabdelkarim"
-          gh auth setup-git --hostname github.com
+          source .github/owner-git.sh
+          git apply --index "$RUNNER_TEMP/publication.patch"
+          if [[ "$RESULT" == analysed ]]; then
+            git commit -m "Add a checked analysis"
+          else
+            git commit -m "Update the status of archived issues"
+          fi
+          git pull --rebase origin main
           git push origin HEAD:main
           if [[ "$RESULT" == analysed ]]; then
             echo "Published new analysis." >> "$GITHUB_STEP_SUMMARY"

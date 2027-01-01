@@ -16,4 +16,4 @@ With the update to 2.0, the Docker container was modified so that Prometheus run
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

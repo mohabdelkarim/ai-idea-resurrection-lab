@@ -28,4 +28,4 @@ source $HOME/.local/bat/autocomplete/bat.bash # this can become `bat --completio
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

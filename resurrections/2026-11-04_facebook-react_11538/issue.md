@@ -54,4 +54,4 @@ As this is a Chrome-only feature, it only affects Chrome.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

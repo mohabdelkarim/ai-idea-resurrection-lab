@@ -27,4 +27,4 @@ The goal of this issue is to improve visibility of the libuv experiment and gath
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

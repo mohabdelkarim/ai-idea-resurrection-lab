@@ -73,4 +73,4 @@ For new features, show how the feature would be used.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

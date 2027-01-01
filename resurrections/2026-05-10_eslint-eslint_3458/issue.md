@@ -43,4 +43,4 @@ Want to back this issue? **[Post a bounty on it!](https://www.bountysource.com/i
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

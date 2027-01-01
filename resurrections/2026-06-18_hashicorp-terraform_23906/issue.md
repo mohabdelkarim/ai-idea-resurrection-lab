@@ -31,4 +31,4 @@ At minimum, instead of requiring that the `-var-file` flag take only files named
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

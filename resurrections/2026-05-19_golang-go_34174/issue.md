@@ -123,4 +123,4 @@ can be introduced later to deal with interpolation options
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

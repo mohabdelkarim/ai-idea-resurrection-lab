@@ -21,8 +21,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "The claim that \"No maintainer response is present in the shown comments.\" is not supported by any source; absence of a maintainer comment is not evidence.; The statement in \"why_it_died\" that the thread has been quiet since the last comment in December 2024 and that the stall is unexplained is not backed by any source; the sources do not provide information about activity after that date."
   },
   {
     "repo": "prettier/prettier",
@@ -44,8 +44,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "draft says the feature exists: 'support has been added'"
   },
   {
     "repo": "prettier/prettier",
@@ -68,8 +68,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "triage not_a_feature: Prettier intentionally does not support configurable blank lines after class declarations and the maintainers have not added such an option."
   },
   {
     "repo": "prettier/prettier",
@@ -93,8 +93,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "triage declined: Prettier does not support a `prettierIgnore` key in package.json and related issues have been closed as not planned."
   },
   {
     "repo": "prettier/prettier",
@@ -116,8 +116,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "draft says the feature exists: 'already available'"
   },
   {
     "repo": "prettier/prettier",
@@ -139,8 +139,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "one_line_summary: The draft states as a fact that Prettier lacks a built‑in option to force each JSON array element onto its own line, but no source is provided to support this claim.; one_line_why: The draft claims users still rely on an external plugin because the core formatter does not support this formatting style, without any source evidence.; A maintainer suggested a rule based on array length (3‑or‑more) early in the discussion: The source (C1) is a comment by a community member (lydell)"
   },
   {
     "repo": "prettier/prettier",

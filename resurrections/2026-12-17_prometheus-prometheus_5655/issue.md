@@ -16,4 +16,4 @@ https://github.com/prometheus/prometheus/pull/5448 introduced grouping of alerts
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -50,4 +50,4 @@ Creating tmpyvecgpc8mx_debian_ru
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

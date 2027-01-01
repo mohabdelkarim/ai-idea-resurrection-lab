@@ -74,4 +74,4 @@ My suggestion meets these guidelines:
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

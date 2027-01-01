@@ -27,4 +27,4 @@ Moving on to the possible benefits of expanding the range to include the one ext
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

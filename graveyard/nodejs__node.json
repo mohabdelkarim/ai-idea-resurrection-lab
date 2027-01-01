@@ -24,6 +24,31 @@
   },
   {
     "repo": "nodejs/node",
+    "issue_number": 49443,
+    "title": "Support for Import Maps",
+    "body": "I was hoping to start the conversation around getting [Import Map](https://github.com/WICG/import-maps) support into core.  I figured starting here with a proposal was better than starting right off with a PR.\r\n\r\n## What Are Import Maps\r\n\r\n> This proposal allows control over what URLs get fetched by JavaScript import statements and import() expressions. This allows \"bare import specifiers\", such as import moment from \"moment\", to work.\r\n\r\nThe proposal was mainly targeted at browsers where URL imports have many downsides without bare specifier support.  It enables a standardized map file format to be used when resolving import specifiers, giving developers more control of the behavior of import statements.\r\n\r\nHere is an example of the format:\r\n\r\n```json\r\n{\r\n  \"imports\": {\r\n    \"todayis\": \"node_modules/todayis/index.js\"\r\n  },\r\n  \"scopes\": {\r\n    \"node_modules/todayis\": {\r\n      \"english-days\": \"node_modules/english-days/index.json\"\r\n    }\r\n  }\r\n}\r\n```\r\n\r\nProposal link: https://github.com/WICG/import-maps\r\n\r\n## Why should they be supported in Node.js?\r\n\r\nCurrently we use the structure of the filesystem and a resolution algorithm to map import specifiers to files.  These files are typically installed by a package manager in a structure which the Node.js resolution algorithm knows how to resolve.  This has some drawbacks:\r\n\r\n1. It is slow\r\n2. It can lead to unexpectedly resolving modules\r\n    - if you have a `node_modules` at your filesystem root for example\r\n    - if your package manager has hoisted a transitive dep and you access it from the top level\r\n3. Tools are required to implement copies of the Node.js resolution logic\r\n4. Users and package managers jump through hoops to try and make the filesystem performant\r\n\r\nIf we had import maps we could circumvent most of this.  Package mangers can generate an import map, enabling perf improvements and simplicity in their implementations.  It increases startup performance of apps because they don't have to do as much filesystem access.\r\n\r\nOne interesting example of what import maps enables is filesystem structure independent workspaces (think yarn workspaces but without the requirement of the modules being under the same root directory).\r\n\r\n## Implementation\r\n\r\nAs an example implementation I created this gist:\r\n\r\nhttps://gist.github.com/wesleytodd/4399b2351c59438db19a8ffb1f3fcdca\r\n\r\nTo run it:\r\n\r\n```\r\n$ git clone git@gist.github.com:4399b2351c59438db19a8ffb1f3fcdca.git hello-today\r\n$ cd hello-today\r\n$ npm it\r\n```\r\n\r\nThis uses an experimental loader which loads an `importmap.json` and falls back to the original filesystem lookup if it fails.  I am also pretty sure this very naive implementation is missing edge cases, but in these simple cases it appears to work.\r\n\r\nObviously for support in core we would not use a loader, but I think the rest would be similar. Open questions I have are:\r\n\r\n**Where would node find the `importmap.json`?**\r\n\r\nMy first idea is at `node_modules/importmap.json`.  I think this wo",
+    "reactions": 98,
+    "created_at": "2020-01-24T04:20:15Z",
+    "updated_at": "2025-12-24T14:02:45Z",
+    "labels": [
+      "feature request",
+      "esm",
+      "never-stale"
+    ],
+    "url": "https://api.github.com/repos/nodejs/node/issues/49443",
+    "html_url": "https://github.com/nodejs/node/issues/49443",
+    "author_login": "wesleytodd",
+    "author_profile": "https://github.com/wesleytodd",
+    "comments": 129,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "nodejs/node",
     "issue_number": 34388,
     "title": "Add experimental support for io_uring",
     "body": "<!--\r\nThank you for suggesting an idea to make Node.js better.\r\n\r\nPlease fill in as much of the template below as you're able.\r\n-->\r\n\r\nRecent Linux kernel (5.1+) includes io_uring, a new non-blocking I/O subsystem, which might serve as a more efficient alternative to epoll. We could benefit from it and get a performance improvement in network I/O scenarios with high volume of concurrent connections and/or for fs operations.\r\n\r\nOf course, in Node.js case we need changes made in libuv. There is an ongoing experiment aimed to add support for io_uring in libuv: https://github.com/libuv/libuv/pull/2322\r\n\r\nAs this feature should be experimental (at least initially), io_uring mode could be activated under a new flag.\r\n\r\nThe goal of this issue is to improve visibility of the libuv experiment and gather some feedback.",

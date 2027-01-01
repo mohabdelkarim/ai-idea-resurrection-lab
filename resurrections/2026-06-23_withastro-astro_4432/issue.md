@@ -25,4 +25,4 @@ Here's a few popular libraries that I know about (will keep this list updated):
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

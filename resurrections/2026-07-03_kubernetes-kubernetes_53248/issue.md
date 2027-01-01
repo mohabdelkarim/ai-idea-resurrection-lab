@@ -50,4 +50,4 @@ Related stackoverflow problems: [Is there a way to find the RoleBinding/ClusterR
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

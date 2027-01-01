@@ -96,4 +96,4 @@ python 3.11.5
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

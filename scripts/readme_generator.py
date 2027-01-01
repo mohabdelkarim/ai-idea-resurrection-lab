@@ -57,6 +57,19 @@ Find a long-quiet GitHub request, see what has already changed, and decide wheth
 
 {stats}
 
+## Quick tour
+
+Read the [passive event listeners analysis](resurrections/2026-12-22_react-react_6436/analysis.md), then compare the proposed behavior with the original thread.
+
+<details>
+<summary>Preview AI Idea Resurrection Lab</summary>
+
+![AI Idea Resurrection Lab interface](.github/tour.jpg)
+
+</details>
+
+To follow new software releases alongside long-running requests, read [NexusFeed](https://github.com/mohabdelkarim/NexusFeed).
+
 ## How it works
 
 1. **Scan.** Search {repo_count} well-known repositories for open issues with 20+ positive reactions and no activity for 12 months.
@@ -100,6 +113,12 @@ The first audit found a selection error and unsupported claims. The current pipe
 Built by [Mo Abdelkarim](https://github.com/mohabdelkarim), software engineer ([LinkedIn](https://www.linkedin.com/in/mohamed-abdelkarim-56771b316/)). I also write [AI Tool Drop](https://mohaabdelkarim.gumroad.com/l/ai-tool-drop), a free weekly newsletter that tests one AI tool per issue.
 
 {footer}
+
+## Scheduled runs
+
+The scheduled workflows run only in this repository. They commit under my account with a `PUSH_TOKEN` secret, and nothing is pushed if the token is missing or belongs to someone else.
+
+To use them in a fork, put your own repository, login and name in the `if:` lines of the workflows and in `.github/owner-git.sh`. Then add a `PUSH_TOKEN` that can write to the repository and read your email addresses.
 """
 
 

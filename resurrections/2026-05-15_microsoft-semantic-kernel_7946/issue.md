@@ -25,4 +25,4 @@ Please consider adding support for these properties through the SemanticKernel a
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

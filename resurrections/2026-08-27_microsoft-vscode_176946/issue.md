@@ -21,4 +21,4 @@ Format on save should have an additional setting that allows the user to exclude
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

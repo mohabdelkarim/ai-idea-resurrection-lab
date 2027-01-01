@@ -26,4 +26,4 @@ I have made a [package](https://github.com/sindresorhus/p-state) for this, but i
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

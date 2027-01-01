@@ -23,4 +23,4 @@ I guess what I am saying is that there are some nice things already on the main 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

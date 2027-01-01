@@ -15,4 +15,4 @@ The [MiMo-V2.5 series](https://huggingface.co/collections/XiaomiMiMo/mimo-v25) i
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

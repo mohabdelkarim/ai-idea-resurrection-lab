@@ -40,4 +40,4 @@ int zsetAdd(robj *zobj, double score, sds ele, int *flags, double *newscore) {
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

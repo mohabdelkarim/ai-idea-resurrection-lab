@@ -29,4 +29,4 @@ Also, I think the "thread-safe" bullet should be removed from the home page, or 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

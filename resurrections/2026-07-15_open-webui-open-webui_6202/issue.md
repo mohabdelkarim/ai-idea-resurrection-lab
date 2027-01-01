@@ -25,4 +25,4 @@ Below points can also be considered while implementation.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

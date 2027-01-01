@@ -29,4 +29,4 @@ These reasons don't justify a language change individually, but in sum I think i
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

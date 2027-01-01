@@ -24,4 +24,4 @@ This [question was asked on Stack Overflow](http://stackoverflow.com/questions/3
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

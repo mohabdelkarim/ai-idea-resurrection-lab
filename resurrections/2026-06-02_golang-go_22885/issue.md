@@ -15,4 +15,4 @@ Tracking bug for missing PowerPC 32-bit backend. People interested in this can p
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

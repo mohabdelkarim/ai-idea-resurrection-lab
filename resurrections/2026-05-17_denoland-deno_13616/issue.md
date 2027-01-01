@@ -21,4 +21,4 @@ I think it is an option in the same vein as `useTabs` and `indentWidth`: for som
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

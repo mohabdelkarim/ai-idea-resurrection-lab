@@ -17,4 +17,4 @@ Anyway: It'd be really neat if this could be used as an alternative to the defau
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

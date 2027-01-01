@@ -24,4 +24,4 @@ Anyone interested in helping spec out an RFC?
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

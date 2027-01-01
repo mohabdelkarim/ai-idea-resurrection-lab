@@ -20,8 +20,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "triage not_a_feature: The issue is a discussion about version 1.0 readiness, not a concrete feature request."
   },
   {
     "repo": "neovim/neovim",
@@ -47,8 +47,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "technology_tags must be a non-empty allowlisted list; technology_tags empty after allowlist filtering"
   },
   {
     "repo": "neovim/neovim",
@@ -436,6 +436,32 @@
     "author_login": "lewis6991",
     "author_profile": "https://github.com/lewis6991",
     "comments": 4,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "neovim/neovim",
+    "issue_number": 21458,
+    "title": "Implement 'mouseshape' option like Vim",
+    "body": "\n### Feature description\n\nNeovim has a help entry for the `mouseshape` option, but it is currently not implemented. It is useful in GUIs for visual feedback. For example, in Insert mode, the mouse shape is typically an I-Beam whereas it is an Arrow in Normal mode. When hovering over a split or status line, it becomes a left-right or up-down shape to indicate the element can be resized.\n\nThis option is implemented in Vim and is used by the MacVim GUI for this purpose. It would be good if Neovim also allowed this option to be set by the user and provided this information to GUIs so they can set the mouse pointer shape as appropriate.",
+    "reactions": 26,
+    "created_at": "2022-12-17T18:43:27Z",
+    "updated_at": "2025-12-31T23:06:26Z",
+    "labels": [
+      "gui",
+      "ui-extensibility",
+      "mouse",
+      "options"
+    ],
+    "url": "https://api.github.com/repos/neovim/neovim/issues/21458",
+    "html_url": "https://github.com/neovim/neovim/issues/21458",
+    "author_login": "sfsam",
+    "author_profile": "https://github.com/sfsam",
+    "comments": 6,
     "state": "open",
     "state_reason": "",
     "closed_at": "",

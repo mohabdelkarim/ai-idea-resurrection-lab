@@ -15,4 +15,4 @@ Officially ROCm no longer supports these cards, but it looks like other projects
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

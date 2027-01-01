@@ -17,4 +17,4 @@ It would help the situation if there is a workflow that gets trigered by the aut
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

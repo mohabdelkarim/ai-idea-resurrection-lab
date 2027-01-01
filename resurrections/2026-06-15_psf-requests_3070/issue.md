@@ -29,4 +29,4 @@ Please don't use this issue to discuss adding a timeout attribute to requests. T
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

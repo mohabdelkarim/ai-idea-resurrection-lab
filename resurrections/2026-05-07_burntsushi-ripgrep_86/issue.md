@@ -16,4 +16,4 @@ Just tried the tool, it's great (as is the blostpost btw). I'm usually using `gr
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

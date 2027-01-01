@@ -29,4 +29,4 @@ This is not urgent at all, but, would be worth it in my opinion.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -44,4 +44,4 @@ Is there any way to get all files info?</div>
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

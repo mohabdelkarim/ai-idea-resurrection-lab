@@ -169,7 +169,6 @@ STATS_FOLDER = "stats"
 STATS_FILE = "stats/progress.json"
 TEMPLATES_FOLDER = "templates"
 
-BOT_NAME = "Resurrection Bot"
 
 SCORE_CARD_FILENAME = "score_card.svg"
 

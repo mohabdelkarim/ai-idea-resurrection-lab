@@ -41,4 +41,4 @@ There’s a clear **design gap** here:
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

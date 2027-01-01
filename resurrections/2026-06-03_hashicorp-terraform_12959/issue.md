@@ -15,4 +15,4 @@ It would be useful imho for terraform fmt to also do an alphabetical sort on var
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

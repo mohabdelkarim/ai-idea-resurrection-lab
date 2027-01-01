@@ -21,4 +21,4 @@ Currently with the `ActiveStorage::Service` api you can only get a link through 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

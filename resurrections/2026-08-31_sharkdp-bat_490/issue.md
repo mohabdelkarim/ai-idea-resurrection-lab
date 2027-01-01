@@ -17,4 +17,4 @@ The benefit is that it provides a backup theme that works across terminals if no
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

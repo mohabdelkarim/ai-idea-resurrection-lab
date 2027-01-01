@@ -43,4 +43,4 @@ Simple, obvious and aligned with the current API.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

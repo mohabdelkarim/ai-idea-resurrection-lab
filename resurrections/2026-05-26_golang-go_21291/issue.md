@@ -17,4 +17,4 @@ I propose getting rid of bare returns. Named return values are great, keep those
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

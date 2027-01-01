@@ -31,4 +31,4 @@ Expecting ``requests`` to support the latest version of ``urllib3``.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

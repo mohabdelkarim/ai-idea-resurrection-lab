@@ -43,4 +43,4 @@ Eventually we should make should publish types package when we release a new Nod
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

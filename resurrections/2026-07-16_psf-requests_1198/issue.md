@@ -38,4 +38,4 @@ the exception says "Max retries exceeded". i found this confusing because i did 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

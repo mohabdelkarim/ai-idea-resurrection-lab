@@ -24,4 +24,4 @@ What other errors within templates we add better error checking?
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

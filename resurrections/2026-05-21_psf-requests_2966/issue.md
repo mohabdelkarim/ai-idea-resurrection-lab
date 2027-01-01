@@ -27,4 +27,4 @@ Thoughts? This is currently a RFC, so please comment if you have opinions. /cc @
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

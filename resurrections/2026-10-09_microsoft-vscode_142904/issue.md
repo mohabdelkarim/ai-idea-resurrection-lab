@@ -32,4 +32,4 @@ Having to choose only one formatter leads to complex interactions between them (
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -15,4 +15,4 @@ LocalAI is similar to ollama, but aims to be a complete replacement for OpenAI, 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

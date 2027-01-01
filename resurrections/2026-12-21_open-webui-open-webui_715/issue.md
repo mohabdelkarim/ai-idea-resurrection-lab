@@ -22,4 +22,4 @@ There is 1 point wich would improve the experience using RAG over collections:
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

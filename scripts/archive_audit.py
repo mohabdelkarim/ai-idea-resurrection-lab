@@ -39,7 +39,7 @@ def build_banner(meta: dict[str, Any]) -> str:
         lines.insert(0, f"**Refresh failed.** Last successful check: {last}. Status below may be outdated.")
     if not is_sourced(meta):
         lines.append(
-            "**Archived.** Written by an LLM from memory, without source checks. "
+            "**Archived.** Written without source checks. "
             "Claims, versions, scores and designs below may be wrong."
         )
         if meta.get("has_poc") and not meta.get("poc_validated"):

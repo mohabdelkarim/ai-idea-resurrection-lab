@@ -93,4 +93,4 @@ func (v *ValueOf[T]) Swap(new T) (old T)
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

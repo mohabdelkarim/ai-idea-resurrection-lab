@@ -17,4 +17,4 @@ I know I should run `docker compose build --build-arg ... && docker compose up`,
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

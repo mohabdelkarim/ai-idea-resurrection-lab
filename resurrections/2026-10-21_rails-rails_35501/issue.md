@@ -44,4 +44,4 @@ If my bug is accurate, it stands to reason that perhaps it is not possible to de
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

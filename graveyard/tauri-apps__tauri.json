@@ -49,6 +49,32 @@
   },
   {
     "repo": "tauri-apps/tauri",
+    "issue_number": 4917,
+    "title": "[feat] Provide print API",
+    "body": "### Describe the problem\n\nTauri lacks a print API and this make it very difficult for electron based apps that perform lots of work with printers to migrate to Tauri, there are many use cases \r\n\r\n1. Unable to print a page if it is hidden `visible: false` (`window.print()` triggered automatically after page load)\r\n2. Unable to close the page after the printing dialog is closed (I haven't found any way to know if the dialog still open)\r\n3. Unable to perform silent printing\n\n### Describe the solution you'd like\n\nProvide print API\n\n### Alternatives considered\n\nAt least I hope to see an event the get fired when the printing dialog closed\n\n### Additional context\n\nI have seen `Print to Printer and related options` checked in [this issue](https://github.com/tauri-apps/tauri/issues/544)\r\nBut electron has rich API regarding to printing comparing to Tauri",
+    "reactions": 41,
+    "created_at": "2022-08-12T08:47:19Z",
+    "updated_at": "2025-12-31T09:44:23Z",
+    "labels": [
+      "scope: core",
+      "type: feature request",
+      "priority: 2 medium",
+      "status: backlog"
+    ],
+    "url": "https://api.github.com/repos/tauri-apps/tauri/issues/4917",
+    "html_url": "https://github.com/tauri-apps/tauri/issues/4917",
+    "author_login": "alimehasin",
+    "author_profile": "https://github.com/alimehasin",
+    "comments": 34,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "tauri-apps/tauri",
     "issue_number": 4899,
     "title": "[feat] Web Request Callbacks and Filtering",
     "body": "### Describe the problem\n\nTauri should expose a way to register a Rust callback to intercept and modify requests that the application in the web view makes, as part of navigation, resource loading, or via JavaScript API calls. Election has an API to do this here: https://www.electronjs.org/docs/latest/api/web-request\r\n\r\nApplications can use this functionality to modify requests for their needs (adding and removing headers for example) as well as preventing access to sites outside the scope of the application, for security.\n\n### Describe the solution you'd like\n\nElectron has an API for this already that can serve as a base. Ideally, we can register two callbacks - one called with the request before it is sent and one called with the response after it is received. The callbacks should be passed the complete info about the request and response, and should be able to mutate or reject them.\n\n### Alternatives considered\n\nDelegate requests to the core application via either IPC calls or custom protocols. This requires that the inner page be written to use them though, which is not possible for third party sites, and does not address the use case of security hardening.\n\n### Additional context\n\n_No response_",

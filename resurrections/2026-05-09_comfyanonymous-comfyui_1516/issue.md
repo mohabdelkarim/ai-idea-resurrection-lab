@@ -18,4 +18,4 @@ There is a dedicated pipeline in the new diffusers 0.21.0 too.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

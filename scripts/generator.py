@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from config import BOT_NAME, PIPELINE_VERSION, RESURRECTION_BASE_FOLDER, TEMPLATES_FOLDER
+from config import PIPELINE_VERSION, RESURRECTION_BASE_FOLDER, TEMPLATES_FOLDER
 
 
 logging.basicConfig(
@@ -154,7 +154,6 @@ def write_issue_md(folder: Path, issue: dict[str, Any]) -> None:
         updated_at=str(issue.get("updated_at", "")),
         labels=_labels_text(issue),
         body=str(issue.get("body", "")),
-        bot_name=BOT_NAME,
     )
     path = folder / "issue.md"
     path.write_text(content, encoding="utf-8")
@@ -197,7 +196,6 @@ def write_analysis_md(folder: Path, issue: dict[str, Any], analysis: dict[str, A
         effort_justification=str(analysis.get("effort_justification", "")).rstrip("."),
         has_poc="Yes" if bool(analysis.get("has_poc", False)) else "No",
         has_rfc="Yes" if bool(analysis.get("rfc_needed", False)) else "No",
-        bot_name=BOT_NAME,
     )
     path = folder / "analysis.md"
     path.write_text(content, encoding="utf-8")
@@ -280,7 +278,6 @@ def write_rfc_md(folder: Path, analysis: dict[str, Any], issue_title: str) -> No
         _load_template("rfc_template.md"),
         issue_title=issue_title,
         rfc_content=str(analysis.get("rfc_content", "")),
-        bot_name=BOT_NAME,
     )
     path = folder / "rfc.md"
     path.write_text(content, encoding="utf-8")

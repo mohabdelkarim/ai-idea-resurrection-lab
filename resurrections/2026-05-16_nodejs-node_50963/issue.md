@@ -25,4 +25,4 @@ we currently use "engine.pnpm" field to check whether developers use same pnpm v
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -16,4 +16,4 @@ So, would it be possible to have an option to move tabs to the bottom of the scr
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

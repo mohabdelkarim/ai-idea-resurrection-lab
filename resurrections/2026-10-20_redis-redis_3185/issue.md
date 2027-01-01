@@ -20,4 +20,4 @@ Worth noting, [CouchDB made a similar change](https://issues.apache.org/jira/bro
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

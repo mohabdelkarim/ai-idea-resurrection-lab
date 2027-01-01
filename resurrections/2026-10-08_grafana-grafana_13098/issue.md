@@ -23,4 +23,4 @@ I suggest that row collapse status is passed into URL, so when shared, people se
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

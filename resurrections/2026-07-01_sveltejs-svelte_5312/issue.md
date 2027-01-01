@@ -99,4 +99,4 @@ Thanks you for providing such an awesome tool.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

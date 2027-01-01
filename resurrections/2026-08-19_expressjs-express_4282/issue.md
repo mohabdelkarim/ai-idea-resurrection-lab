@@ -47,4 +47,4 @@ const opts = { expires: new Date(1), path: '/' , ...options};
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

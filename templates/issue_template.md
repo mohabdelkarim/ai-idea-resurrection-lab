@@ -15,4 +15,4 @@
 
 ---
 
-*Resurrected by {bot_name}*
+*Copied from the GitHub issue.*

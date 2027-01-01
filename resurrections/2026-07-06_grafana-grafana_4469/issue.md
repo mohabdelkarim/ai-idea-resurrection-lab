@@ -22,4 +22,4 @@ I'm running versoin 2.6.0
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

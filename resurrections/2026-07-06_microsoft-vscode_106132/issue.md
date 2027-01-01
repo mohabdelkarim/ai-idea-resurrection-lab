@@ -23,4 +23,4 @@ The ability to add nested snippets would be extremely useful for creating very c
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

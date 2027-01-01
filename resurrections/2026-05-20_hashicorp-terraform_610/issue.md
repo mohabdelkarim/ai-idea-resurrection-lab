@@ -16,4 +16,4 @@ so that they could be referenced in other TF resources
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*
