@@ -63,7 +63,7 @@ def write_case(out: Path, entry: dict[str, Any], meta: dict[str, Any]) -> str:
     for item in meta.get("evidence", []):
         url = escape(external(item["url"]))
         evidence.append(
-            f'<li>{escape(item["claim"])}<blockquote>{escape(item["quote"])}</blockquote>'
+            f'<li>{escape(item["claim"])}<blockquote>{escape(item["quote"].replace("`", ""))}</blockquote>'
             f'<a href="{url}">{escape(item["label"])}</a></li>'
         )
     discussion = meta.get("discussion", {})
