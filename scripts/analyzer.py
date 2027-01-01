@@ -285,7 +285,11 @@ RULES
 6. effort_hours: your estimate for this change including tests and docs.
    effort_justification: one sentence naming the parts that drive it.
 7. technology_tags: 3 to 6 lowercase tags, the first being the main language.
-8. Write plain, short sentences, as one developer explaining it to another.
+8. next_step: the first small experiment a developer can run to test the
+   request, in 2 to 3 sentences: what to do and what result to record.
+9. current_api: a documentation URL copied exactly from a source that describes
+   the API as it is used today, or "" if no source links one.
+10. Write plain, short sentences, as one developer explaining it to another.
    No hype and no filler such as "remains relevant" or "fine-grained control".
 
 Return ONLY this JSON object, without markdown fences:
@@ -293,6 +297,8 @@ Return ONLY this JSON object, without markdown fences:
   "why_it_died": "<2-4 sentences: why it stalled according to the comments, or that they do not say>",
   "why_2026_changes_it": "<2-4 sentences: where things stand today according to the sources>",
   "modern_design": "<4-7 sentences: how it could be built in this codebase>",
+  "next_step": "<2-3 sentences: the first experiment>",
+  "current_api": "<documentation URL from a source, or empty>",
   "one_line_summary": "<sentence>",
   "one_line_why": "<sentence>",
   "effort_hours": <positive integer>,
@@ -843,7 +849,7 @@ def validate_analysis(data: dict[str, Any]) -> tuple[bool, list[str]]:
     if not isinstance(effort, int) or effort <= 0:
         errors.append(f"effort_hours must be positive int, got: {effort!r}")
 
-    for field in ("why_it_died", "why_2026_changes_it", "modern_design"):
+    for field in ("why_it_died", "why_2026_changes_it", "modern_design", "next_step"):
         value = str(data.get(field, "")).strip()
         if len(value) < MIN_ANALYSIS_TEXT_LENGTH:
             errors.append(f"{field} too short ({len(value)} chars, min {MIN_ANALYSIS_TEXT_LENGTH})")
@@ -903,7 +909,19 @@ def validate_analysis(data: dict[str, Any]) -> tuple[bool, list[str]]:
 # Main entry: 3 sequential focused calls
 # ---------------------------------------------------------------------------
 
-_PROSE_FIELDS = ("why_it_died", "why_2026_changes_it", "modern_design", "one_line_summary", "one_line_why")
+_PROSE_FIELDS = ("why_it_died", "why_2026_changes_it", "modern_design", "next_step",
+                 "one_line_summary", "one_line_why")
+
+
+_URL = re.compile(r"https://[^\s<>()\[\]\"'`]+")
+_DISCUSSION_URL = re.compile(r"^https://github\.com/[^/]+/[^/]+/(issues|pull|discussions)/")
+
+
+def _documented_url(value: Any, sources: list[Source]) -> str:
+    """A documentation link counts only if a source contains it; models invent them."""
+    url = str(value or "").strip()
+    linked = {match.rstrip(".,;:!?") for source in sources for match in _URL.findall(source.text)}
+    return url if url in linked and not _DISCUSSION_URL.match(url) else ""
 
 
 # Phrases a draft uses when the feature turns out to exist after all.
@@ -970,6 +988,7 @@ def _generate_metadata(client: Groq, issue: dict[str, Any], sources: list[Source
         for field in _PROSE_FIELDS:
             metadata[field] = _strip_source_ids(metadata.get(field, ""))
         metadata["impact_score"] = score
+        metadata["current_api"] = _documented_url(raw.get("current_api"), sources)
         metadata["evidence"] = verified_citations(raw.get("evidence"), sources)
         # PoC and RFC are produced later and checked on their own.
         _ok, errors = validate_analysis({**metadata, "has_poc": False, "rfc_needed": False})

@@ -109,6 +109,8 @@ def build_meta(issue: dict[str, Any], analysis: dict[str, Any], today: str, fold
         "evidence": analysis.get("evidence", []),
         "discussion": {k: analysis.get(k, "") for k in ("why_it_died", "why_2026_changes_it", "modern_design")},
         "score_basis": dict(analysis.get("score_basis", {})),
+        "next_step": str(analysis.get("next_step", "")),
+        "current_api": str(analysis.get("current_api", "")),
         "evidence_count": len(analysis.get("evidence", [])),
         "upstream": {"state": "open", "created_at": str(issue.get("created_at", "")), "reason": "", "closed_at": "", "fixed_by": ""},
     }
@@ -185,6 +187,7 @@ def write_analysis_md(folder: Path, issue: dict[str, Any], analysis: dict[str, A
         why_it_died=str(analysis.get("why_it_died", "")),
         why_2026_changes_it=str(analysis.get("why_2026_changes_it", "")),
         modern_design=str(analysis.get("modern_design", "")),
+        next_step=str(analysis.get("next_step", "")),
         impact_score=int(analysis.get("impact_score", 0)),
         effort_hours=int(analysis.get("effort_hours", 0)),
         tags_text=tags_text,

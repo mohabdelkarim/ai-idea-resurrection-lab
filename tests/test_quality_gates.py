@@ -18,6 +18,7 @@ from analyzer import (  # noqa: E402
     _PRETEND_CODE,
     AnalysisRejected,
     _coerce_metadata,
+    _documented_url,
     _fails_post_analysis_quality,
     _has_generic_filler,
     _is_by_design_rejected,
@@ -30,7 +31,7 @@ from analyzer import (  # noqa: E402
     _triage,
     validate_analysis,
 )
-from generator import _safe_format, build_meta  # noqa: E402
+from generator import _safe_format, build_meta, write_analysis_md  # noqa: E402
 from poc_validator import normalize_code, validate_poc_code  # noqa: E402
 from scanner import build_search_query, is_abandoned  # noqa: E402
 from scoring import demand_score  # noqa: E402
@@ -100,6 +101,7 @@ def test_validate_rejects_clustered_effort() -> None:
         "why_it_died": "a" * 100,
         "why_2026_changes_it": "Rust 1.75 async traits and tokio make this workable now with PEP 696.",
         "modern_design": "c" * 100,
+        "next_step": "d" * 100,
         "one_line_summary": "Ten words make this summary long enough ok.",
         "one_line_why": "Ten words make this why line long enough ok.",
         "effort_hours": 40,
@@ -324,7 +326,7 @@ def test_pretend_code_is_caught() -> None:
 def test_draft_is_published_only_after_a_clean_review(monkeypatch: pytest.MonkeyPatch) -> None:
     sentence = "Users want to create their own collections of documents in the Svelte interface."
     draft = {
-        "why_it_died": sentence, "why_2026_changes_it": sentence, "modern_design": sentence,
+        "why_it_died": sentence, "why_2026_changes_it": sentence, "modern_design": sentence, "next_step": sentence,
         "one_line_summary": sentence, "one_line_why": sentence, "effort_hours": 30,
         "effort_justification": "Tests and docs.", "technology_tags": ["python"],
         "evidence": [
@@ -392,3 +394,28 @@ def test_same_number_elsewhere_does_not_hide_the_local_issue(monkeypatch) -> Non
     _fake_repo_ids(monkeypatch, {"react/react": 1, "facebook/jsx": 3})
     texts = ["https://github.com/React/react/issues/65", "https://github.com/facebook/jsx/issues/65"]
     assert referenced_issues(texts, "react/react", 6436, "t") == [65]
+
+
+def test_a_first_experiment_is_required() -> None:
+    text = dict.fromkeys(("why_it_died", "why_2026_changes_it", "modern_design"), "x" * 100)
+    errors = validate_analysis({**_coerce_metadata(text, {"repo": "a/b"}), "impact_score": 5})[1]
+    assert any(error.startswith("next_step too short") for error in errors)
+
+
+def test_current_api_must_be_a_link_from_the_sources() -> None:
+    sources = [Source("C1", "comment", "https://github.com/a/b/issues/1",
+                      "See [the docs](https://example.dev/reference/events). Also https://github.com/a/b/pull/2.")]
+    assert _documented_url("https://example.dev/reference/events", sources) == "https://example.dev/reference/events"
+    for invented in ("https://example.dev/reference", "https://invented.dev/api", "https://github.com/a/b/pull/2",
+                     "javascript:alert(1)", None):
+        assert _documented_url(invented, sources) == ""
+
+
+def test_experiment_and_api_link_are_published(tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(Path(__file__).resolve().parents[1])
+    analysis = {"next_step": "Move one item and record the position.", "current_api": "https://example.dev/api"}
+    meta = build_meta({}, analysis, "2027-01-01", "folder")
+    assert meta["next_step"] == analysis["next_step"] and meta["current_api"] == analysis["current_api"]
+    write_analysis_md(tmp_path, {}, analysis)
+    page = (tmp_path / "analysis.md").read_text(encoding="utf-8")
+    assert "## First experiment" in page and analysis["next_step"] in page and "{next_step}" not in page

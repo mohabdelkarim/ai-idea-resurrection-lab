@@ -45,6 +45,7 @@ def response(client, system, prompt, budget, label):
         "why_it_died": "The thread describes lost reading positions but contains no decision about the proposed collection model.",
         "why_2026_changes_it": "The available thread gives no evidence that named collections have shipped since the original request.",
         "modern_design": "Try moving one saved article between two named lists and verify the reading position survives the move.",
+        "next_step": "Save one article into two named lists, move between them, and record whether the reading position survives.",
         "effort_hours": 22, "technology_tags": ["python"],
         "evidence": [{"source": "ISSUE", "quote": QUOTE, "claim": "Readers need groups."},
                      {"source": "C1", "quote": COMMENT, "claim": "Switching lists loses position."}],
