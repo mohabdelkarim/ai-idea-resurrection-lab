@@ -10,7 +10,8 @@
 <meta property="og:title" content="AI Idea Resurrection Lab">
 <meta property="og:description" content="Popular GitHub feature requests that went quiet, and how long each has waited.">
 <meta property="og:url" content="{{SITE_URL}}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/mohabdelkarim/ai-idea-resurrection-lab">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%231f4fa3' d='M0 5h7v6H0z'/><path fill='%23f2b705' d='M7 5h9v6H7z'/></svg>">
 <style>
 :root {
@@ -37,7 +38,7 @@ h1 { font: 700 clamp(2.1rem, 5.4vw, 3.7rem)/1.04 var(--din); margin: 0; max-widt
 .latest p { margin: 0 0 12px; max-width: 65ch; }
 .latest .bar { height: 22px; margin-top: 20px; }
 
-form { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; padding: 40px 0 18px; }
+form { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: end; padding: 0 0 18px; }
 label { font-size: .9rem; color: var(--soft); }
 label span { display: block; margin-bottom: 4px; }
 .find { flex: 1 1 280px; }
@@ -82,38 +83,49 @@ footer a { color: #fff; }
   .state { margin: 4px 0 10px; }
   .state small { display: inline; margin-left: 8px; }
 }
+[hidden] { display: none !important; }
+main.wrap { padding-top: 24px; }
+.meta { color: var(--soft); font-size: .94rem !important; }
+#warning { border-left: 4px solid var(--wait); padding: 8px 14px; background: #fff8df; }
+.latest { overflow-wrap: anywhere; border-block: 1px solid var(--line); }
+.latest .wrap { border-left: 5px solid var(--blue); }
+#none:empty { padding: 0; }
 </style>
 </head>
-<body>
+<body data-view="register_view">
 <div class="wrap">
   <header class="top"><strong>AI Idea Resurrection Lab</strong><a href="{{REPO_URL}}">Source and method</a></header>
   <section class="intro">
-    <h1>Feature requests that are still waiting</h1>
-    <p>Some popular GitHub issues stay open for years after the conversation stops. Once a week this lab picks one, reads the thread and the project's code, and writes up what it would take to build.</p>
+    <h1>Find a feature worth building</h1>
+    <p>Explore open GitHub requests with at least 20 positive reactions and a year of silence at selection. Check the original discussion, see what already changed and pick a first experiment.</p>
+    <p class="meta">Weekly scan · {{OPEN_COUNT}} checked and open · <a href="{{REPO_URL}}#run-it-yourself">Run offline</a></p>
   </section>
 </div>
-<section class="latest" id="latest" hidden><div class="wrap"></div></section>
+<section class="latest" id="latest"><div class="wrap">{{FEATURE}}</div></section>
 <main class="wrap">
-  <form role="search">
+  <h2>Request register</h2>
+  <form role="search" hidden>
     <label class="find"><span>Find a request</span><input id="q" type="search" autocomplete="off"></label>
     <label><span>Repository</span><select id="repo"><option value="">All repositories</option></select></label>
-    <label class="check"><input id="archive" type="checkbox"> Include the unchecked archive</label>
+    <label><span>Upstream status</span><select id="status"><option value="open">Open</option><option value="closed">Closed</option><option value="all">All statuses</option></select></label>
+    <label class="check"><input id="archive" type="checkbox"> Include unchecked archive ({{ARCHIVE_COUNT}})</label>
   </form>
+  <p id="warning" hidden>Archive entries were generated without source checks. Verify their claims before using them.</p>
   <ul class="key">
     <li><i class="talk"></i>Under discussion</li>
-    <li><i class="wait"></i>Open, no activity</li>
-    <li><i class="shut"></i>Closed later (archive)</li>
+    <li><i class="wait"></i>Time since activity at selection</li>
+    <li><i class="shut"></i>Closed</li>
   </ul>
   <table>
     <thead><tr><th scope="col">Request</th><th scope="col">Status</th><th scope="col"><div class="axis" id="axis"></div></th></tr></thead>
-    <tbody id="rows"></tbody>
+    <tbody id="rows">{{ROWS}}</tbody>
   </table>
   <p id="none" role="status"></p>
   <button id="more" type="button" hidden></button>
-  <noscript><p>The register needs JavaScript. You can also <a href="{{REPO_URL}}/tree/main/resurrections">browse the files on GitHub</a>.</p></noscript>
+  <noscript><p>Enable JavaScript for filters. You can also <a href="{{REPO_URL}}/tree/main/resurrections">browse the files on GitHub</a>.</p></noscript>
 </main>
 <footer><div class="wrap">
-  <p>Write-ups are drafted by a language model. Their quotes are checked against the original thread, but the conclusions can still be wrong.</p>
+  <p>Write-ups are drafted by a language model. For checked reports, quotes are checked against the original thread, but the conclusions can still be wrong.</p>
   <p>The archive holds earlier write-ups made without those checks, from issues that were already closed.</p>
   <p>Built by <a href="https://github.com/mohabdelkarim">Mo Abdelkarim</a>.</p>
 </div></footer>
@@ -122,9 +134,9 @@ footer a { color: #fff; }
 const PAGE = 30, YEAR = 31557600000;
 const $ = id => document.getElementById(id);
 const entries = JSON.parse($("data").textContent);
-const sourced = entries.filter(e => e.sourced);
+document.querySelector("form").hidden = false;
 const now = Date.now();
-const start = Date.UTC(Math.min(...entries.filter(e => e.opened).map(e => +e.opened.slice(0, 4))), 0);
+const start = Date.UTC(Math.min(new Date(now).getUTCFullYear() - 3, ...entries.filter(e => e.opened).map(e => +e.opened.slice(0, 4))), 0);
 const place = (time, from = start) => (Math.min(Math.max(time, from), now) - from) / (now - from) * 100;
 const month = date => new Date(date).toLocaleDateString("en", {month: "short", year: "numeric", timeZone: "UTC"});
 let limit = PAGE;
@@ -146,7 +158,7 @@ function age(from, to) {
 }
 function bar(e, axisStart) {
   const node = el("div", "", "bar");
-  if (!e.opened) return node;
+  if (!e.opened || e.pending) return node;
   const opened = Date.parse(e.opened);
   const parts = e.closed
     ? [["shut", opened, Date.parse(e.closed)]]
@@ -158,7 +170,7 @@ function bar(e, axisStart) {
     node.append(part);
   }
   node.setAttribute("role", "img");
-  node.setAttribute("aria-label", `Opened ${month(e.opened)}, ` + (e.closed ? `closed ${month(e.closed)}` : `quiet since ${month(e.quiet)}`));
+  node.setAttribute("aria-label", `Opened ${month(e.opened)}, ` + (e.closed ? `closed ${month(e.closed)}` : `last activity at selection ${month(e.quiet)}`));
   return node;
 }
 function row(e) {
@@ -168,7 +180,8 @@ function row(e) {
   request.append(link(e.title, e.page), from);
   if (e.open && e.opened) state.append(`Open for ${age(Date.parse(e.opened), now)}`);
   else state.append(e.status[0].toUpperCase() + e.status.slice(1));
-  state.append(el("small", e.sourced ? `Demand ${e.demand} of 10` : "Unchecked write-up"));
+  state.append(el("small", e.sourced ? `Interest ${e.demand} of 10` : "Unchecked write-up"));
+  if (e.checked.startsWith("Refresh failed")) state.append(el("small", e.checked));
   time.append(bar(e));
   tr.append(request, state, time);
   return tr;
@@ -177,7 +190,7 @@ function render() {
   const words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
   const found = entries.filter(e => {
     const text = [e.title, e.repo, e.number, ...e.tags].join(" ").toLowerCase();
-    return (e.sourced || $("archive").checked) && (!$("repo").value || e.repo === $("repo").value) && words.every(w => text.includes(w));
+    return visible(e) && (!$("repo").value || e.repo === $("repo").value) && words.every(w => text.includes(w));
   });
   $("rows").replaceChildren(...found.slice(0, limit).map(row));
   $("none").textContent = found.length ? "" : $("archive").checked
@@ -187,26 +200,38 @@ function render() {
   $("more").textContent = `Show ${Math.min(PAGE, found.length - limit)} more of ${found.length}`;
 }
 
-for (const name of [...new Set(entries.map(e => e.repo))].sort((a, b) => a.localeCompare(b))) $("repo").add(new Option(name, name));
+function visible(e) {
+  const filter = $("status").value;
+  return (e.sourced || $("archive").checked) && (filter === "all" || (filter === "open" ? e.open : !e.pending && !!e.closed));
+}
+function refreshFilters() {
+  const previous = $("repo").value;
+  const names = [...new Set(entries.filter(visible).map(e => e.repo))].sort();
+  $("repo").replaceChildren(new Option("All repositories", ""));
+  for (const name of names) $("repo").add(new Option(name, name));
+  if (names.includes(previous)) $("repo").value = previous;
+  $("warning").hidden = !$("archive").checked;
+}
 const first = new Date(start).getUTCFullYear(), last = new Date(now).getUTCFullYear();
 for (const year of [first, Math.round((2 * first + last) / 3), Math.round((first + 2 * last) / 3), last]) {
   const mark = el("span", String(year));
   mark.style.left = year === last ? "100%" : `${place(Date.UTC(year, 0))}%`;
   $("axis").append(mark);
 }
-if (sourced.length) {
-  const e = sourced[0], box = $("latest").firstElementChild, title = el("h2"), facts = el("p");
-  title.append(link(e.title, e.page));
-  facts.append(`This week, from ${e.repo}. Opened ${month(e.opened)}, quiet since ${month(e.quiet)}. `, link("Read the original issue", e.issue));
-  box.append(title, el("p", e.why), facts, bar(e, Date.parse(e.opened)));
-  $("latest").hidden = false;
-}
-// Until there are enough checked write-ups to browse, show the archive too.
-$("archive").checked = sourced.length < 10;
-for (const id of ["q", "repo", "archive"]) $(id).addEventListener("input", () => { limit = PAGE; render(); });
+refreshFilters();
+for (const id of ["q", "repo", "archive", "status"]) $(id).addEventListener("input", () => {
+  if (id === "archive") {
+    $("status").value = $("archive").checked ? "all" : "open";
+    $("repo").value = "";
+  }
+  if (id === "status" || id === "archive") refreshFilters();
+  limit = PAGE;
+  render();
+});
 $("more").addEventListener("click", () => { limit += PAGE; render(); });
 document.querySelector("form").addEventListener("submit", event => event.preventDefault());
 render();
 </script>
+<script src="metrics.js"></script>
 </body>
 </html>

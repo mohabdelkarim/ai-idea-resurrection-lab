@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from config import PIPELINE_VERSION, RESURRECTION_BASE_FOLDER, STATS_FILE
+from config import RESURRECTION_BASE_FOLDER, STATS_FILE
 
 
 logging.basicConfig(
@@ -54,7 +54,7 @@ def load_progress() -> dict[str, Any]:
     try:
         raw = path.read_text(encoding="utf-8", errors="ignore")
         data = json.loads(raw)
-    except (json.JSONDecodeError, OSError) as error:
+    except (ValueError, OSError) as error:
         LOGGER.warning("Invalid progress file %s (%s). Using defaults.", path, error)
         return _default_progress()
 
@@ -91,19 +91,23 @@ def load_all_metas() -> list[dict[str, Any]]:
 
         meta_path = child / "meta.json"
         if not meta_path.exists():
-            LOGGER.warning("Skipping folder without meta.json: %s", child)
-            continue
+            raise ValueError(f"Missing {meta_path}")
 
         try:
-            raw = meta_path.read_text(encoding="utf-8", errors="ignore")
+            raw = meta_path.read_text(encoding="utf-8")
             parsed = _sanitize(json.loads(raw))
-        except (json.JSONDecodeError, OSError) as error:
-            LOGGER.warning("Skipping invalid meta.json %s (%s)", meta_path, error)
-            continue
-
-        if not isinstance(parsed, dict):
-            LOGGER.warning("Skipping malformed meta.json object at %s", meta_path)
-            continue
+        except (ValueError, OSError) as error:
+            raise ValueError(f"Invalid {meta_path}") from error
+        if not isinstance(parsed, dict) or not all(parsed.get(k) for k in (
+            "repo", "issue_number", "title", "date", "original_url",
+        )):
+            raise ValueError(f"Incomplete {meta_path}")
+        if is_sourced(parsed) and (
+            len(parsed.get("evidence") or []) < 2 or not parsed.get("discussion")
+        ):
+            raise ValueError(f"Missing evidence or discussion in {meta_path}")
+        if not (child / "analysis.md").is_file():
+            raise ValueError(f"Missing analysis in {child}")
 
         # Deduplicate: if same (repo, issue_number) was saved twice, keep only the newest
         repo = str(parsed.get("repo", ""))
@@ -124,7 +128,7 @@ def load_all_metas() -> list[dict[str, Any]]:
 
 def is_sourced(meta: dict[str, Any]) -> bool:
     """True for analyses made from an open issue with verified quotes."""
-    return int(meta.get("pipeline_version", 1)) >= PIPELINE_VERSION
+    return meta.get("evidence_level", "verified" if meta.get("pipeline_version") == 2 else "unchecked") == "verified"
 
 
 def _summary(meta: dict[str, Any]) -> dict[str, Any]:
@@ -136,7 +140,7 @@ def compute_progress(metas: list[dict[str, Any]], now: datetime) -> dict[str, An
     """Aggregate metas (oldest first). Archived analyses never mix with sourced ones."""
     sourced = [m for m in metas if is_sourced(m)]
     archive = [m for m in metas if not is_sourced(m)]
-    still_open = [m for m in sourced if (m.get("upstream") or {}).get("state") == "open"]
+    still_open = [m for m in sourced if (m.get("upstream") or {}).get("state") == "open" and not m.get("refresh_failed")]
 
     upstream = {"open": 0, "completed": 0, "not_planned": 0, "other": 0}
     for meta in archive:
@@ -158,7 +162,7 @@ def compute_progress(metas: list[dict[str, Any]], now: datetime) -> dict[str, An
         "archive_poc_total": len(archive_pocs),
         "archive_poc_valid": sum(bool(m.get("poc_validated")) for m in archive_pocs),
         "top_demand": [_summary(m) for m in top],
-        "latest": _summary(sourced[-1]) if sourced else None,
+        "latest": _summary(still_open[-1]) if still_open else None,
     }
 
 

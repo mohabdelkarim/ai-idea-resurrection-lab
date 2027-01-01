@@ -22,3 +22,10 @@ htmlcov/
 
 # Built site
 _site/
+
+.lab-*/
+_demo/
+
+# Private evaluation data and working notes
+.pilot/
+tasks/

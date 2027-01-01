@@ -81,6 +81,10 @@ def generate_score_card(meta: dict[str, Any], output_path: Path) -> None:
     tags = meta.get("technology_tags", []) or []
     one_line_why = _truncate(str(meta.get("one_line_why", "")), 72)
     score_color = _score_color(impact_score)
+    state = (meta.get("upstream") or {}).get("state")
+    badge = {"open": "OPEN", "closed": "CLOSED"}.get(state, "UNKNOWN")
+    if meta.get("refresh_failed"):
+        badge = "CHECK PENDING"
 
     poc_badge = (
         f'<rect x="370" y="194" width="90" height="22" rx="11" fill="{COLOR_PRIMARY}" opacity="0.2"/>'
@@ -95,22 +99,22 @@ def generate_score_card(meta: dict[str, Any], output_path: Path) -> None:
   <rect width="{CARD_W}" height="{CARD_H}" rx="12" fill="none" stroke="{COLOR_BORDER}" stroke-width="1.5"/>
   <rect x="0" y="0" width="{CARD_W}" height="3" fill="{COLOR_PRIMARY}"/>
   <rect x="24" y="22" width="120" height="22" rx="11" fill="{COLOR_PRIMARY}" opacity="0.15"/>
-  <text x="84" y="37" font-family="monospace" font-size="11" fill="{COLOR_PRIMARY}" text-anchor="middle" font-weight="bold">STILL OPEN</text>
+  <text x="84" y="37" font-family="monospace" font-size="11" fill="{COLOR_PRIMARY}" text-anchor="middle" font-weight="bold">{badge}</text>
   <text x="{CARD_W - 24}" y="37" font-family="monospace" font-size="11" fill="{COLOR_MUTED}" text-anchor="end">{_escape_xml(date)}</text>
   <text x="24" y="75" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="{COLOR_TEXT}">{_escape_xml(title)}</text>
   <text x="24" y="100" font-family="monospace" font-size="13" fill="{COLOR_ACCENT}">{repo}</text>
   <text x="{CARD_W - 24}" y="100" font-family="monospace" font-size="13" fill="{COLOR_MUTED}" text-anchor="end">{reactions:,} 👍</text>
   <line x1="24" y1="116" x2="{CARD_W - 24}" y2="116" stroke="{COLOR_BORDER}" stroke-width="1"/>
   <text x="24" y="140" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="{COLOR_MUTED}" font-style="italic">{_escape_xml(one_line_why)}</text>
-  <text x="24" y="165" font-family="monospace" font-size="12" fill="{COLOR_MUTED}">DEMAND</text>
+  <text x="24" y="165" font-family="monospace" font-size="12" fill="{COLOR_MUTED}">INTEREST</text>
   <text x="90" y="165" font-family="monospace" font-size="12" fill="{score_color}" font-weight="bold">{impact_score}/10</text>
   {_progress_bar_svg(24, 175, 320, 10, impact_score, 10, score_color)}
   <text x="24" y="212" font-family="monospace" font-size="12" fill="{COLOR_MUTED}">~{effort_hours}h (est.)</text>
-  <text x="160" y="212" font-family="monospace" font-size="12" fill="{COLOR_MUTED}">quiet since { _escape_xml(abandoned_date) }</text>
+  <text x="160" y="212" font-family="monospace" font-size="12" fill="{COLOR_MUTED}">activity { _escape_xml(abandoned_date) }</text>
   {poc_badge}
   {_tag_pills(tags, 24, 230)}
   <line x1="24" y1="268" x2="{CARD_W - 24}" y2="268" stroke="{COLOR_BORDER}" stroke-width="1"/>
-  <text x="24" y="288" font-family="monospace" font-size="11" fill="{COLOR_MUTED}">AI Idea Resurrection Lab</text>
+  <text x="24" y="288" font-family="monospace" font-size="11" fill="{COLOR_MUTED}">Idea Resurrection Lab</text>
   <text x="{CARD_W - 24}" y="288" font-family="monospace" font-size="11" fill="{COLOR_ACCENT}" text-anchor="end">github.com/mohabdelkarim/ai-idea-resurrection-lab</text>
 </svg>
 """

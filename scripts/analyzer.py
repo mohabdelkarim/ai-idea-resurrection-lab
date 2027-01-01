@@ -29,7 +29,6 @@ from grounding import (
     verified_citations,
 )
 from scoring import demand_score
-from upstream import describe, fetch_statuses
 
 
 LOGGER = logging.getLogger(__name__)
@@ -618,14 +617,19 @@ def _fit_max_tokens(system_prompt: str, user_prompt: str, requested: int) -> int
     return max(256, min(requested, room))
 
 
-def _is_tpm_limit_error(err: Exception) -> bool:
-    text = str(err).lower()
-    return (
-        "rate_limit_exceeded" in text
-        or "tokens per minute" in text
-        or "request too large" in text
-        or "error code: 413" in text
-    )
+def retry_delay(error: Exception, attempt: int) -> float | None:
+    """Stop permanent failures and long quota waits without rejecting the issue."""
+    status = getattr(error, "status_code", None)
+    if status == 429 and any(k in str(error).lower() for k in ("per day", "rpd", "tpd", "daily")):
+        return None
+    if status is not None and status < 500 and status not in (408, 429):
+        return None
+    headers = getattr(getattr(error, "response", None), "headers", {})
+    try:
+        delay = float(headers.get("retry-after", 30 if status == 429 else 2 ** (attempt - 1)))
+    except ValueError:
+        return None
+    return delay if 0 <= delay <= 60 else None
 
 
 def _call_api(
@@ -682,14 +686,12 @@ def _call_api(
                 time.sleep(2 ** (attempt - 1))
         except Exception as err:
             last_error = err
-            LOGGER.error("[API %s] Attempt %d unexpected error: %s", call_label, attempt, err)
-            if _is_tpm_limit_error(err) and attempt < MAX_RETRIES:
-                # The token budget refills every minute; shrinking the answer would truncate it.
-                LOGGER.warning("[API %s] Token rate limit, waiting 30s.", call_label)
-                time.sleep(30)
-                continue
+            delay = retry_delay(err, attempt)
+            if delay is None:
+                raise RuntimeError(f"{call_label}: provider refused request or quota exhausted, defer run") from err
             if attempt < MAX_RETRIES:
-                time.sleep(2 ** (attempt - 1))
+                LOGGER.warning("[API %s] Retry after %ss, attempt %d", call_label, delay, attempt)
+                time.sleep(delay)
 
     raise ValueError(f"All {MAX_RETRIES} attempts failed for {call_label}: {last_error}")
 
@@ -987,6 +989,7 @@ def _generate_poc(client: Groq, issue: dict[str, Any], metadata: dict[str, Any])
             error = f"the code only pretends to work ('{pretend.group(0)}')"
             continue
         result = validate_poc_code(code, metadata["poc_language"])
+        metadata["poc_check"] = result.status
         if result.ok:
             return code
         error = result.error
@@ -1057,13 +1060,14 @@ def analyze() -> str:
     """
     from config import GRAVEYARD_FOLDER, RESURRECTION_BASE_FOLDER
     from scanner import (
+        live_candidate,
         _load_rotation,
         is_repo_on_cooldown,
         mark_quality_rejected,
     )
 
     token = os.environ["GITHUB_TOKEN"]
-    client = Groq(api_key=os.environ["GROQ_API_KEY"])
+    client = Groq(api_key=os.environ["GROQ_API_KEY"], max_retries=0, timeout=90)
 
     rotation = _load_rotation()
     already_resurrected = _load_already_resurrected_keys(RESURRECTION_BASE_FOLDER)
@@ -1140,6 +1144,10 @@ def analyze() -> str:
         repo = str(issue.get("repo", ""))
         issue_number = int(issue.get("issue_number", 0))
 
+        issue = live_candidate(repo, issue_number, token)
+        if issue is None:
+            continue
+
         # GATE 0 — Junk/empty issue filter (zero LLM tokens spent).
         # Catches test issues, empty bodies, and nonsense titles before anything else.
         is_junk, junk_reason = _is_junk_issue(issue)
@@ -1160,15 +1168,6 @@ def analyze() -> str:
                 issue_number, repo,
             )
             mark_quality_rejected(repo, issue_number, "by-design rejected")
-            continue
-
-        # GATE 2 — Live status. Stored entries go stale, so ask GitHub right now.
-        status = fetch_statuses([(repo, issue_number)], token).get((repo, issue_number))
-        if status is None:
-            LOGGER.warning("[Analyzer] Skipping %s#%d this run: live status unavailable.", repo, issue_number)
-            continue
-        if status["state"] != "open":
-            mark_quality_rejected(repo, issue_number, f"upstream {describe(status)}")
             continue
 
         attempts += 1

@@ -1,0 +1,25 @@
+name: Report a correction
+description: Flag an outdated status, unsupported conclusion or missing source.
+title: "Correction for "
+body:
+  - type: input
+    id: case
+    attributes:
+      label: Report URL
+      placeholder: https://mohabdelkarim.github.io/ai-idea-resurrection-lab/cases/...
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What changed or needs correcting?
+      description: Include the disputed claim and proposed correction.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public evidence URL
+      description: Link the issue, comment, documentation or merged change. Leave out private data.
+    validations:
+      required: true

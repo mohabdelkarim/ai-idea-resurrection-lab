@@ -52,8 +52,9 @@ def _referenced_source(repo: str, number: int, index: int, token: str) -> Source
     lines = [f"{issue.get('title', '')} [{issue.get('state')} {issue.get('state_reason') or ''}]",
              str(issue.get("body") or "")[:COMMENT_MAX_CHARS]]
     lines += [f"{c['user']['login']}: {str(c.get('body') or '')[:COMMENT_MAX_CHARS]}" for c in insiders[:2]]
+    links = tuple((str(c.get("body") or ""), c["html_url"]) for c in insiders[:2] if c.get("html_url"))
     return Source(f"REF{index}", f"Issue #{number} linked from the thread", str(issue.get("html_url") or ""),
-                  "\n".join(lines))
+                  "\n".join(lines), links)
 
 
 @dataclass(frozen=True)
@@ -62,6 +63,7 @@ class Source:
     label: str
     url: str
     text: str
+    links: tuple[tuple[str, str], ...] = ()
 
 
 # Names a model likes to reach for. Matching is case-sensitive where the lower
@@ -129,9 +131,8 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
     repo = str(issue["repo"])
     number = int(issue["issue_number"])
     issue_url = str(issue.get("html_url") or f"https://github.com/{repo}/issues/{number}")
-    details = _get(f"/repos/{repo}/issues/{number}", token) or {}
-    author = (details.get("user") or {}).get("login", "unknown")
-    author_role = str(details.get("author_association") or "unknown").lower()
+    author = issue.get("author_login", "unknown")
+    author_role = issue.get("author_role", "unknown")
     sources = [
         Source("ISSUE", f"Original issue by {author} ({author_role})", issue_url,
                f"{issue.get('title', '')}\n{str(issue.get('body') or '')[:BODY_MAX_CHARS]}")
@@ -142,7 +143,9 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
     comments: list[dict[str, Any]] = []
     for page in dict.fromkeys((1, last_page)):
         batch = _get(f"/repos/{repo}/issues/{number}/comments", token, {"per_page": 100, "page": page})
-        comments.extend(batch if isinstance(batch, list) else [])
+        if not isinstance(batch, list) or (not batch and issue.get("comments")):
+            raise RuntimeError(f"Incomplete comment snapshot for {repo}#{number}")
+        comments.extend(batch)
     picked = _pick_comments(comments)
     for index, comment in enumerate(picked, start=1):
         author = (comment.get("user") or {}).get("login", "unknown")
@@ -166,7 +169,8 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
     merged = fetch_linked_prs(repo, number, token)[-MAX_LINKED_PRS:]
     if merged:
         lines = "\n".join(f"{pr['merged_at']}: {pr['title'][:140]}" for pr in merged)
-        sources.append(Source("PRS", "Merged pull requests that mention the issue", issue_url, lines))
+        links = tuple((line, pr["url"]) for line, pr in zip(lines.splitlines(), merged))
+        sources.append(Source("PRS", "Merged pull requests that mention the issue", issue_url, lines, links))
 
     info = _get(f"/repos/{repo}", token) or {}
     if not info:
@@ -203,16 +207,21 @@ def verified_citations(raw: Any, sources: list[Source]) -> list[dict[str, str]]:
     """Keep only citations whose quote really occurs in the cited source."""
     by_id = {source.id: source for source in sources}
     kept: list[dict[str, str]] = []
+    seen: set[str] = set()
     for item in raw if isinstance(raw, list) else []:
         if not isinstance(item, dict):
             continue
         source = by_id.get(str(item.get("source", "")).strip("[] "))
         claim = " ".join(str(item.get("claim", "")).split())
         quote = " ".join(str(item.get("quote", "")).split())
-        if source is None or not claim or len(quote) < MIN_QUOTE_CHARS:
+        key = _normalise(quote).strip(" .")
+        if (source is None or source.id == "NOTE" or not claim or key in seen
+                or len(key) < MIN_QUOTE_CHARS or sum(c.isalnum() for c in key) < 6):
             continue
-        if _normalise(quote).strip(" .") in _normalise(source.text):
-            kept.append({"claim": claim, "quote": quote, "label": source.label, "url": source.url})
+        if key in _normalise(source.text):
+            seen.add(key)
+            url = next((url for text, url in source.links if key in _normalise(text)), source.url)
+            kept.append({"claim": claim, "quote": quote, "label": source.label, "url": url})
     return kept
 
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import calendar
 import json
 import logging
 import os
@@ -173,12 +174,10 @@ class GraveyardEntry:
     quality_rejection_reason: str = ""
 
 
-def months_since(date_str: str) -> float:
-    parsed = datetime.fromisoformat(date_str.replace("Z", "+00:00"))
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=timezone.utc)
-    delta_days = (datetime.now(timezone.utc) - parsed).total_seconds() / 86400
-    return delta_days / 30.4375
+def stale_cutoff(now: datetime | None = None) -> datetime:
+    today = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    year, month = divmod(today.year * 12 + today.month - 1 - MONTHS_STALE_THRESHOLD, 12)
+    return today.replace(year=year, month=month + 1, day=min(today.day, calendar.monthrange(year, month + 1)[1]))
 
 
 def _sanitize_repo_name(repo: str) -> str:
@@ -305,7 +304,8 @@ def _request_with_backoff(
 
 def build_search_query(repo: str, now: datetime | None = None) -> str:
     """Open issues with real demand and no activity for MONTHS_STALE_THRESHOLD months."""
-    cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=MONTHS_STALE_THRESHOLD * 30.4375)
+    # Search by day, then apply the exact UTC cutoff locally.
+    cutoff = stale_cutoff(now) + timedelta(days=1)
     return f"repo:{repo} is:issue is:open reactions:>={MIN_UPVOTES} updated:<{cutoff:%Y-%m-%d}"
 
 
@@ -330,16 +330,27 @@ def get_repo_issues(repo: str, token: str) -> list[dict[str, Any]]:
 
 def _get_reactions_count(issue: dict[str, Any]) -> int:
     reactions = issue.get("reactions")
-    if isinstance(reactions, dict):
-        plus_one = int(reactions.get("+1", 0))
-        heart = int(reactions.get("heart", 0))
-        hooray = int(reactions.get("hooray", 0))
-        rocket = int(reactions.get("rocket", 0))
-        if plus_one > 0 or heart > 0 or hooray > 0 or rocket > 0:
-            return plus_one + heart + hooray + rocket
-        # Some older issues may only have total_count
-        return int(reactions.get("total_count", 0))
-    return 0
+    if not isinstance(reactions, dict):
+        return 0
+    return sum(int(reactions.get(key, 0)) for key in ("+1", "heart", "hooray", "rocket"))
+
+
+def live_candidate(repo: str, number: int, token: str) -> dict[str, Any] | None:
+    response = _request_with_backoff(
+        f"https://api.github.com/repos/{repo}/issues/{number}",
+        headers={"Authorization": f"Bearer {token}"}, params={},
+    )
+    if response is None or response.status_code != 200:
+        LOGGER.warning("Deferring %s#%s: snapshot unavailable", repo, number)
+        return None
+    raw = response.json()
+    if (not isinstance(raw, dict) or raw.get("number") != number or not is_abandoned(raw) or _is_off_topic_issue(raw)
+            or not raw.get("title") or not raw.get("html_url")):
+        return None
+    entry = asdict(_entry_from_issue(repo, raw))
+    entry["author_role"] = str(raw.get("author_association") or "unknown").lower()
+    entry["checked_at"] = datetime.now(timezone.utc).isoformat()
+    return entry
 
 
 def _looks_low_quality_issue(issue: dict[str, Any]) -> bool:
@@ -356,14 +367,15 @@ def is_abandoned(issue: dict[str, Any]) -> bool:
     if _get_reactions_count(issue) < MIN_UPVOTES:
         return False
     try:
-        return months_since(str(issue.get("updated_at", ""))) >= MONTHS_STALE_THRESHOLD
+        updated = datetime.fromisoformat(str(issue.get("updated_at", "")))
+        return updated.tzinfo is not None and updated <= stale_cutoff()
     except ValueError:
         LOGGER.warning("Invalid updated_at on issue #%s; skipping.", issue.get("number"))
         return False
 
 
 def _entry_from_issue(repo: str, issue: dict[str, Any]) -> GraveyardEntry:
-    author_login = str(issue.get("user", {}).get("login", "unknown"))
+    author_login = str((issue.get("user") or {}).get("login", "unknown"))
     body = str(issue.get("body") or "")[:MAX_BODY_LENGTH]
     labels = [
         str(label.get("name", ""))

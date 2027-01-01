@@ -1,39 +1,38 @@
 # AI Idea Resurrection Lab
 
 [![CI](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/ci.yml)
-[![Weekly run](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/daily-resurrection.yml/badge.svg)](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/daily-resurrection.yml)
 
-Popular feature requests that are still open on GitHub and that nobody has touched for a year. Each week the lab picks one, reads the thread and the project's dependencies, and publishes a write-up with its sources.
+Find a long-quiet GitHub request, see what has already changed, and decide whether to build a small experiment. The weekly workflow checks upstream status and attempts one sourced analysis. It can skip publication when the checks fail.
 
-**[Browse the register](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/)**
+**[Browse the register](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/)** · [Run offline](#run-it-yourself) · [Workflow history](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/actions/workflows/daily-resurrection.yml)
 
 ## Latest
 
-### [Support Passive Event Listeners](resurrections/2026-12-22_react-react_6436/analysis.md)
+### [Support Passive Event Listeners](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/cases/2026-12-22_react-react_6436/)
 
-`react/react`, demand 8/10, 2026-12-22. [Original issue](https://github.com/react/react/issues/6436)
+`react/react`, historical interest 8/10, 2026-12-22. [Original issue](https://github.com/react/react/issues/6436)
 
 Adding a general passive option remains relevant to give developers fine‑grained control over event behavior.
 
 ## Numbers
 
-| Sourced analyses | Still open upstream | Repos | Compiled PoCs | Archive |
+| Sourced analyses | Still open upstream | Repos | Checked PoCs | Archive |
 |:---:|:---:|:---:|:---:|:---:|
 | 1 | 1 | 1 | 0 | 213 |
 
 ## How it works
 
-1. **Scan.** Search 56 well-known repositories for open issues with 20+ reactions and no activity for 12 months.
-2. **Re-check.** Ask GitHub whether the issue is still open right before the analysis.
-3. **Collect sources.** The issue, its most supported and latest comments, merged pull requests that mention it, the repository facts and the dependency files.
+1. **Scan.** Search 56 well-known repositories for open issues with 20+ positive reactions and no activity for 12 months.
+2. **Re-check.** Read a fresh issue snapshot before triage. Check status, activity and positive reactions again.
+3. **Collect sources.** The issue, a sample of popular and recent comments from the first and last pages, merged pull requests that mention it, the repository facts and the dependency files.
 4. **Triage.** Drop requests that were already delivered, declined or are not a concrete feature.
 5. **Write.** An LLM (gpt-oss-120b on Groq) drafts the analysis from those sources only.
-6. **Verify.** Code, not the model, checks the draft. Quotes must appear word for word in the cited source, and known technologies or version numbers that no source mentions cause a rejection. A second model call then reviews the draft for unsupported claims.
-7. **Compile.** Ideas that fit in one dependency-free file get a proof of concept, published only if it passes a syntax or compile check. It is never run.
+6. **Verify.** Require distinct quotes that match the cited text after normalizing case, whitespace, punctuation and Markdown. Flag recognized technologies and versions absent from the source bundle. A second model call then reviews the draft for unsupported claims.
+7. **Check optional code.** Ideas that fit in one dependency-free file get a proof of concept, published only if it passes a syntax or compile check. It is never run.
 
-The **demand score** is arithmetic, not opinion: reactions 60%, comments 20%, stars 20%, each on a log scale ([scoring.py](scripts/scoring.py)).
+The **historical interest score** weights positive reactions at 60%, comments at 20% and repository stars at 20%, each on a log scale ([scoring.py](scripts/scoring.py)).
 
-**Limits.** Quote checks prove that a source says something, not that the conclusion drawn from it is right. Designs and hour estimates are model output. Treat a write-up as a starting point for reading the thread.
+**Limits.** Quote checks prove that a source says something, not that the conclusion drawn from it is right. Designs and hour estimates are model output. Past attention cannot establish current demand. Check the latest release and maintainer decisions before contributing.
 
 ## The archive
 
@@ -41,27 +40,29 @@ The first 213 write-ups (May to December 2026) came from an earlier version of t
 
 - 105 were closed upstream as completed, 27 of them by a linked commit or merged PR
 - 107 were closed as not planned
-- 112 of 146 PoC files pass today's syntax or compile check
+- 112 of 146 PoC files passed their last recorded syntax or compile check
 
 They stay online with a warning and their real upstream status, and count toward nothing above.
 
 ## Run it yourself
 
 ```bash
-cp .env.example .env    # set GITHUB_TOKEN and GROQ_API_KEY
-pip install -r requirements.txt
-python scripts/runner.py
-```
-
-```bash
+python -m pip install -r requirements.txt
+python scripts/demo.py    # open _demo/index.html
 pytest -q
 ruff check scripts tests
 python scripts/site_generator.py --out _site
 ```
 
+The demo replays a synthetic issue and fixed model responses without credentials or network access after installation. Use Python 3.12. To run live, copy `.env.example` to `.env`, set the two keys, and run `python scripts/runner.py`. This modifies local publication files and consumes provider quota.
+
 PoC checks use `tsc`, `go` and `rustc` when installed. See [CONTRIBUTING.md](CONTRIBUTING.md) for the pipeline rules.
 
 ---
+
+## Engineering notes
+
+The first audit found a selection error and unsupported claims. The current pipeline separates legacy data, checks fresh issue snapshots and preserves the previous refresh when analysis fails. See the [pilot decisions](docs/pilot.md) and [report a correction](https://github.com/mohabdelkarim/ai-idea-resurrection-lab/issues/new?template=correction.yml).
 
 ## Author
 

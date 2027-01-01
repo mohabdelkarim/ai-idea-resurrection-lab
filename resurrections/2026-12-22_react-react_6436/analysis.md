@@ -47,17 +47,17 @@ Each quote below was checked against the linked source when this page was genera
 - The team decided to treat touchstart, touchmove, and wheel listeners as passive by default in React 17.
   > we're going to emulate Chrome's behavior and treat these as passive by default when attaching to roots.
   >
-  > [Issue #19651 linked from the thread](https://github.com/react/react/issues/19651)
+  > [Issue #19651 linked from the thread](https://github.com/react/react/issues/19651#issuecomment-676477249)
 
 ---
 
 | Metric | Value |
 |--------|-------|
-| Demand score | 8/10 (280 reactions, 62 comments, 251,581 stars) |
+| Historical interest | 8/10 (280 reactions, 62 comments, 251,581 stars) |
 | Effort estimate | ~40 hours (model estimate: Implementing object‑syntax handling, updating the event plugin, adding tests and documentation drives the effort) |
 | Tags | javascript, react, testing |
 | Last activity | 2020-08-19 |
-| Compiled PoC | No |
+| Checked PoC | No |
 | RFC | No |
 
 *Written by an LLM from the sources above and published by Resurrection Bot. It can still be wrong, so check before acting on it.*

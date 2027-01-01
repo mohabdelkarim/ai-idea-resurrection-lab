@@ -2,104 +2,173 @@ name: Weekly Resurrection
 
 on:
   schedule:
-    - cron: "0 13 * * 1" # Mondays
+    - cron: "0 13 * * 1"
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: Preview without publishing
+        type: boolean
+        default: true
       archive_only:
-        description: Refresh upstream status only, without a new analysis
+        description: Refresh upstream status only
         type: boolean
         default: false
       extra:
-        description: Publish another analysis even if one was already made today
+        description: Allow another analysis today
         type: boolean
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: resurrection-${{ github.ref }}
 
 jobs:
-  # Never push as github-actions[bot]: without the owner's token, nothing runs.
   gate:
     runs-on: ubuntu-latest
     permissions: {}
-    outputs:
-      ok: ${{ steps.check.outputs.ok }}
     steps:
-      - id: check
+      - name: Require owner credentials for publishing
+        if: ${{ !inputs.dry_run }}
         env:
           TOKEN: ${{ secrets.PUSH_TOKEN }}
-          OWNER: ${{ github.repository_owner }}
         run: |
-          if [ "$OWNER" = "mohabdelkarim" ] && [ -z "$TOKEN" ]; then
-            echo "::warning::Paused. Add the PUSH_TOKEN secret, so that pushes are not made by github-actions[bot]."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF" != refs/heads/main || -z "$TOKEN" ]]; then
+            echo "Paused. Publishing requires main and PUSH_TOKEN." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
+          owner=$(GH_TOKEN="$TOKEN" gh api user --jq .login)
+          if [[ "$owner" != mohabdelkarim || "$GITHUB_REPOSITORY_OWNER" != "$owner" ]]; then
+            echo "Paused. Owner identity mismatch." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - if: inputs.dry_run
+        run: echo "Read-only preview" >> "$GITHUB_STEP_SUMMARY"
 
-  resurrect:
+  generate:
     needs: gate
-    if: needs.gate.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    outputs:
+      changed: ${{ steps.package.outputs.changed }}
+      outcome: ${{ steps.package.outputs.outcome }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.PUSH_TOKEN || github.token }}
-      - uses: actions/setup-python@v7
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: stable
+          go-version: "1.25.0"
           cache: false
-      - run: pip install -r requirements.txt
-      - run: npm install --global typescript@5
-      - name: Toolchain versions
-        run: tsc --version && go version && rustc --version
-
-      # Commits pushed by this job do not trigger CI, so the gate runs here.
-      - name: Tests
-        run: ruff check scripts tests && pytest -q
-
-      - name: Refresh upstream status of published analyses
+      - run: |
+          pip install -r requirements.txt
+          npm install --global typescript@5.9.3
+          rustup default 1.90.0
+          tsc --version && go version && rustc --version
+          ruff check scripts tests
+          pytest -q
+      - name: Refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/archive_audit.py
-
-      - name: Analyse one open issue
+      - name: Analyse in isolation
         id: analyse
         if: ${{ !inputs.archive_only }}
+        continue-on-error: true
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           ALLOW_EXTRA: ${{ inputs.extra }}
         run: python scripts/runner.py
-
-      # A failed analysis must not discard the refreshed statuses; the job still ends red.
-      - name: Commit and push
-        if: ${{ success() || steps.analyse.outcome == 'failure' }}
+      - id: package
+        env:
+          ANALYSIS: ${{ steps.analyse.outcome }}
+          PREVIEW: ${{ inputs.dry_run }}
         run: |
+          python scripts/site_generator.py --out _site
+          git add -- resurrections graveyard stats README.md
+          outcome=refreshed
+          if [[ -n "$ISSUE_NUMBER" ]]; then outcome=analysed; fi
+          if [[ "$ANALYSIS" == failure ]]; then outcome=failed; fi
+          echo "outcome=$outcome" >> "$GITHUB_OUTPUT"
+          echo "Generation result: $outcome. Preview: $PREVIEW" >> "$GITHUB_STEP_SUMMARY"
+          if ! git diff --cached --quiet; then
+            git diff --cached --binary > "$RUNNER_TEMP/publication.patch"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No changes to publish." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !inputs.dry_run && steps.package.outputs.changed == 'true' }}
+        with:
+          name: publication
+          path: ${{ runner.temp }}/publication.patch
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: generate
+    if: ${{ !inputs.dry_run && needs.generate.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: publication
+          path: ${{ runner.temp }}
+      - name: Apply validated changes
+        env:
+          RESULT: ${{ needs.generate.outputs.outcome }}
+        run: |
+          git apply --index "$RUNNER_TEMP/publication.patch"
           git config user.name "MOHAbdelkarim"
           git config user.email "mohaabdelkarim2@gmail.com"
-          git add resurrections graveyard stats README.md
-          if git diff --cached --quiet; then exit 0; fi
-          if [ -n "$ISSUE_NUMBER" ]; then
-            git commit -m "feat(resurrection): analyse $ISSUE_REPO#$ISSUE_NUMBER" -m "$ISSUE_TITLE" -m "$ISSUE_URL"
+          remote=$(git remote get-url --push origin)
+          test "${remote%.git}" = "https://github.com/mohabdelkarim/ai-idea-resurrection-lab"
+          for role in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+            [[ "$(git var "$role")" == "MOHAbdelkarim <mohaabdelkarim2@gmail.com> "* ]]
+          done
+          if [[ "$RESULT" == analysed ]]; then
+            git commit -m "feat(resurrection): publish checked analysis"
           else
             git commit -m "chore(archive): refresh upstream status"
           fi
-          git pull --rebase origin "$GITHUB_REF_NAME"
-          git push origin "HEAD:$GITHUB_REF_NAME"
-
+      - name: Publish as repository owner
+        env:
+          GH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+          RESULT: ${{ needs.generate.outputs.outcome }}
+        run: |
+          test "$(gh api user --jq .login)" = "mohabdelkarim"
+          gh auth setup-git --hostname github.com
+          git push origin HEAD:main
+          if [[ "$RESULT" == analysed ]]; then
+            echo "Published new analysis." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Refreshed archive only." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Slack digest
-        if: ${{ success() && env.ISSUE_NUMBER != '' }}
+        if: needs.generate.outputs.outcome == 'analysed'
         env:
           SLACK_WEBHOOK_AI_PIPELINES: ${{ secrets.SLACK_WEBHOOK_AI_PIPELINES }}
         run: |
-          python scripts/slack_notify.py --digest --title "Resurrection Lab" \
-            --text "*$ISSUE_REPO*: $ISSUE_TITLE (demand $IMPACT_SCORE/10) $ISSUE_URL" \
-            --webhook-env SLACK_WEBHOOK_AI_PIPELINES
+          if [[ -n "$SLACK_WEBHOOK_AI_PIPELINES" ]]; then
+            python scripts/slack_notify.py --digest --title "Resurrection Lab" \
+              --text "New analysis at https://github.com/$GITHUB_REPOSITORY" \
+              --webhook-env SLACK_WEBHOOK_AI_PIPELINES
+          fi
+
+  analysis_failure:
+    needs: generate
+    if: needs.generate.outputs.outcome == 'failed'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Analysis failed. See generation logs." >> "$GITHUB_STEP_SUMMARY"
+          exit 1

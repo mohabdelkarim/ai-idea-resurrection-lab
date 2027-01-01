@@ -183,7 +183,7 @@ def test_only_stale_open_issues_with_demand_qualify() -> None:
 
 def test_search_query_targets_open_stale_issues() -> None:
     query = build_search_query("cli/cli", datetime(2026, 12, 22, tzinfo=timezone.utc))
-    assert query == "repo:cli/cli is:issue is:open reactions:>=20 updated:<2025-12-21"
+    assert query == "repo:cli/cli is:issue is:open reactions:>=20 updated:<2025-12-23"
 
 
 def test_upstream_status_reports_the_fixing_pr() -> None:

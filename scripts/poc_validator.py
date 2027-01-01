@@ -1,6 +1,6 @@
 """Syntax and compile gate for generated PoCs.
 
-Python is byte-compiled, TypeScript/JavaScript are parsed by `tsc`, Go and Rust
+Python is byte-compiled, TypeScript/JavaScript are parsed by the TypeScript compiler API, Go and Rust
 are compiled. PoC code is never executed.
 """
 from __future__ import annotations
@@ -18,9 +18,6 @@ LOGGER = logging.getLogger(__name__)
 
 SUPPORTED_LANGUAGES = frozenset({"python", "typescript", "javascript", "go", "rust"})
 COMPILE_TIMEOUT = 90
-# TS1xxx are parser errors. Anything else (unresolved modules, missing types) is
-# expected for a standalone sketch and does not mean the file is malformed.
-_TS_SYNTAX_ERROR = re.compile(r"error TS1\d{3}:.*")
 _ESCAPES = {"n": "\n", "t": "\t", "r": "", '"': '"', "'": "'", "\\": "\\"}
 
 
@@ -31,6 +28,12 @@ class PocValidationResult:
     error: str = ""
     # True when the toolchain is missing, so nothing was learned about the code.
     skipped: bool = False
+
+    @property
+    def status(self) -> str:
+        if not self.ok:
+            return "skipped" if self.skipped else "failed"
+        return "compile" if self.language in ("go", "rust") else "syntax"
 
 
 def normalize_code(code: str) -> str:
@@ -47,15 +50,18 @@ def _compile(cmd: list[str], language: str, cwd: Path) -> PocValidationResult:
         return PocValidationResult(False, language, f"{cmd[0]} not available", skipped=True)
     try:
         done = subprocess.run(
-            [binary, *cmd[1:]], cwd=cwd, capture_output=True, text=True,
+            [binary, *cmd[1:]], cwd=cwd,
+            env={k: v for k, v in os.environ.items() if k.upper() in {
+                "PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "TEMP", "TMP", "TMPDIR", "LOCALAPPDATA",
+                "GOROOT", "GOPATH", "GOCACHE", "CARGO_HOME", "RUSTUP_HOME", "APPDATA",
+            }}, capture_output=True, text=True,
             encoding="utf-8", errors="replace", timeout=COMPILE_TIMEOUT, check=False,
         )
+    except OSError as error:
+        return PocValidationResult(False, language, str(error), skipped=True)
     except subprocess.TimeoutExpired:
         return PocValidationResult(False, language, f"timed out after {COMPILE_TIMEOUT}s", skipped=True)
-    detail = (done.stderr.strip() or done.stdout.strip()).replace(str(cwd) + os.sep, "")
-    if cmd[0] == "tsc":
-        syntax_error = _TS_SYNTAX_ERROR.search(detail)
-        return PocValidationResult(syntax_error is None, language, syntax_error.group(0) if syntax_error else "")
+    detail = "\n".join((done.stderr, done.stdout)).strip().replace(str(cwd) + os.sep, "")
     return PocValidationResult(done.returncode == 0, language, detail if done.returncode else "")
 
 
@@ -91,8 +97,15 @@ def validate_poc_code(code: str, language: str) -> PocValidationResult:
             elif lang == "rust":
                 cmd = ["rustc", "--edition", "2021", "--crate-type", "lib", "--emit", "metadata", name]
             else:
-                cmd = ["tsc", "--noEmit", "--allowJs", "--skipLibCheck", "--target", "es2022",
-                       "--module", "esnext", "--moduleResolution", "bundler", "--jsx", "preserve", name]
+                tsc = shutil.which("tsc")
+                if not tsc:
+                    return PocValidationResult(False, lang, "tsc not available", skipped=True)
+                # npm links the CLI on Unix and installs a command shim on Windows.
+                cli = Path(tsc).resolve()
+                package = cli.parent.parent if cli.parent.name == "bin" else cli.parent / "node_modules/typescript"
+                if cli.parent.name == ".bin":
+                    package = cli.parent.parent / "typescript"
+                cmd = ["node", str(Path(__file__).with_name("parse_typescript.cjs")), str(package), name]
             result = _compile(cmd, lang, root)
 
     LOGGER.info("[PoCValidator] %s: %s", lang, "ok" if result.ok else result.error[:300])

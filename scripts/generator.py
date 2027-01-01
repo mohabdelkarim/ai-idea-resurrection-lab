@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -101,6 +102,12 @@ def build_meta(issue: dict[str, Any], analysis: dict[str, Any], today: str, fold
         "original_url": str(issue.get("html_url", "")),
         "resurrection_slug": folder_name,
         "pipeline_version": PIPELINE_VERSION,
+        "evidence_level": "verified" if len(analysis.get("evidence", [])) >= 2 else "unchecked",
+        "checked_at": issue.get("checked_at", ""),
+        "refresh_failed": False,
+        "poc_check": analysis.get("poc_check", "not_requested"),
+        "evidence": analysis.get("evidence", []),
+        "discussion": {k: analysis.get(k, "") for k in ("why_it_died", "why_2026_changes_it", "modern_design")},
         "score_basis": dict(analysis.get("score_basis", {})),
         "evidence_count": len(analysis.get("evidence", [])),
         "upstream": {"state": "open", "created_at": str(issue.get("created_at", "")), "reason": "", "closed_at": "", "fixed_by": ""},
@@ -283,8 +290,16 @@ def write_rfc_md(folder: Path, analysis: dict[str, Any], issue_title: str) -> No
 def generate_resurrection(issue: dict[str, Any], analysis: dict[str, Any]) -> Path:
     base_folder = Path(RESURRECTION_BASE_FOLDER)
     folder = get_issue_folder(base_folder, issue)
-    folder.mkdir(parents=True, exist_ok=True)
+    base_folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=base_folder.parent) as tmp:
+        staged = Path(tmp) / folder.name
+        staged.mkdir()
+        _write_artifacts(staged, issue, analysis)
+        staged.rename(folder)
+    return folder
 
+
+def _write_artifacts(folder: Path, issue: dict[str, Any], analysis: dict[str, Any]) -> Path:
     today = datetime.now().strftime("%Y-%m-%d")
     issue_title = _sanitize(str(issue.get("title", "Untitled Issue")))
 

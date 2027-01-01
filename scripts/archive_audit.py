@@ -11,27 +11,32 @@ import logging
 import os
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from config import GRAVEYARD_FOLDER, RESURRECTION_BASE_FOLDER
 from poc_validator import normalize_code, validate_poc_code
 from stats import is_sourced
+from score_card import generate_for_resurrection
 from upstream import describe, fetch_statuses
 
 LOGGER = logging.getLogger(__name__)
-POC_CHECK_VERSION = 2
+POC_CHECK_VERSION = 3
 _BANNER = re.compile(r"<!-- STATUS -->.*?<!-- /STATUS -->\n\n", re.DOTALL)
 
 
 def build_banner(meta: dict[str, Any]) -> str:
     """Return the status banner, or an empty string for a sourced, open analysis."""
     status = meta.get("upstream") or {}
-    if is_sourced(meta) and status.get("state") != "closed":
+    if is_sourced(meta) and status.get("state") == "open" and not meta.get("refresh_failed"):
         return ""
     closed_on = f" on {status['closed_at'][:10]}" if status.get("closed_at") else ""
     fix = f" by [this change]({status['fixed_by']})" if status.get("fixed_by") else ""
     lines = [f"**Upstream status:** [{describe(status)}]({meta.get('original_url', '')}){closed_on}{fix}."]
+    if meta.get("refresh_failed"):
+        last = str(meta.get("checked_at") or "unknown")[:10]
+        lines.insert(0, f"**Refresh failed.** Last successful check: {last}. Status below may be outdated.")
     if not is_sourced(meta):
         lines.append(
             "**Archived.** Written by an LLM from memory, without source checks. "
@@ -55,6 +60,7 @@ def _check_poc(folder: Path, meta: dict[str, Any]) -> None:
     if len(code.splitlines()) > len(original.splitlines()) + 3:
         files[0].write_text(code, encoding="utf-8", newline="\n")
     result = validate_poc_code(code, language)
+    meta["poc_check"] = result.status
     if result.skipped:
         return
     meta["poc_validated"] = result.ok
@@ -77,9 +83,14 @@ def audit_resurrections(token: str) -> None:
         status = statuses.get((meta["repo"], int(meta["issue_number"])))
         if status:
             meta["upstream"] = status
+            meta["checked_at"] = datetime.now(timezone.utc).isoformat()
+        meta["refresh_failed"] = not bool(status)
+        meta.setdefault("evidence_level", "verified" if is_sourced(meta) else "unchecked")
         meta.setdefault("pipeline_version", 1)
         (folder / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=True), encoding="utf-8", newline="\n")
 
+        if is_sourced(meta):
+            generate_for_resurrection(folder, meta)
         page = folder / "analysis.md"
         if page.exists():
             text = _BANNER.sub("", page.read_text(encoding="utf-8"))
