@@ -58,6 +58,19 @@ Popular feature requests that are still open on GitHub and that nobody has touch
 
 {stats}
 
+## Quick tour
+
+Read the [passive event listeners analysis](resurrections/2026-12-22_react-react_6436/analysis.md), then compare the proposed behavior with the original thread.
+
+<details>
+<summary>Preview AI Idea Resurrection Lab</summary>
+
+![AI Idea Resurrection Lab interface](.github/tour.jpg)
+
+</details>
+
+To follow new software releases alongside long-running requests, read [NexusFeed](https://github.com/mohabdelkarim/NexusFeed).
+
 ## How it works
 
 1. **Scan.** Search {repo_count} well-known repositories for open issues with 20+ reactions and no activity for 12 months.
@@ -99,6 +112,12 @@ PoC checks use `tsc`, `go` and `rustc` when installed. See [CONTRIBUTING.md](CON
 Built by [Mo Abdelkarim](https://github.com/mohabdelkarim), software engineer ([LinkedIn](https://www.linkedin.com/in/mohamed-abdelkarim-56771b316/)). I also write [AI Tool Drop](https://mohaabdelkarim.gumroad.com/l/ai-tool-drop), a free weekly newsletter that tests one AI tool per issue.
 
 {footer}
+
+## Scheduled publishing
+
+Scheduled Git writes require the repository secret `PUSH_TOKEN`. The workflow checks the account, primary verified email, remote and branch before publishing through the GitHub CLI. A missing or mismatched credential stops publication. Checkout credentials are never reused for pushes.
+
+For a fork, review the repository and owner checks in the workflow and `.github/owner-git.sh` before enabling scheduled writes. Use a token limited to the intended repository with Contents read/write and Email addresses read. Grant issue or pull request permissions only if you use those features.
 """
 
 

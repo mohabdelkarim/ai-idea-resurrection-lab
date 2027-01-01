@@ -21,6 +21,19 @@ Adding a general passive option remains relevant to give developers fine‑grain
 |:---:|:---:|:---:|:---:|:---:|
 | 1 | 1 | 1 | 0 | 213 |
 
+## Quick tour
+
+Read the [passive event listeners analysis](resurrections/2026-12-22_react-react_6436/analysis.md), then compare the proposed behavior with the original thread.
+
+<details>
+<summary>Preview AI Idea Resurrection Lab</summary>
+
+![AI Idea Resurrection Lab interface](.github/tour.jpg)
+
+</details>
+
+To follow new software releases alongside long-running requests, read [NexusFeed](https://github.com/mohabdelkarim/NexusFeed).
+
 ## How it works
 
 1. **Scan.** Search 56 well-known repositories for open issues with 20+ reactions and no activity for 12 months.
