@@ -31,16 +31,34 @@ MIN_QUOTE_CHARS = 12
 MIN_CITATIONS = 2
 
 
-_ISSUE_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/issues/(\d+)")
+_ISSUE_URL = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/issues/(\d+)")
 
 
-def referenced_issues(texts: list[str], number: int) -> list[int]:
-    """Issue numbers linked from the thread, latest first, without the issue itself.
+def referenced_issues(texts: list[str], repo: str, number: int, token: str) -> list[int]:
+    """Issues of this repository linked from the thread, latest first, without the issue itself.
 
-    Only the number is used, so links that predate a repository rename still work.
+    Links are compared by repository id, so ones that predate a rename still count,
+    while the same number in another project never does.
     """
-    found = [int(match) for text in texts for match in _ISSUE_URL.findall(str(text))]
-    return [n for n in dict.fromkeys(reversed(found)) if n != number][:MAX_REFERENCED]
+    ids: dict[str, Any] = {}
+
+    def repo_id(name: str) -> Any:
+        if name not in ids:
+            ids[name] = (_get(f"/repos/{name}", token) or {}).get("id")
+        return ids[name]
+
+    current = repo.lower()
+    found: list[int] = []
+    links = [link for text in texts for link in _ISSUE_URL.findall(str(text))]
+    for name, linked in reversed(links):
+        name, linked = name.lower(), int(linked)
+        if linked == number or linked in found:
+            continue
+        if name == current or (repo_id(name) is not None and repo_id(name) == repo_id(current)):
+            found.append(linked)
+            if len(found) == MAX_REFERENCED:
+                break
+    return found
 
 
 def _referenced_source(repo: str, number: int, index: int, token: str) -> Source | None:
@@ -158,7 +176,7 @@ def collect_sources(issue: dict[str, Any], token: str) -> tuple[list[Source], in
 
     # Discussions often move to another issue; without it the analysis misses what happened.
     texts = [str(c.get("body") or "") for c in comments]
-    for index, ref in enumerate(referenced_issues(texts, number), start=1):
+    for index, ref in enumerate(referenced_issues(texts, repo, number, token), start=1):
         source = _referenced_source(repo, ref, index, token)
         if source:
             sources.append(source)

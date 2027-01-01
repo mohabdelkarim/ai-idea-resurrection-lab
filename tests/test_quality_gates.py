@@ -363,6 +363,32 @@ def test_source_ids_never_reach_the_page() -> None:
     assert _strip_source_ids("Call passive() (optional).") == "Call passive() (optional)."
 
 
-def test_follow_up_issues_are_found_across_renames() -> None:
+def _fake_repo_ids(monkeypatch, ids: dict[str, int]) -> None:
+    def fake_get(path, token, params=None):
+        name = path.removeprefix("/repos/").lower()
+        return {"id": ids[name]} if name in ids else None
+
+    monkeypatch.setattr("grounding._get", fake_get)
+
+
+def test_follow_up_issues_are_found_across_renames(monkeypatch) -> None:
+    _fake_repo_ids(monkeypatch, {"react/react": 1, "facebook/react": 1})
     texts = ["see https://github.com/facebook/react/issues/6436", "Filed https://github.com/facebook/react/issues/19651 now"]
-    assert referenced_issues(texts, 6436) == [19651]
+    assert referenced_issues(texts, "react/react", 6436, "t") == [19651]
+
+
+def test_links_to_other_repositories_are_ignored(monkeypatch) -> None:
+    _fake_repo_ids(monkeypatch, {"react/react": 1, "facebook/react": 1, "atlassian/react-beautiful-dnd": 2})
+    texts = [
+        "https://github.com/atlassian/react-beautiful-dnd/issues/413",
+        "https://github.com/facebook/react/issues/19651",
+        "https://github.com/gone/deleted/issues/7",
+        "https://github.com/atlassian/react-beautiful-dnd/issues/19000",
+    ]
+    assert referenced_issues(texts, "react/react", 6436, "t") == [19651]
+
+
+def test_same_number_elsewhere_does_not_hide_the_local_issue(monkeypatch) -> None:
+    _fake_repo_ids(monkeypatch, {"react/react": 1, "facebook/jsx": 3})
+    texts = ["https://github.com/React/react/issues/65", "https://github.com/facebook/jsx/issues/65"]
+    assert referenced_issues(texts, "react/react", 6436, "t") == [65]
