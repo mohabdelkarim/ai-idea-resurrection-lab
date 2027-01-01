@@ -35,4 +35,4 @@ Having the kubernetes interanal network available on the monitoring server is no
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -37,4 +37,4 @@ Each quote below was checked against the linked source when this page was genera
 | Compiled PoC | {has_poc} |
 | RFC | {has_rfc} |
 
-*Written by an LLM from the sources above and published by {bot_name}. It can still be wrong, so check before acting on it.*
+*Written by an LLM from the sources above. It can still be wrong, so check before acting on it.*

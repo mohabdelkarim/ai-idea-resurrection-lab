@@ -54,4 +54,4 @@ Moving data fetching up is not a good recommendation, since it goes ag
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

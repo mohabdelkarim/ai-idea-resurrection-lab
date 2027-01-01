@@ -33,4 +33,4 @@ There are probably all sorts of optimisations like this we could perform. Might 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

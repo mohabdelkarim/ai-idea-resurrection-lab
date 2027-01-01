@@ -23,4 +23,4 @@ In the example above the `EXPIRE` command sets an expiration time of 10 seconds 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

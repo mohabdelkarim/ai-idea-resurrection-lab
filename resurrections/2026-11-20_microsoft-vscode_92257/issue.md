@@ -63,4 +63,4 @@ OS version: Windows_NT x64 10.0.18362
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

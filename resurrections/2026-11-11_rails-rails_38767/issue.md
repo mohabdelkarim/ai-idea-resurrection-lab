@@ -23,4 +23,4 @@ Also, because of Webpack, Rails now depend on having a JS runtime on your comput
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

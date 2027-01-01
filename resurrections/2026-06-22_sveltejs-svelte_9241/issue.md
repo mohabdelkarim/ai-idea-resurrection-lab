@@ -62,4 +62,4 @@ nice to have
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

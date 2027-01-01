@@ -20,4 +20,4 @@ Currently we have ability to use WebUSB, WebSerial and WebHID in web extensions.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

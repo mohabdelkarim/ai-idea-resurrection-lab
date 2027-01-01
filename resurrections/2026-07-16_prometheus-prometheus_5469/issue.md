@@ -24,4 +24,4 @@ Can we please discuss this topic, and possibly document our conclusions in the r
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

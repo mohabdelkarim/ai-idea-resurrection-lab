@@ -17,4 +17,4 @@ An additional `word` option to the `--wrap` flag would be great to avoid splitti
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

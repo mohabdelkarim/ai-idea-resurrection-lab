@@ -64,4 +64,4 @@ kubectl run -it --rm --restart=Never --filename pod.json
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

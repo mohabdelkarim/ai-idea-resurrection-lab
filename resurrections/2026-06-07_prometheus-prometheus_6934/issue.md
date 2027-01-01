@@ -78,4 +78,4 @@ This is what happends during the start after 10+- minutes:
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

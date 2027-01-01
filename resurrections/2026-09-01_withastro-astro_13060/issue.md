@@ -91,4 +91,4 @@ To allow this host, add "yourhostname" to `preview.allowedHosts` in vite.config.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

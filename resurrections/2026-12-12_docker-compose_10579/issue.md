@@ -29,4 +29,4 @@ I don't use Macs but I have a similar issue with my Raptor CS Talos 2 ppc64le (I
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

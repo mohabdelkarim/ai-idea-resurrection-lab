@@ -45,4 +45,4 @@ The new workflow is:
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

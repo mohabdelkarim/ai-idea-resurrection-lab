@@ -43,4 +43,4 @@ I propose the introduction of a feature that allows DaemonSets to dynamically al
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -15,4 +15,4 @@ I'd like to propose that [zsh-docker-aliases](https://github.com/akarzim/zsh-doc
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

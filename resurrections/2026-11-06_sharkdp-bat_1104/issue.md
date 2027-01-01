@@ -24,4 +24,4 @@ I'd be happy to help if this would seem reasonable.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

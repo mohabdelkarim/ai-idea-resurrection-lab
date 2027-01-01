@@ -56,4 +56,4 @@ By teaching Terraform to identify the problem and propose a solution itself, Ter
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

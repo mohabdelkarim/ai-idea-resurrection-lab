@@ -25,4 +25,4 @@ I am new to Vite's codebase but with some pointers about where to start would be
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

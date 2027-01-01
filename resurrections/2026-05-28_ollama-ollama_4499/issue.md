@@ -15,4 +15,4 @@ https://huggingface.co/google/paligemma-3b-pt-224
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -17,4 +17,4 @@ EDIT: It probably won't be an web-based API in Prometheus, but a command-line to
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

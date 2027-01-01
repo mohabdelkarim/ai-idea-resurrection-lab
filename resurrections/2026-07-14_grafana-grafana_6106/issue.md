@@ -24,4 +24,4 @@ Please add support for error bars in graphs. The ability to show configurable si
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

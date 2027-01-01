@@ -21,4 +21,4 @@ Their implementation can be found at https://github.com/huggingface/diffusers/pu
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

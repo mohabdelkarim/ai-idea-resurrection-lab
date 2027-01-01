@@ -35,4 +35,4 @@ What's even more interesting is that the https://remix.run site doesn't have thi
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

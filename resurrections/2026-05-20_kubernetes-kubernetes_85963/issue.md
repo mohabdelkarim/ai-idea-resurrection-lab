@@ -54,4 +54,4 @@ Prevent secrets from being accessed by some subject in a namespace and have acce
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

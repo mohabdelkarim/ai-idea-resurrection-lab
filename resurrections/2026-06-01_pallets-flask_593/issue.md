@@ -32,4 +32,4 @@ class Blueprint(object):
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

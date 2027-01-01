@@ -85,4 +85,4 @@ My argument is that `if (message.type === 'text')` should be consid
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

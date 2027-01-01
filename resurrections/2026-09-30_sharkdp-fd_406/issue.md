@@ -24,4 +24,4 @@ I can imagine that there are other use cases where you would want to print the m
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

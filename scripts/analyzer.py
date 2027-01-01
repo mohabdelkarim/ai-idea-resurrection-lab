@@ -274,6 +274,8 @@ RULES
 6. effort_hours: your estimate for this change including tests and docs.
    effort_justification: one sentence naming the parts that drive it.
 7. technology_tags: 3 to 6 lowercase tags, the first being the main language.
+8. Write plain, short sentences, as one developer explaining it to another.
+   No hype and no filler such as "remains relevant" or "fine-grained control".
 
 Return ONLY this JSON object, without markdown fences:
 {

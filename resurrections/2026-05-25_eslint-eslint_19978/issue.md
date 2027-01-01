@@ -50,4 +50,4 @@ The goal is to keep teams aware of lingering tech debt without reintroducing ful
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -45,4 +45,4 @@ Even with less discrete data, such as CPU usage, the graph jumps every 5 seconds
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

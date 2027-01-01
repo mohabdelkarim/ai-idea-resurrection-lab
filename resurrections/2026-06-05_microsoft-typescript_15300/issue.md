@@ -46,4 +46,4 @@ Variable `error` of type `doesNotWork` can't be assigned to y
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

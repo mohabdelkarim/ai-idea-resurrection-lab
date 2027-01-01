@@ -32,4 +32,4 @@ Docker Compose version v2.10.2
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

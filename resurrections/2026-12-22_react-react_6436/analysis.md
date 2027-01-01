@@ -60,4 +60,4 @@ Each quote below was checked against the linked source when this page was genera
 | Compiled PoC | No |
 | RFC | No |
 
-*Written by an LLM from the sources above and published by Resurrection Bot. It can still be wrong, so check before acting on it.*
+*Written by an LLM from the sources above. It can still be wrong, so check before acting on it.*

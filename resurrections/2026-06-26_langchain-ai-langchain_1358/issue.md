@@ -31,4 +31,4 @@ ValueError: Could not parse LLM output: Assistant, how can I help you today?`
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

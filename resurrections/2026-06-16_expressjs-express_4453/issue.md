@@ -15,4 +15,4 @@ It would be great to be able to override the [`JSON.stringify`](https://github.c
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

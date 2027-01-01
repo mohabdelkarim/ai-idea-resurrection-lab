@@ -23,4 +23,4 @@ From what I can tell from other issues, using window managers as a replacement f
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

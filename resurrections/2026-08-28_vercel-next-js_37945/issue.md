@@ -62,4 +62,4 @@ https://github.com/pekarja5/next-isr-cache
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

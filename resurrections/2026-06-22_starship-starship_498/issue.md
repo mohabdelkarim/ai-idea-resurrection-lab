@@ -33,4 +33,4 @@ A module is right-aligned if `alignment = "right"`, and there's a `line_break` m
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

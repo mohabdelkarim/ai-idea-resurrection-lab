@@ -74,4 +74,4 @@ Processing by TestsController#create as HTML
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

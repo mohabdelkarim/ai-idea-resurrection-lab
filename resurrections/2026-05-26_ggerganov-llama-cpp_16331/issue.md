@@ -32,4 +32,4 @@ VLLM code is here for reference: https://github.com/vllm-project/vllm/pull/25896
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -26,4 +26,4 @@ I open this for general tracking and to let people know there is some code that 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

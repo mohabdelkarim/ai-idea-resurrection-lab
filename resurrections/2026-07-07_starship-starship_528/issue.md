@@ -59,4 +59,4 @@ Nerd Fonts shows a prompt with PowerLine on [the home page](https://www.nerdfont
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

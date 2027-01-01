@@ -26,4 +26,4 @@ What do you think? If you think this is a good idea, what kind of feature reques
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

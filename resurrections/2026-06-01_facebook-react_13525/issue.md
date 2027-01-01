@@ -40,4 +40,4 @@ There are a few different things that make up our current plan. We might add or 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

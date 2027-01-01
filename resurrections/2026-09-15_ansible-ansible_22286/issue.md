@@ -27,4 +27,4 @@ see also: https://github.com/ansible/ansible/issues/1476
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

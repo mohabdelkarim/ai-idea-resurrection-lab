@@ -25,4 +25,4 @@ I'll start to hack a prototype together, and I'm really curious as what people t
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

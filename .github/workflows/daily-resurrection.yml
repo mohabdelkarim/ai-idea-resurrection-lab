@@ -72,9 +72,9 @@ jobs:
           git add resurrections graveyard stats README.md
           if git diff --cached --quiet; then exit 0; fi
           if [ -n "$ISSUE_NUMBER" ]; then
-            git commit -m "feat(resurrection): analyse $ISSUE_REPO#$ISSUE_NUMBER" -m "$ISSUE_TITLE" -m "$ISSUE_URL"
+            git commit -m "Add analysis of $ISSUE_REPO issue $ISSUE_NUMBER" -m "$ISSUE_TITLE"
           else
-            git commit -m "chore(archive): refresh upstream status"
+            git commit -m "Update the status of archived issues"
           fi
           git pull --rebase origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

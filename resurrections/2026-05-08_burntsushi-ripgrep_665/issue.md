@@ -15,4 +15,4 @@ Printing file paths as `file` URLs is very handy since you can click on them and
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

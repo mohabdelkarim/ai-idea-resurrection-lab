@@ -21,4 +21,4 @@ It would be really amazing to have such a feature ;)
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -51,4 +51,4 @@ I paste full page screenshot with tens of panels fairly regularly and this break
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

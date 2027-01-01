@@ -57,4 +57,4 @@ _(sorry for not using the issue templates - I wasn't sure whether this would cou
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

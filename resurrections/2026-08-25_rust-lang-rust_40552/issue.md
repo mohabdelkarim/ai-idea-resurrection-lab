@@ -44,4 +44,4 @@ And for helping debuggers, all paths in debugging information won't be modified.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -28,4 +28,4 @@ Most umd patterns have a third fallback that allows exporting to the window.name
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

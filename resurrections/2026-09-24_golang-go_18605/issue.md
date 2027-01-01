@@ -62,4 +62,4 @@ func list(paths ...string) {
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

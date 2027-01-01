@@ -16,4 +16,4 @@ When creating a dashboard for RED metrics of various different subsystems, it'd 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

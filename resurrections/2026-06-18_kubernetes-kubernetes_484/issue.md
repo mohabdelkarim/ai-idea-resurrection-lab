@@ -26,4 +26,4 @@ Some more information on socket activation:
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

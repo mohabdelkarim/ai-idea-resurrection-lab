@@ -77,4 +77,4 @@ initialization of the runtime(s) would be performed via the wasm module's [start
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

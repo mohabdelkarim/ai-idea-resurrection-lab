@@ -26,4 +26,4 @@ An explicit toggle/setting to enforce local-only operation would provide additio
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

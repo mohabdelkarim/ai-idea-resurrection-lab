@@ -31,4 +31,4 @@ One key feature of `ollama-webui` is its ability to have users, but without LDAP
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

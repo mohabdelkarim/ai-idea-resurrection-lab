@@ -19,4 +19,4 @@ Is there any plan for docker-compose to support this engine ?
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

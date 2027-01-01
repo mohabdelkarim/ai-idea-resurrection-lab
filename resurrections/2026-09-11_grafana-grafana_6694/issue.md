@@ -31,4 +31,4 @@ Is there any forecast of a datasource for this?
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

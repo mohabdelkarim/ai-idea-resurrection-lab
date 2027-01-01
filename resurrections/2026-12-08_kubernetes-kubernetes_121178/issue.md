@@ -23,4 +23,4 @@ Keep EBS volumes tags up-to-date, when using volumeClaimTemplates to create PVC/
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

@@ -35,4 +35,4 @@ Create a livenessProbe and be :disappointed:  that `HEAD` requests aren't availa
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

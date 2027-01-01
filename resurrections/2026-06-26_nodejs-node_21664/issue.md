@@ -41,4 +41,4 @@ And for my particular case, there are a few constraints:
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

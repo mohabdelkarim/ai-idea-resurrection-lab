@@ -24,4 +24,4 @@ in go get tool. It will be very helpful for gophers with slow internet access.
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

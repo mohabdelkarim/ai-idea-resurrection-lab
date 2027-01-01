@@ -98,4 +98,4 @@ Make sure @saas-ui/react@1.2.x is installed (not 1.3)
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

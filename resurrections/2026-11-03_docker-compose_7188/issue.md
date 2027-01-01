@@ -111,4 +111,4 @@ Services fail to start and a port conflict error
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

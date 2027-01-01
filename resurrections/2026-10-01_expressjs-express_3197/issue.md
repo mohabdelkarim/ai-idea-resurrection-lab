@@ -29,4 +29,4 @@ https://bugs.webkit.org/show_bug.cgi?id=167497
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

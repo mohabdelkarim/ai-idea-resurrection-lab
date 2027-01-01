@@ -42,4 +42,4 @@ To make the icon more legible on a variety of backgrounds (from the desktop to t
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

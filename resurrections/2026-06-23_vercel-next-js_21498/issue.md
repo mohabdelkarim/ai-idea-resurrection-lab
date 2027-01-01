@@ -80,4 +80,4 @@ See description - make sure to open each URL in a new incognito window to avoid 
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

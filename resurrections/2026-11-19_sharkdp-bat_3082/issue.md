@@ -23,4 +23,4 @@ I believe it’s time to bring **Bat** and **Catppuccin** together! 👍
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

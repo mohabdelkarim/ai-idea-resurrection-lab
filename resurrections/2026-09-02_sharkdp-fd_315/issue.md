@@ -15,4 +15,4 @@ I'd like to be able to search for multiple patterns, like with grep's -e argumen
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

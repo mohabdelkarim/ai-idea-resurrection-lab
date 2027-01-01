@@ -24,4 +24,4 @@ Note 2: If you already have a code instance running without administrator runnin
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*

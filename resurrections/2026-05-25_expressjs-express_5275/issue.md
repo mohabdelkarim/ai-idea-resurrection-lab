@@ -17,4 +17,4 @@ https://developer.chrome.com/docs/privacy-sandbox/third-party-cookie-phase-out/#
 
 ---
 
-*Resurrected by Resurrection Bot 🧬*
+*Copied from the GitHub issue.*
