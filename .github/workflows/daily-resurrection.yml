@@ -15,47 +15,31 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: resurrection-${{ github.ref }}
 
 jobs:
-  # Never push as github-actions[bot]: without the owner's token, nothing runs.
-  gate:
-    runs-on: ubuntu-latest
-    permissions: {}
-    outputs:
-      ok: ${{ steps.check.outputs.ok }}
-    steps:
-      - id: check
-        env:
-          TOKEN: ${{ secrets.PUSH_TOKEN }}
-          OWNER: ${{ github.repository_owner }}
-        run: |
-          if [ "$OWNER" = "mohabdelkarim" ] && [ -z "$TOKEN" ]; then
-            echo "::warning::Paused. Add the PUSH_TOKEN secret, so that pushes are not made by github-actions[bot]."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          fi
-
   resurrect:
-    needs: gate
-    if: needs.gate.outputs.ok == 'true'
+    if: github.repository == 'mohabdelkarim/ai-idea-resurrection-lab' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          token: ${{ secrets.PUSH_TOKEN || github.token }}
-      - uses: actions/setup-python@v7
+          persist-credentials: false
+      - name: Verify publishing identity
+        env:
+          GH_TOKEN: ${{ secrets.PUSH_TOKEN }}
+        run: bash .github/owner-git.sh
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
           cache: pip
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: stable
           cache: false
@@ -64,7 +48,6 @@ jobs:
       - name: Toolchain versions
         run: tsc --version && go version && rustc --version
 
-      # Commits pushed by this job do not trigger CI, so the gate runs here.
       - name: Tests
         run: ruff check scripts tests && pytest -q
 
@@ -82,9 +65,10 @@ jobs:
       # A failed analysis must not discard the refreshed statuses; the job still ends red.
       - name: Commit and push
         if: ${{ success() || steps.analyse.outcome == 'failure' }}
+        env:
+          GH_TOKEN: ${{ secrets.PUSH_TOKEN }}
         run: |
-          git config user.name "MOHAbdelkarim"
-          git config user.email "mohaabdelkarim2@gmail.com"
+          source .github/owner-git.sh
           git add resurrections graveyard stats README.md
           if git diff --cached --quiet; then exit 0; fi
           if [ -n "$ISSUE_NUMBER" ]; then
