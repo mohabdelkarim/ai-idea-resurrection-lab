@@ -88,13 +88,13 @@ jobs:
       - id: package
         env:
           ANALYSIS: ${{ steps.analyse.outcome }}
+          REPORTED: ${{ steps.analyse.outputs.outcome }}
           PREVIEW: ${{ inputs.dry_run }}
         run: |
           python scripts/site_generator.py --out _site
           git add -- resurrections graveyard stats README.md
-          outcome=refreshed
-          if [[ -n "$ISSUE_NUMBER" ]]; then outcome=analysed; fi
-          if [[ "$ANALYSIS" == failure ]]; then outcome=failed; fi
+          outcome="${REPORTED:-refreshed}"
+          if [[ "$ANALYSIS" == failure && "$outcome" != provider_unavailable ]]; then outcome=failed; fi
           echo "outcome=$outcome" >> "$GITHUB_OUTPUT"
           echo "Generation result: $outcome. Preview: $PREVIEW" >> "$GITHUB_STEP_SUMMARY"
           if ! git diff --cached --quiet; then
@@ -155,9 +155,11 @@ jobs:
 
   analysis_failure:
     needs: generate
-    if: needs.generate.outputs.outcome == 'failed'
+    if: needs.generate.outputs.outcome == 'failed' || needs.generate.outputs.outcome == 'provider_unavailable'
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo "Analysis failed. See generation logs." >> "$GITHUB_STEP_SUMMARY"
+      - env:
+          RESULT: ${{ needs.generate.outputs.outcome }}
+        run: |
+          echo "Analysis did not run to the end: $RESULT. See generation logs." >> "$GITHUB_STEP_SUMMARY"
           exit 1

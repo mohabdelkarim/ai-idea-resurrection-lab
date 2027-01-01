@@ -209,3 +209,46 @@ def test_unsafe_url_or_slug_is_rejected():
     for change in ({"original_url": "javascript:void(0)"}, {"resurrection_slug": "../outside"}):
         with pytest.raises(ValueError):
             site_generator.site_entry(dict(meta, **change))
+
+
+def _reject(client, system, prompt, budget, label):
+    return {"status": "delivered", "demo": False, "reason": "Shipped already."}
+
+
+def _marked() -> list[dict]:
+    return [i for f in Path("graveyard").glob("*.json") for i in json.loads(f.read_text(encoding="utf-8"))
+            if i.get("quality_rejected")]
+
+
+def test_successful_run_reports_analysed():
+    with demo.sandbox():
+        assert runner.run_pipeline() == "analysed"
+
+
+def test_rejected_run_keeps_the_rejection():
+    with demo.sandbox(), patch("analyzer._call_api", _reject):
+        assert runner.run_pipeline() == "rejected"
+        assert len(_marked()) == 1
+        assert not list(Path("resurrections").glob("*/meta.json"))
+
+
+def test_run_without_candidates_is_not_a_failure():
+    with demo.sandbox(), patch("scanner.get_repo_issues", lambda repo, token: []):
+        assert runner.run_pipeline() == "no_candidate"
+
+
+def test_provider_outage_is_reported_and_rejects_nothing():
+    outage = analyzer.ProviderUnavailable("quota")
+    with demo.sandbox(), patch("analyzer._call_api", side_effect=outage):
+        assert runner.run_pipeline() == "provider_unavailable"
+        assert not _marked()
+
+
+def test_exhausted_retries_are_a_provider_outage():
+    error = RuntimeError("busy")
+    error.status_code = 503
+    error.response = Mock(headers={"retry-after": "1"})
+    client = Mock()
+    client.chat.completions.create.side_effect = error
+    with patch("analyzer.time.sleep"), pytest.raises(analyzer.ProviderUnavailable):
+        analyzer._call_api(client, "system", "prompt", 100, "test")

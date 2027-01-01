@@ -42,6 +42,18 @@ class AnalysisRejected(Exception):
         super().__init__(reason)
 
 
+class ProviderUnavailable(RuntimeError):
+    """The model provider refused or kept failing; no issue is judged by this."""
+
+
+class NoPublication(RuntimeError):
+    """A healthy run with nothing to publish."""
+
+    def __init__(self, outcome: str) -> None:
+        self.outcome = outcome
+        super().__init__(outcome)
+
+
 _TAGS_LOWER = {tag.lower(): tag for tag in APPROVED_TECHNOLOGY_TAGS}
 
 # Maps repo slug → the language its codebase is written in.
@@ -690,11 +702,13 @@ def _call_api(
             last_error = err
             delay = retry_delay(err, attempt)
             if delay is None:
-                raise RuntimeError(f"{call_label}: provider refused request or quota exhausted, defer run") from err
+                raise ProviderUnavailable(f"{call_label}: provider refused request or quota exhausted, defer run") from err
             if attempt < MAX_RETRIES:
                 LOGGER.warning("[API %s] Retry after %ss, attempt %d", call_label, delay, attempt)
                 time.sleep(delay)
 
+    if not isinstance(last_error, ValueError):  # JSONDecodeError is a ValueError
+        raise ProviderUnavailable(f"{call_label}: provider kept failing: {last_error}") from last_error
     raise ValueError(f"All {MAX_RETRIES} attempts failed for {call_label}: {last_error}")
 
 
@@ -1057,8 +1071,10 @@ def analyze() -> str:
     Run the full analysis pipeline for one unresurrected issue.
 
     Returns:
-        The absolute path (str) of the temp JSON file written,
-        or an empty string if no issue was found to process.
+        The absolute path (str) of the temp JSON file written.
+
+    Raises:
+        NoPublication: nothing was eligible, or every candidate was rejected.
     """
     from config import GRAVEYARD_FOLDER, RESURRECTION_BASE_FOLDER
     from scanner import (
@@ -1224,7 +1240,7 @@ def analyze() -> str:
         "[Analyzer] No unresurrected issues found in graveyard "
         "(all repos in cooldown or exhausted)."
     )
-    return ""
+    raise NoPublication("rejected" if attempts else "no_candidate")
 
 
 def _load_already_resurrected_keys(resurrection_base: str) -> set[tuple[str, int]]:

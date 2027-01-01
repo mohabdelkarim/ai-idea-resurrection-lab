@@ -51,8 +51,9 @@ def response(client, system, prompt, budget, label):
     }
 
 
-def replay(out: Path) -> None:
-    out = out.resolve()
+@contextlib.contextmanager
+def sandbox():
+    """A temporary checkout with GitHub and the model replaced by fixtures."""
     with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp), contextlib.ExitStack() as stack:
         shutil.copytree(ROOT / "templates", "templates")
         stack.enter_context(patch.dict(os.environ, {"GITHUB_TOKEN": "fixture", "GROQ_API_KEY": "fixture"}, clear=True))
@@ -64,6 +65,12 @@ def replay(out: Path) -> None:
             "analyzer._call_api": response, "analyzer.Groq": Mock(),
         }.items():
             stack.enter_context(patch(name, value))
+        yield
+
+
+def replay(out: Path) -> None:
+    out = out.resolve()
+    with sandbox():
         run_pipeline()
         meta = next(Path("resurrections").glob("*/meta.json"))
         assert json.loads(meta.read_text(encoding="utf-8"))["evidence_count"] == 2

@@ -35,13 +35,15 @@ def test_gate(tmp_path, token, owner, ok):
         assert "Paused" in (tmp_path / "summary").read_text()
 
 
-@pytest.mark.parametrize("analysis,number,outcome", [
-    ("skipped", "", "refreshed"), ("success", "", "refreshed"),
-    ("failure", "", "failed"), ("success", "123", "analysed"),
+@pytest.mark.parametrize("analysis,reported,outcome", [
+    ("skipped", "", "refreshed"), ("success", "refreshed", "refreshed"),
+    ("success", "analysed", "analysed"), ("success", "rejected", "rejected"),
+    ("success", "no_candidate", "no_candidate"),
+    ("failure", "provider_unavailable", "provider_unavailable"), ("failure", "", "failed"),
 ])
-def test_package_outcome(tmp_path, analysis, number, outcome):
+def test_package_outcome(tmp_path, analysis, reported, outcome):
     script = 'git() { echo "$*" >> commands; return 0; }\npython() { return 0; }\n' + snippet("- id: package")
-    result = execute(tmp_path, script, ANALYSIS=analysis, ISSUE_NUMBER=number, PREVIEW="true")
+    result = execute(tmp_path, script, ANALYSIS=analysis, REPORTED=reported, PREVIEW="true")
     assert result.returncode == 0, result.stderr
     assert (tmp_path / "out").read_text().strip() == f"outcome={outcome}"
     assert (tmp_path / "commands").read_text().splitlines() == [

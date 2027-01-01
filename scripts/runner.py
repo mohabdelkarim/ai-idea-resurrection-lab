@@ -39,15 +39,13 @@ def validate_env() -> None:
     sys.exit(1)
 
 
-def export_to_github_env(key: str, value: str) -> None:
-    env_file = os.environ.get("GITHUB_ENV", "")
-    if not env_file:
-        return
-    safe_value = value.replace("\r", " ").replace("\n", " ").strip()
-    path = Path(env_file)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(f"{key}={safe_value}\n")
+def report_outcome(outcome: str) -> None:
+    """Tell the workflow how the run ended."""
+    LOGGER.info("Run outcome: %s", outcome)
+    output = os.environ.get("GITHUB_OUTPUT", "")
+    if output:
+        with Path(output).open("a", encoding="utf-8") as handle:
+            handle.write(f"outcome={outcome}\n")
 
 
 def count_todays_resurrections() -> int:
@@ -77,8 +75,6 @@ def _analyse() -> Path:
 
     scan_issues()
     path = analyze()
-    if not path:
-        raise RuntimeError("No eligible issue passed analysis")
     folder = generate(path)
     meta = load_generated_meta(str(folder))
     mark_resurrected(meta["repo"], meta["issue_number"])
@@ -89,11 +85,11 @@ def _analyse() -> Path:
     return folder
 
 
-def _promote(root: Path, work: Path, folder: Path) -> None:
-    """Only replace complete outputs. Restore the pre-analysis refresh on I/O failure."""
+def _promote(root: Path, work: Path, folder: Path | None) -> None:
+    """Only replace complete outputs; without a folder, only the graveyard records. Restore the pre-analysis refresh on I/O failure."""
     backup = work / "backup"
-    files = [Path("README.md")]
-    for directory in ("stats", "graveyard"):
+    files = [Path("README.md")] if folder else []
+    for directory in ("stats", "graveyard") if folder else ("graveyard",):
         files.extend(p.relative_to(work) for p in (work / directory).glob("*.json"))
     replaced = []
     try:
@@ -107,8 +103,9 @@ def _promote(root: Path, work: Path, folder: Path) -> None:
             dest.parent.mkdir(parents=True, exist_ok=True)
             (work / relative).replace(dest)
             replaced.append(relative)
-        (root / folder).parent.mkdir(parents=True, exist_ok=True)
-        (work / folder).rename(root / folder)
+        if folder:
+            (root / folder).parent.mkdir(parents=True, exist_ok=True)
+            (work / folder).rename(root / folder)
     except OSError:
         for relative in reversed(replaced):
             if (backup / relative).exists():
@@ -118,11 +115,14 @@ def _promote(root: Path, work: Path, folder: Path) -> None:
         raise
 
 
-def run_pipeline() -> None:
+def run_pipeline() -> str:
+    """Return analysed, refreshed, rejected, no_candidate or provider_unavailable."""
+    from analyzer import NoPublication, ProviderUnavailable
+
     if (count_todays_resurrections() >= MAX_DAILY_RESURRECTIONS
             and os.environ.get("ALLOW_EXTRA", "").lower() != "true"):
         LOGGER.info("Daily cap reached, no new publication")
-        return
+        return "refreshed"
     root = Path.cwd()
     with tempfile.TemporaryDirectory(dir=root, prefix=".lab-") as tmp:
         work = Path(tmp)
@@ -131,11 +131,17 @@ def run_pipeline() -> None:
                 shutil.copytree(root / directory, work / directory)
             else:
                 (work / directory).mkdir()
+        folder, outcome = None, "analysed"
         with contextlib.chdir(work):
-            folder = _analyse()
-            meta = load_generated_meta(str(folder))
+            try:
+                folder = _analyse()
+            except NoPublication as result:
+                outcome = result.outcome
+            except ProviderUnavailable as error:
+                LOGGER.error("%s", error)
+                outcome = "provider_unavailable"
         _promote(root, work, folder)
-    export_to_github_env("ISSUE_NUMBER", str(int(meta["issue_number"])))
+    return outcome
 
 
 if __name__ == "__main__":
@@ -145,4 +151,7 @@ if __name__ == "__main__":
         if local.get(key):
             os.environ.setdefault(key, local[key])
     validate_env()
-    run_pipeline()
+    result = run_pipeline()
+    report_outcome(result)
+    if result == "provider_unavailable":
+        sys.exit(1)
