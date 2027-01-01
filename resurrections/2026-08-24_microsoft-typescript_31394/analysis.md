@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/31394) on 2024-03-06.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Add a new `type Awaitable<T> = T | PromiseLike<T>`
@@ -37,7 +37,3 @@ Implement Awaitable<T> as a global type alias in lib.es2020.promise.d.ts, extend
 | 💀 Year Abandoned | 2024 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

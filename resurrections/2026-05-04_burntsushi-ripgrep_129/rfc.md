@@ -17,7 +17,3 @@
 
    ## Unresolved Questions
    One unresolved question is how to handle cases where the matched text is near the end of a very long line. Should the truncation algorithm prioritize preserving the matched text or the surrounding context?
-
----
-
-*Drafted by an LLM.*

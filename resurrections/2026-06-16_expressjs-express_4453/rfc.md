@@ -78,7 +78,3 @@ Unresolved Questions
 - How will we handle errors thrown by custom stringifiers?
 
 - What are the use cases for custom stringifiers, and how will we document them?
-
----
-
-*Drafted by an LLM.*

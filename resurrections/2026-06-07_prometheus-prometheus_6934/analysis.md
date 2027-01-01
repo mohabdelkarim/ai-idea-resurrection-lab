@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/prometheus/prometheus/issues/6934) on 2025-07-29.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 >
 > The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
@@ -39,7 +39,3 @@ To address this issue, we can redesign the WAL segment loading process to utiliz
 | 💀 Year Abandoned | 2020 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

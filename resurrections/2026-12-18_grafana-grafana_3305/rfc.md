@@ -46,7 +46,3 @@ Unresolved Questions
 - Will we need a per‑datasource rate‑limit configuration to prevent abuse in multi‑tenant Grafana deployments?
 - Should we provide a “transform script” hook (e.g., JavaScript) for complex column calculations, or keep the plugin minimal?
 Addressing these questions will be part of the follow‑up design sprint before the first public beta.
-
----
-
-*Drafted by an LLM.*

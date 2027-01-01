@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/psf/requests/issues/1198) on 2014-10-11.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: max-retries-exceeded exceptions are confusing
@@ -37,7 +37,3 @@ To address this issue, we could introduce a new exception type, e.g., `requests.
 | 💀 Year Abandoned | 2018 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

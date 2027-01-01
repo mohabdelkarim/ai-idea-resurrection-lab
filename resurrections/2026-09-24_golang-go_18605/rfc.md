@@ -42,7 +42,3 @@ Unresolved Questions
 * How should the compiler handle a spliced slice that is itself the result of a function call with side effects? The order of evaluation must be defined to match Go's left‑to‑right argument evaluation rules.
 * Is there a need for a lint rule to discourage excessive mixing of explicit and spliced arguments for readability? The proposal leaves this to future vet enhancements.
 * Performance impact on hot paths: Benchmarks are needed to quantify the overhead of the temporary slice versus the manual allocation pattern.
-
----
-
-*Drafted by an LLM.*

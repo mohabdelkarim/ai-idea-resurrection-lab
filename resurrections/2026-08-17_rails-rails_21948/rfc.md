@@ -51,7 +51,3 @@ Unresolved Questions
 - What is the best strategy for handling streaming responses that contain forms?
 - Will the encrypted cookie approach conflict with applications that disable cookies entirely?
 - Need to confirm that the `pageshow` persisted flag works consistently across iOS Safari, macOS Safari, and WebKit‑based browsers like Chrome on iOS.
-
----
-
-*Drafted by an LLM.*

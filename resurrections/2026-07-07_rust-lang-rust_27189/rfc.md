@@ -56,7 +56,3 @@ The following questions remain unresolved:
 *   How will the `--fatal` flag interact with other compiler flags, such as `--error-limit` or `--warnings`?
 *   Will the `--fatal` flag be included in the stable Rust release, or will it be a nightly-only feature?
 *   How will existing tooling and scripts need to adapt to the new behavior?
-
----
-
-*Drafted by an LLM.*

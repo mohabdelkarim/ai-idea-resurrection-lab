@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/BurntSushi/ripgrep/issues/665) on 2023-09-25 by [this change](https://github.com/BurntSushi/ripgrep/pull/2610).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 >
 > The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
@@ -59,7 +59,3 @@ The `url` crate handles Windows paths (`C:\...` → `file:///C:/...`) and UNC pa
 | 💀 Year Abandoned | 2017 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | No |
-
----
-
-*Written by an LLM.*

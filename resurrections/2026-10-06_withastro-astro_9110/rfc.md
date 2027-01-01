@@ -33,7 +33,3 @@ Astro projects that embed React components currently suffer from runtime errors 
 * Should the guard also warn about extra props that are not declared in the component's type?
 * Is there a need to expose a configuration flag (`react.validateProps`) to allow users to disable validation in large dev environments?
 * Compatibility with future Astro compiler optimizations (e.g., partial hydration) needs verification.
-
----
-
-*Drafted by an LLM.*

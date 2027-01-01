@@ -34,7 +34,3 @@ Svelte’s current code generation emits separate block functions for every `if`
 * What is the long‑term strategy for deprecating the plugin if future core changes make the optimisation redundant?
 * Are there any edge cases with SSR hydration where the inline ternary could diverge from the block‑function approach?
 * How will the optimisation interact with future Svelte features such as `await` blocks that may be nested inside conditionals?
-
----
-
-*Drafted by an LLM.*

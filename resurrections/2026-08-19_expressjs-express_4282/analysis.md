@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/expressjs/express/issues/4282) on 2025-01-11.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Dependencies (5.0)
@@ -37,7 +37,3 @@ Introduce a core utilities module that re‑exports Node.js built‑ins such as 
 | 💀 Year Abandoned | 2022 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

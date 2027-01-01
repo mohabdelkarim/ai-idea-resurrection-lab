@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/7942) on 2021-03-24.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Fiber Principles: Contributing To Fiber
@@ -37,7 +37,3 @@ Create a dedicated 'docs/fiber' directory containing markdown files generated fr
 | 💀 Year Abandoned | 2021 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

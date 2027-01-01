@@ -56,7 +56,3 @@ Unresolved Questions
 * **Scope Granularity**: How many logical elements should the default TOML expose? A minimal set (comment, keyword, string, function, type) versus a full `syntect` scope list?
 * **User Experience**: What is the best error reporting strategy for malformed theme files (panic, fallback to default, or graceful warning)?
 * **Cross‑Platform Support**: Windows terminals have differing color handling; does `termcolor` abstract this sufficiently, or do we need platform‑specific fallbacks?
-
----
-
-*Drafted by an LLM.*

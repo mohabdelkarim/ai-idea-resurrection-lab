@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/sveltejs/svelte/issues/2968) on 2024-04-01.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: {#range ...} block
@@ -37,7 +37,3 @@ The range block feature could be implemented by introducing a new syntax, {#rang
 | 💀 Year Abandoned | 2019 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

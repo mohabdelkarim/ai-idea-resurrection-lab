@@ -34,7 +34,3 @@ The current Terraform engine treats a taint as a simple state flag that forces r
 - Should we expose a configuration attribute (e.g., `lifecycle { allow_destroy_on_taint = true }`) to let users explicitly enable or disable the behavior per resource?
 - Are there any side‑effects on provider‑implemented resources that also rely on the `ResourceDiff` structure? A compatibility matrix will be needed.
 - What is the best mechanism to capture destroy provisioner execution in tests without relying on filesystem side effects?
-
----
-
-*Drafted by an LLM.*

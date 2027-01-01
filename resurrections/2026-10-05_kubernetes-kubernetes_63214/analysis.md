@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/kubernetes/kubernetes/issues/63214) on 2022-11-06.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: kubectl run from a manifest file
@@ -37,7 +37,3 @@ Introduce a new RunFromManifest struct implementing the kubectl RunOptions inter
 | 💀 Year Abandoned | 2022 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

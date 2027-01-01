@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/langchain-ai/langchain/issues/34955) on 2026-06-05.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Enable Messages PII Anonymization through External APIs
@@ -37,7 +37,3 @@ Implement a new AnonymizerCallback class inheriting from BaseCallbackHandler, ex
 | 💀 Year Abandoned | 2026 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

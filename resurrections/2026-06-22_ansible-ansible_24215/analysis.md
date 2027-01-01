@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/ansible/ansible/issues/24215) on 2025-01-22.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Increase verbosity on a per task basis
@@ -37,7 +37,3 @@ To implement per-task verbosity, we can introduce a new task-level keyword, 'ver
 | 💀 Year Abandoned | 2017 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

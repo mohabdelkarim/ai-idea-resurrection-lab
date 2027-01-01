@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/1746) on 2024-11-13 by [this change](https://github.com/sharkdp/bat/pull/2896).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 >
 > The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
@@ -39,7 +39,3 @@ To implement this feature, `bat` could utilize a library like `termenv` to detec
 | 💀 Year Abandoned | 2021 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

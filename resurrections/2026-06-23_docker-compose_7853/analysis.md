@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/7853) on 2024-11-08.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Please expose current user and group ID as new variables for use inside docker-compose.yml
@@ -37,7 +37,3 @@ To implement this feature, we can leverage Docker's existing environment variabl
 | 💀 Year Abandoned | 2020 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

@@ -69,7 +69,3 @@ Unresolved Questions
 2. **Handling edge cases**: How to handle edge cases, such as systems with incomplete or compromised trust stores?
 
 3. **User feedback**: What mechanisms should be put in place to gather user feedback and monitor the impact of this change?
-
----
-
-*Drafted by an LLM.*

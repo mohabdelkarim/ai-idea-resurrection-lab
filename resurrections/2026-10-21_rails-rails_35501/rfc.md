@@ -41,7 +41,3 @@ Unresolved Questions
 - Should we support Yarn 3 lockfile formats automatically, or require explicit migration steps?
 - Is there a need for a fallback for Ruby versions older than 2.7, given that some Rails 6 apps still run on Ruby 2.5?
 - The exact set of browsers to target for the Babel preset‑env needs consensus; we propose the current Rails default but may need adjustment based on user feedback.
-
----
-
-*Drafted by an LLM.*

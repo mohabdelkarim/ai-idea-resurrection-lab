@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/starship/starship/issues/498) on 2021-10-17.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 >
 > The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
@@ -39,7 +39,3 @@ The implementation could involve adding an 'alignment' option to each module, wh
 | 💀 Year Abandoned | 2021 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

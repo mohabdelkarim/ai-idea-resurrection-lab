@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/microsoft/vscode/issues/71827) on 2019-06-03.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Refreshing the VS Code product icon 
@@ -37,7 +37,3 @@ A modern design approach could involve adopting a more minimalist and Fluent Des
 | 💀 Year Abandoned | 2019 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

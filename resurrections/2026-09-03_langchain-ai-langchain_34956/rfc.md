@@ -57,7 +57,3 @@ Current LangChain deployments expose metrics only through LangSmith, which is in
 - Should we expose a per‑agent enable/disable flag to allow selective metric collection?
 - How will authentication be standardized across backends (API keys, OAuth, mTLS) without leaking credentials in user code?
 - Is there a need for a fallback buffer when the export endpoint is temporarily unavailable, and what size should that buffer have?
-
----
-
-*Drafted by an LLM.*

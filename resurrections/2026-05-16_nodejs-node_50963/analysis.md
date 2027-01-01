@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/nodejs/node/issues/50963) on 2025-03-23.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: enable corepack by default
@@ -37,7 +37,3 @@ The modern design for enabling corepack by default involves integrating it close
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

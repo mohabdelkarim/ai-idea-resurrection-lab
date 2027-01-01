@@ -49,7 +49,3 @@ Unresolved Questions
 * **Opt‑out Strategy**: Should we provide a per‑component opt‑out flag in addition to the global feature flag?
 * **Internationalization**: Should hook names be localized in DevTools, or remain as developer‑provided strings?
 Addressing these questions will be part of the implementation sprint.
-
----
-
-*Drafted by an LLM.*

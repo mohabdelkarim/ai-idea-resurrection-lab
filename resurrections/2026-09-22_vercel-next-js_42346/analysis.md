@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/vercel/next.js/issues/42346) on 2025-10-20.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 >
 > The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
@@ -39,7 +39,3 @@ Implement the feature by wrapping the async server component in a React.Suspense
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

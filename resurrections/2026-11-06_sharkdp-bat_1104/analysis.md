@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/1104) on 2020-09-20.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Default theme compatible with light/dark terminals
@@ -37,7 +37,3 @@ Introduce a ThemeManager component that loads theme definitions and selects an a
 | 💀 Year Abandoned | 2022 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

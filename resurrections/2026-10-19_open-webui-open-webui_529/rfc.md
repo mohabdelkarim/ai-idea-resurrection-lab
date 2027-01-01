@@ -65,7 +65,3 @@ ModelFile {
 - Should ingestion be synchronous (blocking the POST response) for small payloads, or always async with a webhook?
 - How will authentication/authorization be propagated to third‑party vector‑store SDKs in multi‑tenant deployments?
 - Are there any licensing concerns with bundling LangChain 0.2 in the Open‑WebUI distribution?
-
----
-
-*Drafted by an LLM.*

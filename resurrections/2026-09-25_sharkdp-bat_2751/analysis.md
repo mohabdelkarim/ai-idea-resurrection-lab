@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/2751) on 2026-03-03 by [this change](https://github.com/sharkdp/bat/pull/3597).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: wrapping by word would be awesome
@@ -37,7 +37,3 @@ Introduce a new enum WrapMode { Char, Word } exposed via the --wrap flag using c
 | 💀 Year Abandoned | 2023 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

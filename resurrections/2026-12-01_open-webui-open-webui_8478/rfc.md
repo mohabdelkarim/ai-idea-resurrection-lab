@@ -53,7 +53,3 @@ Open WebUI currently only supports local reranker models, which limits deploymen
 - What is the best strategy for rotating or revoking API keys when a user updates credentials?
 - How will we monitor and alert on remote reranker latency or failure rates in production?
 - Is there a need for a fallback mechanism (e.g., automatically switch to local reranker on remote failure) to improve resilience?
-
----
-
-*Drafted by an LLM.*

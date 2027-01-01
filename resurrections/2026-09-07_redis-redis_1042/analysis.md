@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/redis/redis/issues/1042) on 2014-06-06.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Allow to set an expiration on hash field
@@ -37,7 +37,3 @@ Create a new module named redis-hash-ttl that registers a subcommand HSETEX to s
 | 💀 Year Abandoned | 2013 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

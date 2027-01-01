@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/3888) on 2024-09-03 by [this change](https://github.com/streamlit/streamlit/pull/9295).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Give each element a unique HTML `id` or `class`
@@ -37,7 +37,3 @@ Introduce an ElementIdentifier class in the Python core that generates a UUID‑
 | 💀 Year Abandoned | 2024 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

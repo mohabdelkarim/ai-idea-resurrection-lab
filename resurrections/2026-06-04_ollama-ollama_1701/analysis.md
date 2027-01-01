@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/ollama/ollama/issues/1701) on 2025-12-14.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 >
 > The proof of concept does not pass a syntax or standalone compile check.
 <!-- /STATUS -->
@@ -39,7 +39,3 @@ The uninstall script could be designed as a Go application that utilizes the `os
 | 💀 Year Abandoned | 2023 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | No |
-
----
-
-*Written by an LLM.*

@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/sveltejs/svelte/issues/9241) on 2024-08-20.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Add a (singular) `$prop` rune
@@ -37,7 +37,3 @@ The proposed `$prop` rune would allow developers to declare props with types in 
 | 💀 Year Abandoned | 2023 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

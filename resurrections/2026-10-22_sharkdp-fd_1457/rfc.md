@@ -59,7 +59,3 @@ Unresolved Questions
 * Should the flag also affect hidden‑directory handling (`--hidden`)? Current design keeps them independent, but some users may expect a unified "search everything" mode.
 * Do we need to emit a warning when the flag is used on a repository larger than a configurable threshold (e.g., >500 MiB) to alert users about possible performance degradation?
 * How will this interact with the upcoming `--threads=0` auto‑scaling feature? No functional conflict is expected, but testing on highly parallel runs is required.
-
----
-
-*Drafted by an LLM.*

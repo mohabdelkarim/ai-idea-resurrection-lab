@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/6004) on 2026-03-02.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: st.tabs: know and control state
@@ -37,7 +37,3 @@ Implement a new Tabs component extending Streamlit's custom component base, expo
 | 💀 Year Abandoned | 2024 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/eslint/eslint/issues/3458) on 2022-09-07.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Support having plugins as dependencies in shareable config
@@ -37,7 +37,3 @@ The modern design would involve decoupling plugin loading from configuration mer
 | 💀 Year Abandoned | 2015 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

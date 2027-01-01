@@ -38,7 +38,3 @@ Unresolved Questions
 * **Multiple Fallbacks** – Would there be demand for a chain of fallbacks (e.g., amd64 → arm64 → ppc64le)? The current design supports only a single fallback.
 * **Security Policy Integration** – Should Compose consult Docker Content Trust or a user‑provided policy before pulling a fallback image?
 * **Telemetry** – Is there a need to emit metrics about fallback usage to help developers understand adoption patterns?
-
----
-
-*Drafted by an LLM.*

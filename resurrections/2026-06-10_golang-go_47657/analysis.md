@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/47657) on 2025-01-01.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: proposal: sync, sync/atomic: add PoolOf, MapOf, ValueOf
@@ -37,7 +37,3 @@ The proposal suggests adding PoolOf, MapOf, and ValueOf types to the sync and at
 | 💀 Year Abandoned | 2021 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

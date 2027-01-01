@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/5053) on 2025-11-13 by [this change](https://github.com/streamlit/streamlit/pull/12942).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Defered data for download button
@@ -37,7 +37,3 @@ The download_button component will accept a Union of static data types and a Cal
 | 💀 Year Abandoned | 2023 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

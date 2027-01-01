@@ -34,7 +34,3 @@ The following questions remain unresolved:
 * How to handle cases where slot content is updated dynamically, but not through Svelte's reactivity system?
 * How to optimize the performance impact of tracking reactivity in slot content?
 * How to ensure backwards compatibility with existing codebases that rely on the current $$slots implementation?
-
----
-
-*Drafted by an LLM.*

@@ -52,7 +52,3 @@ Users frequently need to reuse a set of panels that share layout, datasource bin
 * How should alert rule IDs be handled when panels are cloned – should they be duplicated as new alerts or reference the same alert?
 * Is there a need for a limit on the number of rows that can be duplicated in a single request to prevent abuse?
 * Will the feature be enabled by default in the next major release, or remain behind a flag for an extended beta period?
-
----
-
-*Drafted by an LLM.*

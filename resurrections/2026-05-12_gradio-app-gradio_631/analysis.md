@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/gradio-app/gradio/issues/631) on 2025-01-29 by [this change](https://github.com/gradio-app/gradio/pull/10420).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Support deleting rows and columns from the dataframe
@@ -37,7 +37,3 @@ The modern design for this feature could involve adding a delete button or a con
 | 💀 Year Abandoned | 2022 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

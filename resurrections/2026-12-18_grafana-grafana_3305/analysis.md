@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/grafana/grafana/issues/3305) on 2024-02-20.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Generic HTTP CSV / TSV datasource plugin
@@ -37,7 +37,3 @@ The plugin will implement Grafana's backend.DataSource interface in Go, exposing
 | 💀 Year Abandoned | 2024 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

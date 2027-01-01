@@ -30,7 +30,3 @@ Unresolved Questions
 * Should the context be appended to all "not in GOROOT" style errors, or only to those triggered from `go get`/`go install`? The current design applies it universally, but we may need to refine the scope based on future feedback.
 * Is the phrasing "module mode overrides GOPATH" the most user‑friendly wording? Alternative phrasing such as "module-aware mode, GOPATH ignored" could be considered after community review.
 * Do we need to expose the detection API for external tools (e.g., IDEs) to reuse? At present it remains internal, but a future public API could be beneficial.
-
----
-
-*Drafted by an LLM.*

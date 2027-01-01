@@ -47,7 +47,3 @@ The following questions remain unresolved:
 - How will the node be secured and authenticated within ComfyUI?
 
 These questions will need to be addressed during implementation to ensure a seamless integration of Qwen-image support within ComfyUI.
-
----
-
-*Drafted by an LLM.*

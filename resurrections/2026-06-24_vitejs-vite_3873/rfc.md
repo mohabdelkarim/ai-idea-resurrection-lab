@@ -47,7 +47,3 @@ The following questions remain unresolved:
 *   **Plugin API**: How will the plugin API be used to create the `hmr-watch-plugin`?
 *   **HMR protocol**: How will the HMR protocol be extended to work with a custom web server?
 *   **Security**: How will security risks be mitigated when implementing HMR with a custom web server?
-
----
-
-*Drafted by an LLM.*

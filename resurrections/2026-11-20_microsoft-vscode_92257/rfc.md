@@ -42,7 +42,3 @@ Unresolved Questions
 - Should the navigation stack be limited (e.g., max 50 entries) to bound memory usage? Preliminary tests suggest 50 is safe, but we need to confirm with telemetry.
 - How should the stack behave when the preview is refreshed (e.g., due to theme change) – should it be cleared or preserved? Current design preserves it via `setState`, but edge cases need validation.
 - Do we need a UI indicator (breadcrumb or history dropdown) to show the stack depth, or is the command‑only approach sufficient? A lightweight tooltip could be added later based on user feedback.
-
----
-
-*Drafted by an LLM.*

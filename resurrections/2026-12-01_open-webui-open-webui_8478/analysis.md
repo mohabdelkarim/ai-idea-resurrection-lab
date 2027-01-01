@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/8478) on 2025-05-10.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: feat: Allow reranker to be accessed via API instead of local model
@@ -37,7 +37,3 @@ Introduce an abstract IReranker interface defining rank(query:string, docs:strin
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

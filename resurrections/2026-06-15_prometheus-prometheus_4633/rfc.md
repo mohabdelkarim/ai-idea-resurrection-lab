@@ -79,7 +79,3 @@ The following questions remain unresolved:
 2. What are the potential security implications of deploying the proxy within the Kubernetes cluster?
 
 3. How would the solution handle future changes to the Kubernetes API and Prometheus?
-
----
-
-*Drafted by an LLM.*

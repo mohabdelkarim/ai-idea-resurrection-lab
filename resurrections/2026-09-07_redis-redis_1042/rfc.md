@@ -45,7 +45,3 @@ Redis 7.0 introduced a robust module API, including custom data types and serial
 - Should we expose a command to query remaining TTL for a field (`HPTTL key field`)?
 - How will the module interact with Redis' lazy expiration (when a key is accessed) – should field checks be performed lazily as well?
 - Are there any security considerations for exposing per‑field TTL metadata to untrusted clients?
-
----
-
-*Drafted by an LLM.*

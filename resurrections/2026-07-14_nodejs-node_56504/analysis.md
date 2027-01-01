@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/nodejs/node/issues/56504) on 2026-05-24.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: A workflow to periodically check status for author-ready PRs opened by a non-collaborator
@@ -37,7 +37,3 @@ The modern design for this feature would involve creating a GitHub Actions workf
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

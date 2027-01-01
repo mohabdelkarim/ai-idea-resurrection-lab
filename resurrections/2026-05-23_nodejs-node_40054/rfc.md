@@ -36,7 +36,3 @@ The implementation could leverage the `util.inspect()` function or other interna
 2. **Error handling**: How will the method handle promises that are not instances of the native Promise class (e.g., promises from libraries)?
 
 3. **Backporting**: Should this feature be backported to earlier versions of Node.js, and if so, which versions?
-
----
-
-*Drafted by an LLM.*

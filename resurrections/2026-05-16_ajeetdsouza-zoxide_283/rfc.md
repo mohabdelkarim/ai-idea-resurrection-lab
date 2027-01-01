@@ -38,7 +38,3 @@ The following questions remain unresolved:
 * How will the library be documented and maintained?
 
 These questions will need to be addressed as the library is designed and implemented.
-
----
-
-*Drafted by an LLM.*

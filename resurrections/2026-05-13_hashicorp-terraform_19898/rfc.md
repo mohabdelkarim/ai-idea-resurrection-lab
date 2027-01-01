@@ -79,7 +79,3 @@ Summary
     * Are there any potential edge cases or corner cases that need to be addressed?
 
     These questions will be addressed during the implementation phase, and the solution will be refined based on feedback from the Terraform community and stakeholders.
-
----
-
-*Drafted by an LLM.*

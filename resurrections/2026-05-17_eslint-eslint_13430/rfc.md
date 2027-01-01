@@ -44,7 +44,3 @@ console.log(obj?.a?.b);
 *   How to handle cases where optional chaining is not supported (e.g., in older browsers or environments)?
 *   What are the performance implications of using optional chaining, and should the rule provide guidance on this?
 *   How to ensure that the rule is not too aggressive or too lenient in its suggestions?
-
----
-
-*Drafted by an LLM.*

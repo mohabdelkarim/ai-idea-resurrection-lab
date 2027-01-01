@@ -71,7 +71,3 @@ The following are unresolved questions related to implementing socket activation
 * How to handle pod scheduling and resource allocation when scaling to zero?
 
 These questions will need to be addressed during the implementation phase of the feature.
-
----
-
-*Drafted by an LLM.*

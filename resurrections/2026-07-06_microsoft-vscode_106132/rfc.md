@@ -36,7 +36,3 @@ The following questions remain unresolved:
 
 *   **Security Implications**: Are there any potential security implications of implementing nested snippets? For example, could malicious snippets be created that exploit the recursive parsing mechanism?
 *   **User Experience**: How will users be educated about the new nested snippet feature? What guidelines and best practices will be provided to help developers create effective nested snippets?
-
----
-
-*Drafted by an LLM.*

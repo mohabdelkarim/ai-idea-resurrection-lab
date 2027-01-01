@@ -58,7 +58,3 @@ resource "example_resource" "example" {
 - **Integration with Existing Features**: How will this feature interact with existing Terraform features like sensitive variables and variable validation?
 
 By addressing these questions and implementing the proposed solution, Terraform can provide a native, user-friendly way to integrate .env files into configurations, enhancing the overall usability and flexibility of the tool.
-
----
-
-*Drafted by an LLM.*

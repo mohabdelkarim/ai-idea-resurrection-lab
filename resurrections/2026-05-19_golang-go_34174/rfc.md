@@ -40,7 +40,3 @@ Alternatives to string interpolation include:
 - **Syntax and semantics**: The exact syntax and semantics of string interpolation in Go are still to be determined, requiring further discussion and experimentation.
 - **Integration with existing libraries and frameworks**: How string interpolation would integrate with existing libraries and frameworks, such as `fmt` and popular third-party packages, is still unclear.
 - **Error handling and edge cases**: How errors would be handled, and what edge cases would need to be considered (e.g., null or undefined values), are still to be resolved.
-
----
-
-*Drafted by an LLM.*

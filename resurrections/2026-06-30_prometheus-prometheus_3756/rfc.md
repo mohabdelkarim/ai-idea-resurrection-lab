@@ -63,7 +63,3 @@ Summary
     2. **Default Behavior**: Should the support for multiple ports in annotations be enabled by default or require explicit configuration?
 
     3. **Impact on Performance**: What is the potential impact on Prometheus performance when handling multiple ports per target, and how can it be mitigated?
-
----
-
-*Drafted by an LLM.*

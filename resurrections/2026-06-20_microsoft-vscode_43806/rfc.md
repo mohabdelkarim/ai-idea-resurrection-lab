@@ -32,7 +32,3 @@ Some questions that remain to be addressed include:
 * How will we ensure that the feature is accessible and usable for users with different skill levels and workflows?
 
 By addressing these questions and concerns, we can ensure that the proposed feature meets the needs of VSCode users and provides a valuable addition to the editor's functionality.
-
----
-
-*Drafted by an LLM.*

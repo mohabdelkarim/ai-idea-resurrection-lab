@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/microsoft/semantic-kernel/issues/7946) on 2025-04-29.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Python: .Net: OpenAI - Support response_format type of json_schema (Structured Outputs)
@@ -37,7 +37,3 @@ The feature could be implemented by introducing a new `ResponseFormat` class wit
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

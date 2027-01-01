@@ -58,7 +58,3 @@ Developers often rely on a combination of tools—e.g., Prettier for code style 
    - Should we limit the maximum number of formatters in a chain to avoid pathological performance regressions?
    - How will telemetry be collected to measure the impact of chaining on save latency, and what thresholds will trigger warnings to users?
    - Will the drag‑and‑drop UI be accessible and work consistently across all platforms (web, desktop, remote)?
-
----
-
-*Drafted by an LLM.*

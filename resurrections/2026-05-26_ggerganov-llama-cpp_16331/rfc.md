@@ -62,7 +62,3 @@ Alternatives to this proposal include:
 2. **Community Interest**: How much interest is there in the community for supporting DeepSeek V3.2-Exp specifically, and are there any existing projects or efforts that could be leveraged?
 
 3. **Long-term Maintenance**: What strategy will be employed for the long-term maintenance and updates of the integrated model, ensuring it remains compatible and secure?
-
----
-
-*Drafted by an LLM.*

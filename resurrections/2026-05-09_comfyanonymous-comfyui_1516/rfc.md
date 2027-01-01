@@ -33,7 +33,3 @@ Key components:
 - How will the WürstchenNode class handle errors and exceptions?
 - What are the performance implications of integrating the Würstchen model into ComfyUI?
 - How will the Würstchen model be updated and maintained within ComfyUI?
-
----
-
-*Drafted by an LLM.*

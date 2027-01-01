@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/36275) on 2023-06-21.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: .includes or .indexOf does not narrow the type
@@ -37,7 +37,3 @@ We can utilize type predicates to create a type guard that narrows the type of '
 | 💀 Year Abandoned | 2020 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

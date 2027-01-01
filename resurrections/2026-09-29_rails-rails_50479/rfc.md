@@ -71,7 +71,3 @@ Unresolved Questions
 * **Observability** – Do we need a dedicated metrics endpoint (Prometheus) for Thruster, and who will maintain those exporters?
 * **Versioning** – How will future Go version upgrades be coordinated without breaking existing builds?
 * **Community ownership** – Which team will become the maintainer of the Thruster source within the Rails repository?
-
----
-
-*Drafted by an LLM.*

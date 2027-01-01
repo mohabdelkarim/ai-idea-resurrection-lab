@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/ohmyzsh/ohmyzsh/issues/5327) on 2017-11-01.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: oh-my-zsh very slow :(
@@ -37,7 +37,3 @@ A modern design could involve implementing lazy loading for plugins, using a mor
 | 💀 Year Abandoned | 2016 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

@@ -35,7 +35,3 @@ By fixing this, Astro aligns with Vite's expectations, improves developer experi
 * Should we expose a warning when `allowedHosts` is omitted but the user accesses the preview from a non‑localhost address?
 * What is the migration path for existing projects that may have relied on the previous lax host checking?
 * Will the new validation logic need to be updated for Vite 6's anticipated preview API changes?
-
----
-
-*Drafted by an LLM.*

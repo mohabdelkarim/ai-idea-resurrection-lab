@@ -40,7 +40,3 @@ Unresolved Questions
 - Is there a need for a per‑argument secret flag (e.g., `my_secret=secret:my_secret`) or should secret handling be inferred from BuildKit’s secret API?
 - What is the best default behavior when a file is missing? Fail fast vs. ignore with a warning.
 - Should we expose a `--args-file` CLI override for ad‑hoc builds?
-
----
-
-*Drafted by an LLM.*

@@ -39,7 +39,3 @@ Current Streamlit apps lack a reliable way to store authentication tokens or use
 - Should we provide a `st.experimental_delete_cookie(name, path="/", domain=None)` helper now or defer to a later release?
 - What is the best strategy for synchronising cookie deletions performed by client‑side JavaScript (e.g., user clears cookies) back to the server state?
 - Will the feature be enabled by default in a future major version, and what migration path will be offered for apps that relied on the experimental flag?
-
----
-
-*Drafted by an LLM.*

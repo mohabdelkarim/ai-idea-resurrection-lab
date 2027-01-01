@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/BurntSushi/ripgrep/issues/86) on 2023-11-26.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: invoke a pager to display results
@@ -37,7 +37,3 @@ The feature could be implemented using the Command pattern, where a PagerInvoker
 | 💀 Year Abandoned | 2016 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

@@ -23,7 +23,3 @@ An alternative to automatically invoking a pager is to provide an option for use
 ## Unresolved Questions
 
 One unresolved question is how to handle the case where a user has specified a pager command in their environment, but it is not available. In this case, ripgrep could fall back to a default pager or display an error message. Another unresolved question is how to handle the case where the output of ripgrep is piped to another command, but the user has specified a pager command. In this case, ripgrep could ignore the pager command and pipe the output to the specified command. These questions will need to be addressed during the implementation of the feature.
-
----
-
-*Drafted by an LLM.*

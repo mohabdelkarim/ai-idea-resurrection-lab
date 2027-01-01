@@ -39,7 +39,3 @@ The following questions remain unresolved:
 * What are the performance implications of this feature, and how will it impact the user experience?
 
 These questions will need to be addressed as part of the implementation and testing of this feature.
-
----
-
-*Drafted by an LLM.*

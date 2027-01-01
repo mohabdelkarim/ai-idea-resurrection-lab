@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/vercel/next.js/issues/39375) on 2025-10-21.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Nextjs fails to detect ESM modules correctly when using exports in package.json
@@ -37,7 +37,3 @@ To fix this issue, we can leverage Webpack's built-in support for ESM modules an
 | 💀 Year Abandoned | 2022 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | No |
-
----
-
-*Written by an LLM.*

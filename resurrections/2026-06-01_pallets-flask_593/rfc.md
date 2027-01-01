@@ -58,7 +58,3 @@ The following questions remain unresolved:
 *   How to ensure that sub-blueprints are properly registered and resolved?
 
 These questions will be addressed through further discussion and prototyping.
-
----
-
-*Drafted by an LLM.*

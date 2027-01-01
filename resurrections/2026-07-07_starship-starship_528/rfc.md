@@ -54,7 +54,3 @@ The following questions remain to be addressed:
 * How will we document and communicate the requirements for PowerLine support to users?
 
 These questions will be addressed during the implementation phase, and the solution will be refined based on feedback from users and contributors.
-
----
-
-*Drafted by an LLM.*

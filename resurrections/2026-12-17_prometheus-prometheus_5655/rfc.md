@@ -45,7 +45,3 @@ Unresolved Questions
 - How should permission handling be integrated if future RBAC is added – will the new endpoint need to respect existing auth middleware?
 - Is there a need for a configuration flag to disable the auto‑top behavior for users who prefer chronological order?
 - Should we deprecate the old static alerts page entirely, or keep it as a fallback for environments that disable JavaScript?
-
----
-
-*Drafted by an LLM.*

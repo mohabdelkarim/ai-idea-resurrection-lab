@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/expressjs/express/issues/5275) on 2026-01-17.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Unable to create Partitioned cookie
@@ -37,7 +37,3 @@ The implementation will involve adding a 'partitioned' option to the res.cookie(
 | 💀 Year Abandoned | 2023 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | No |
-
----
-
-*Written by an LLM.*

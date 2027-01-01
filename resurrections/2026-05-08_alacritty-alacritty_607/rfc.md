@@ -46,7 +46,3 @@ The following questions remain unresolved:
 * How will the `WindowManager` class handle window configuration and settings? Will each window have its own configuration, or will there be a global configuration that applies to all windows?
 * How will the `Terminal` class handle multiple instances? Will each instance have its own event loop, or will there be a shared event loop that handles events for all instances?
 * What are the performance implications of implementing multiple windows, and how can they be mitigated?
-
----
-
-*Drafted by an LLM.*

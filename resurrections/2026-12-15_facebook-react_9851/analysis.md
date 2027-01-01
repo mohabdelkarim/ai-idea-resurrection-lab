@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/9851) on 2017-06-05.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: [Question] Use arrow functions or bind manually in es6 classes? Any performance difference?
@@ -37,7 +37,3 @@ Implement a benchmark suite using React's built‑in Profiler component to measu
 | 💀 Year Abandoned | 2020 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | No |
-
----
-
-*Written by an LLM.*

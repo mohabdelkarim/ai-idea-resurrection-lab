@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/Comfy-Org/ComfyUI/issues/12985) on 2026-04-26.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Feedback on update frequency and stability
@@ -37,7 +37,3 @@ Introduce a dedicated 'stable' branch that only receives merges after passing a 
 | 💀 Year Abandoned | 2026 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

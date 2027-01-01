@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/7188) on 2025-04-16.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Port conflict with multiple "host:<port range>:port" services
@@ -37,7 +37,3 @@ Implement a pre‑deployment validation step in the Compose CLI that parses each
 | 💀 Year Abandoned | 2022 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

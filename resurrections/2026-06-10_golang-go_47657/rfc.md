@@ -56,7 +56,3 @@ func (v *ValueOf[T]) Store(val T) { /* ... */ }
 1. **Performance Implications**: How will the performance of these generic types compare to their type-unsafe counterparts?
 2. **Naming Conventions**: Are the proposed names (PoolOf, MapOf, ValueOf) consistent with Go's naming conventions and intuitive for users?
 3. **Documentation and Examples**: How will documentation and examples be provided to help users understand the benefits and usage of these new types?
-
----
-
-*Drafted by an LLM.*

@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/15480) on 2023-07-07.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Suggestion: Range as Number type
@@ -37,7 +37,3 @@ The modern design could involve introducing a new type operator, such as `Range<
 | 💀 Year Abandoned | 2017 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

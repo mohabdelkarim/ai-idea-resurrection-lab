@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/9488) on 2025-03-04.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Thinking doesn't showing for Deepseek R1 via API (external connection)
@@ -37,7 +37,3 @@ To implement this feature, we would need to modify the API connection logic in O
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

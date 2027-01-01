@@ -41,7 +41,3 @@ Some questions remain unresolved:
 *   How to handle edge cases, such as irregular scrape intervals or evaluation intervals?
 
 Further discussion and experimentation are necessary to address these questions and refine the proposal.
-
----
-
-*Drafted by an LLM.*

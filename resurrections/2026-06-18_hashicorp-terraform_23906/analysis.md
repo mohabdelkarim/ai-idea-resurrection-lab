@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/hashicorp/terraform/issues/23906) on 2024-06-14.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Request: Enable simple/native way to read .env files
@@ -37,7 +37,3 @@ To implement this feature, Terraform could introduce a new data source, similar 
 | 💀 Year Abandoned | 2020 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

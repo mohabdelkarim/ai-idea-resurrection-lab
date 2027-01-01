@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/10191) on 2017-08-19.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Consider re-licensing to AL v2.0, as RocksDB has just done
@@ -37,7 +37,3 @@ Introduce a LICENSE.dual file containing both Apache‑2.0 and GPL‑2 texts and
 | 💀 Year Abandoned | 2018 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

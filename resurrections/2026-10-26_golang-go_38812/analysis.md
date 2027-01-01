@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/38812) on 2025-03-26.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: cmd/go: "package … is not in GOROOT" is confusing in module mode when the package would exist in GOPATH mode
@@ -37,7 +37,3 @@ Implement a new function in cmd/go/internal/modload that checks for a go.mod fil
 | 💀 Year Abandoned | 2020 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

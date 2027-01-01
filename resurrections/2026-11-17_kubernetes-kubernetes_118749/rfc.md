@@ -49,7 +49,3 @@ Unresolved Questions
 * **Metric Exposure** – What specific Prometheus metrics should be added to observe cross‑namespace spread effectiveness (e.g., `scheduler_cross_namespace_spread_total`)?
 * **Security Implications** – Does counting Pods across namespaces expose any information that could be abused for inference attacks?  A review with the security team is needed.
 * **Interaction with PodDisruptionBudgets** – Will cross‑namespace spreading interfere with PDB calculations when evictions occur?  Preliminary tests show no conflict, but formal verification is pending.
-
----
-
-*Drafted by an LLM.*

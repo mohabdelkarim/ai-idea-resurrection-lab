@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/facebook/react/issues/28313) on 2025-01-16 by [this change](https://github.com/react/react/pull/30774).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: eslint-plugin-react-hooks & "Flat Config" (ESLint 9)
@@ -37,7 +37,3 @@ To implement this feature, we can add a 'flat/recommended' preset object to esli
 | 💀 Year Abandoned | 2024 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | No |
-
----
-
-*Written by an LLM.*

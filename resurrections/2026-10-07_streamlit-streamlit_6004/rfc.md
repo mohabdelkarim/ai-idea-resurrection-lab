@@ -45,7 +45,3 @@ Streamlit users frequently need to coordinate tab selection with other widgets, 
 - What is the best naming convention for the SessionState key to avoid collisions with user‑defined keys?
 - Are there any accessibility guidelines (ARIA) that need additional handling when the active tab changes programmatically?
 - Should we add optional support for synchronizing tab state across multiple users in a shared session (e.g., Streamlit sharing)?
-
----
-
-*Drafted by an LLM.*

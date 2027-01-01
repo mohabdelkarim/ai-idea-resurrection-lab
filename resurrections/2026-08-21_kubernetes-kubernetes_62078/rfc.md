@@ -52,7 +52,3 @@ Unresolved Questions
 - Should there be a mechanism to whitelist namespaces for automatic propagation, or rely solely on the per‑Pod annotation?
 - How will the feature interact with PodSecurityPolicies or the newer Pod Security Standards that may restrict label modifications?
 - What monitoring and alerting metrics are needed to detect latency spikes or webhook failures?
-
----
-
-*Drafted by an LLM.*

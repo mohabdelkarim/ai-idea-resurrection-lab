@@ -43,7 +43,3 @@ Multiple services often expose the same host port range, especially in CI pipeli
    * What is the best strategy for reporting resolved ports to users (stdout, logs, or a generated report file) to aid debugging?
    * How will this interact with Docker Swarm mode where port publishing semantics differ?
    * Are there edge‑cases with IPv6 host bindings that need special handling?
-
----
-
-*Drafted by an LLM.*

@@ -55,7 +55,3 @@ Unresolved Questions
 - **Telemetry**: Should we emit usage telemetry for the new setting? If so, what granularity is appropriate without violating privacy?
 - **Interaction with `editor.codeActionsOnSave`**: Ensure that exclusion does not unintentionally skip other on‑save actions that rely on formatting results.
 - **Future extensibility**: How will we expose this exclusion list to extensions that implement their own formatting pipelines? A stable API surface must be defined.
-
----
-
-*Drafted by an LLM.*

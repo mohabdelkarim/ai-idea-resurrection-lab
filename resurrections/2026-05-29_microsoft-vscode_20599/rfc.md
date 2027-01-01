@@ -43,7 +43,3 @@ The following questions remain to be resolved:
 *   How will the UI be designed to ensure that it is intuitive and easy to use?
 
 These questions will need to be addressed as the proposal moves forward.
-
----
-
-*Drafted by an LLM.*

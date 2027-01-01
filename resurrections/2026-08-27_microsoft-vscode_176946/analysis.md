@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/microsoft/vscode/issues/176946) on 2023-12-07.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Exclude files or directories from editor.formatOnSave
@@ -37,7 +37,3 @@ Introduce a new setting editor.formatOnSaveExclude accepting an array of glob pa
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

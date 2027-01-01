@@ -55,7 +55,3 @@ All alternatives either increase operational burden or lack native atomic valida
 * Do we need to expose a flag to disable glob expansion for security‑hardened deployments where file system access must be tightly controlled?
 * Should we add a configurable limit on the number of files or total size to guard against denial‑of‑service attacks during reload?
 These questions will be addressed during the implementation sprint.
-
----
-
-*Drafted by an LLM.*

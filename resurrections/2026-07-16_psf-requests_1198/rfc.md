@@ -67,7 +67,3 @@ The following questions remain to be addressed:
 2. What is the optimal way to integrate the `tenacity` library or a similar retry mechanism into the `requests` library?
 
 3. How to ensure that the new exception type and behavior are properly documented and communicated to users?
-
----
-
-*Drafted by an LLM.*

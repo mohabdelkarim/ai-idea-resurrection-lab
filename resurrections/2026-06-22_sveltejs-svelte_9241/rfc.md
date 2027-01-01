@@ -43,7 +43,3 @@ Another alternative is to rely on TypeScript's built-in type inference and not i
 * How would the `$prop` rune interact with existing Svelte features, such as reactive declarations and lifecycle methods?
 * Would the `$prop` rune support advanced type features, such as union types and conditional types?
 * How would the Svelte team document and communicate the introduction of the `$prop` rune to the community?
-
----
-
-*Drafted by an LLM.*

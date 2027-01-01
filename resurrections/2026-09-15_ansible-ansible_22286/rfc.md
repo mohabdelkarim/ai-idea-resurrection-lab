@@ -36,7 +36,3 @@ Unresolved Questions
 * How should `end_role` interact with `block/rescue/always` constructs inside a role? Should the rescue block still execute?
 * Will future strategy plugins (e.g., `free`, `host_pinned`) need additional adaptations to respect the new exception?
 * Should a complementary `meta: skip_role` be introduced to skip the role without executing any tasks at all?
-
----
-
-*Drafted by an LLM.*

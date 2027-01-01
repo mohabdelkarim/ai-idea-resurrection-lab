@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/grafana/grafana/issues/7121) on 2024-05-27.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: [Feature request] Email templating in Alert engine
@@ -37,7 +37,3 @@ The modern design for email templating in Grafana's alert engine could involve u
 | 💀 Year Abandoned | 2017 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

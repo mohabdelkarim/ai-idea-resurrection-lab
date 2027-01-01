@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/microsoft/vscode/issues/249826) on 2025-08-03.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Add support for Bluetooth for web extensions
@@ -37,7 +37,3 @@ Introduce a WebBluetoothProvider class in the extension host that mirrors existi
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

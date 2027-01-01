@@ -35,7 +35,3 @@ Historically, Grafana lacked a stable plugin SDK for backend datasources, and th
 * **Granular permission scopes**: Which OAuth2 scopes provide the minimal required access while complying with GDPR and other privacy regulations?
 * **Dashboard refresh defaults**: What is the recommended auto‑refresh interval for GA panels to avoid excessive API usage?
 * **Future API versions**: How will the plugin detect and migrate to GA4 Reporting API v5 when released?
-
----
-
-*Drafted by an LLM.*

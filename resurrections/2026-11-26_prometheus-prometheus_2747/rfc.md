@@ -31,7 +31,3 @@ Historically Prometheus only retained HELP strings in memory for the lifetime of
    * Is BoltDB the optimal choice for sidecar storage, or would a simple append‑only file be sufficient for future scalability?
    * Should we expose a bulk endpoint to retrieve metadata for all metrics in a block for large‑scale dashboards?
    * How will this feature interact with federation, where remote read may request metadata from downstream instances?
-
----
-
-*Drafted by an LLM.*

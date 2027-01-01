@@ -70,7 +70,3 @@ The following questions remain to be addressed:
 * How will the modular architecture be designed to facilitate easy addition of new controlnet models?
 
 These questions will be addressed through further research, testing, and discussion during the implementation phase.
-
----
-
-*Drafted by an LLM.*

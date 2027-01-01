@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/streamlit/streamlit/issues/861) on 2026-04-10 by [this change](https://github.com/streamlit/streamlit/commit/1ee6c5d12a0b0ca8d7ade2640d1ab0607c7f7cc3).
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Ability to write cookies
@@ -37,7 +37,3 @@ Introduce a CookieManager class on the server that tracks Set‑Cookie headers p
 | 💀 Year Abandoned | 2020 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

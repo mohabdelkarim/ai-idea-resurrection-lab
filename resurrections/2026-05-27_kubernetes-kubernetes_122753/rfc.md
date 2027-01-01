@@ -78,7 +78,3 @@ The following questions remain unresolved:
 * How to ensure that the controller does not introduce performance bottlenecks?
 
 These questions will need to be addressed in future iterations of this proposal.
-
----
-
-*Drafted by an LLM.*

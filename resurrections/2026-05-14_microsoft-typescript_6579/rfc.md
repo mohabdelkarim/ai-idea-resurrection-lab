@@ -41,7 +41,3 @@ The `RegexString` type would be designed to work seamlessly with existing TypeSc
 1. **Regex pattern syntax**: How would the regex pattern be specified and parsed at type level? Would it be limited to a specific subset of regex features?
 2. **Error messages**: How would type errors be reported and displayed to the developer? Would custom error messages be supported?
 3. **Interoperability**: How would the `RegexString` type interact with existing TypeScript types and features, such as conditional types and mapped types?
-
----
-
-*Drafted by an LLM.*

@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/psf/requests/issues/2966) on 2024-05-19.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Consider using system trust stores by default in 3.0.0.
@@ -37,7 +37,3 @@ We can design a system where the requests library checks for the presence of cer
 | 💀 Year Abandoned | 2016 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

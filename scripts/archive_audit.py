@@ -34,7 +34,7 @@ def build_banner(meta: dict[str, Any]) -> str:
     lines = [f"**Upstream status:** [{describe(status)}]({meta.get('original_url', '')}){closed_on}{fix}."]
     if not is_sourced(meta):
         lines.append(
-            "**Archived.** Written by an LLM from memory, without source checks. "
+            "**Archived.** Written without source checks. "
             "Claims, versions, scores and designs below may be wrong."
         )
         if meta.get("has_poc") and not meta.get("poc_validated"):

@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/ggml-org/llama.cpp/issues/22469) on 2026-06-21.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Model request: MiMo V2.5 Series
@@ -37,7 +37,3 @@ To integrate the MiMo-V2.5 series models into llama.cpp, we can leverage recent 
 | 💀 Year Abandoned | 2026 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/golang/go/issues/15959) on 2025-07-15.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: cmd/go: go get download progress and download speed status 
@@ -37,7 +37,3 @@ The feature can be implemented by utilizing the 'net/http' package to track the 
 | 💀 Year Abandoned | 2016 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

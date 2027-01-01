@@ -47,7 +47,3 @@ The following questions remain unresolved:
 *   **How will we handle rate limiting and IP blocking from external websites?**
 *   **How will we ensure the security of authentication settings and API keys?**
 *   **How will we optimize the performance of scheduled scanning?**
-
----
-
-*Drafted by an LLM.*

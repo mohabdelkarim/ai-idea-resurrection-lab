@@ -53,7 +53,3 @@ struct ExecSpec {
 - Should we support custom placeholders per `--exec` (e.g., `{path}`, `{basename}`) or keep a single global placeholder? Initial implementation uses a single placeholder for simplicity; future extensions may add named variables.
 - How should exit codes be aggregated? Currently fd returns the highest non‑zero code among all execs; we need to confirm this aligns with user expectations.
 - Do we need a flag to control ordering (sequential vs parallel exec of multiple specs)? For now, execution is sequential to preserve deterministic output.
-
----
-
-*Drafted by an LLM.*

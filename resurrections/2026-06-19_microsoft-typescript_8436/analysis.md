@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/microsoft/TypeScript/issues/8436) on 2025-10-23.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: umd module compiler option doesn't have a fallback for global namespace.
@@ -37,7 +37,3 @@ To implement this feature, we would need to modify the TypeScript compiler to ge
 | 💀 Year Abandoned | 2016 |
 | 🔬 Has PoC | Yes |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

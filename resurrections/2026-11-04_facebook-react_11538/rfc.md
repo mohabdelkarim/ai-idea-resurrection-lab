@@ -51,7 +51,3 @@ f. Tests & Documentation
 - Should we expose a hook for library authors to opt‑out of the safety wrapper for performance‑critical roots?
 - How will this interact with server‑side rendering hydration when the initial HTML has already been altered by translation services?
 - Are there edge cases where the fallback unmount/remount could cause loss of component state that developers need to be warned about?
-
----
-
-*Drafted by an LLM.*

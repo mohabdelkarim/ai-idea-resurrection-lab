@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/open-webui/open-webui/issues/483) on 2024-08-19.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: feat: OAuth/OIDC 
@@ -37,7 +37,3 @@ The modern design for this feature would involve using a library like NextAuth.j
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

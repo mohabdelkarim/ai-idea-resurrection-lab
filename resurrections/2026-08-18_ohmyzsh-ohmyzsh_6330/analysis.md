@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/ohmyzsh/ohmyzsh/issues/6330) on 2019-04-07.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Add zsh-docker-aliases to the plugins
@@ -37,7 +37,3 @@ Create a new plugin directory under ohmyzsh/plugins/zsh-docker-aliases containin
 | 💀 Year Abandoned | 2019 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | No |
-
----
-
-*Written by an LLM.*

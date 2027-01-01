@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as not planned](https://github.com/docker/compose/issues/9858) on 2024-04-19.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Setting container hostname to `service_name-xx` instead of container-id
@@ -37,7 +37,3 @@ Introduce a new optional field `hostname_template` in the service struct of the 
 | 💀 Year Abandoned | 2023 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

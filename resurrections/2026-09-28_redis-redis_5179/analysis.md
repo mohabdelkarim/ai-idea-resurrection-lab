@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/redis/redis/issues/5179) on 2020-08-09.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: maybe an optimizable point for zadd operation
@@ -37,7 +37,3 @@ Add an optional fast‑path flag to zsetAdd that checks the neighboring nodes' s
 | 💀 Year Abandoned | 2022 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

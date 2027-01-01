@@ -51,7 +51,3 @@ The following questions remain unresolved:
 *   How to ensure backward compatibility with existing playbooks?
 
 These questions will be addressed during the implementation phase, and the solution will be refined based on feedback from the Ansible community and testing results.
-
----
-
-*Drafted by an LLM.*

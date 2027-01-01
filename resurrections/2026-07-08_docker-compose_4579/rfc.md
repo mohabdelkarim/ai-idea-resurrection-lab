@@ -68,7 +68,3 @@ The following questions remain unresolved:
 *   What are the performance implications of this feature, particularly for large-scale deployments?
 
 These questions would need to be addressed during the implementation phase of the feature.
-
----
-
-*Drafted by an LLM.*

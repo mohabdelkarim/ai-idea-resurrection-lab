@@ -33,7 +33,3 @@ VS Code extensions increasingly need to interact with external hardware (e.g., I
 * Should we expose any additional Bluetooth features (e.g., advertising, scanning filters) beyond the core GATT API?
 * How will the mock Bluetooth framework simulate device disconnections and error conditions for robust testing?
 * What telemetry, if any, should be collected to monitor Bluetooth usage without violating user privacy?
-
----
-
-*Drafted by an LLM.*

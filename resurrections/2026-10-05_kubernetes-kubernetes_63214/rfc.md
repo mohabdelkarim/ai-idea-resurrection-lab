@@ -35,7 +35,3 @@ The current `kubectl run` command only creates a pod from a minimal set of flags
 * How should we handle multiple containers in the manifest when the user supplies only a single `--image` flag? Should we target the first container or require an explicit `--container-name` flag?
 * What is the best strategy for template variable scoping to avoid security issues when rendering user‑provided files?
 * Do we need to add a `--dry-run=server` mode for this path to allow previewing the merged manifest before actual creation?
-
----
-
-*Drafted by an LLM.*

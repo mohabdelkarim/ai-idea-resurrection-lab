@@ -40,7 +40,3 @@ Add a new command‑line flag `--completion <shell>` to the `bat` binary that pr
 - Should the `--completion` flag be hidden by default and only exposed when the `completion` feature is enabled, or always visible? The proposal leans toward always visible for discoverability, but we need consensus.
 - Do we need to support older shells (e.g., `tcsh`) or only the four mainstream ones? Initial implementation targets the four most common shells.
 - Should we provide a `--print-completion` alias for backward compatibility with any existing scripts that may have used a custom flag? No known usage, but we can discuss.
-
----
-
-*Drafted by an LLM.*

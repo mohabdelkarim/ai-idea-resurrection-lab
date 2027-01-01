@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/kubernetes/kubernetes/issues/25908) on 2021-02-07.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Better support for sidecar containers in batch jobs
@@ -37,7 +37,3 @@ The modern design could involve introducing a new field in the Job API that spec
 | 💀 Year Abandoned | 2016 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

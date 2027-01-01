@@ -59,7 +59,3 @@ Unresolved Questions
 - How will the implementation interact with existing Docker features, such as user namespace remapping?
 
 - What are the potential performance implications of this implementation?
-
----
-
-*Drafted by an LLM.*

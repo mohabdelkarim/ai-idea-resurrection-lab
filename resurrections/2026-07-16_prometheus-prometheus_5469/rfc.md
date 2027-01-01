@@ -53,7 +53,3 @@ The following questions remain unresolved:
 * How will we maintain and update the guidelines as Prometheus and its ecosystem evolve?
 
 By documenting memory planning guidelines, we aim to provide users with practical guidance on estimating and configuring memory requirements for Prometheus, ultimately improving its performance and efficiency in cloud-native environments.
-
----
-
-*Drafted by an LLM.*

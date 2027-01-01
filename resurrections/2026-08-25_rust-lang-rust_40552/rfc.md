@@ -47,7 +47,3 @@ Unresolved Questions
 * **Granularity of mapping** – Should we provide a finer‑grained option to keep the crate root but remap only sub‑directories, or is the current simple rule sufficient?
 * **Cross‑platform path separators** – The current design normalises paths to forward slashes on Windows for LLVM compatibility; we need to confirm that this does not affect Windows‑only tooling.
 * **Impact on incremental compilation** – Verify that the path remapping does not invalidate cached MIR/metadata across builds when only the absolute prefix changes.
-
----
-
-*Drafted by an LLM.*

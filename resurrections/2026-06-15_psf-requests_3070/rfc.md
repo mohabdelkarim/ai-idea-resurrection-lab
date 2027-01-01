@@ -42,7 +42,3 @@ Another alternative is to provide a best practice guide or documentation on how 
 * What is the optimal default timeout value?
 * How will we handle existing code that relies on the current behavior of requests hanging indefinitely?
 * Are there any specific use cases that would be impacted by adding a default timeout value or making the timeout option required?
-
----
-
-*Drafted by an LLM.*

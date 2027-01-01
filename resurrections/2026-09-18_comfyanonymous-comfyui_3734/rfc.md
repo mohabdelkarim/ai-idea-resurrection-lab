@@ -63,7 +63,3 @@ Unresolved Questions
 * How should the node expose advanced ControlNet options such as `guess_mode` or `batch_size` without cluttering the UI?
 * Is there a need for a caching policy (LRU vs. explicit unload) to manage VRAM on machines with multiple ControlNet nodes in a single graph?
 * Should the node support multi‑controlnet chaining (multiple conditioning images) now, or be limited to a single instance per node?
-
----
-
-*Drafted by an LLM.*

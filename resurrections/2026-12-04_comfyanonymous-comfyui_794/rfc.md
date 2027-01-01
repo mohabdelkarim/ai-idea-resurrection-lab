@@ -62,7 +62,3 @@ f) Testing
    - What is the best default directory resolution strategy for MODEL_ID strings that are ambiguous (e.g., same name in multiple repositories)?
    - How will this interact with upcoming ComfyUI features like “Prompt Templates” slated for 2.1? Coordination may be needed to avoid duplication.
    - Should we expose a UI toggle to disable automatic LoRA injection for power users who prefer explicit nodes?
-
----
-
-*Drafted by an LLM.*

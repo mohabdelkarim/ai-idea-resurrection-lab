@@ -62,7 +62,3 @@ The following questions remain unresolved:
 3.  **Performance Impact**: What is the potential performance impact of the updated scaling logic on the HPA and the cluster?
 
 These questions will be addressed through further research, testing, and iteration on the proposed solution.
-
----
-
-*Drafted by an LLM.*

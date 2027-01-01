@@ -2,7 +2,7 @@
 > [!WARNING]
 > **Upstream status:** [closed as completed](https://github.com/sharkdp/bat/issues/3082) on 2025-05-31.
 >
-> **Archived.** Written by an LLM from memory, without source checks. Claims, versions, scores and designs below may be wrong.
+> **Archived.** Written without source checks. Claims, versions, scores and designs below may be wrong.
 <!-- /STATUS -->
 
 # Analysis: Adding Catppuccin Bat Themes
@@ -37,7 +37,3 @@ Create a new directory under src/themes containing Catppuccin theme files in TOM
 | 💀 Year Abandoned | 2025 |
 | 🔬 Has PoC | No |
 | 📋 Has RFC | Yes |
-
----
-
-*Written by an LLM.*

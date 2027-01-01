@@ -4,4 +4,4 @@
 
 ---
 
-*Drafted by an LLM. Check it before using it.*
+*This is a draft. Check it before using it.*

@@ -37,7 +37,3 @@ The current wrap implementation in bat operates on a byte/character basis, which
 * How should we handle combining characters that are not word separators (e.g., diacritics) when computing width? The current `unicode_width` crate handles most cases, but edge cases may need special testing.
 * Should we expose an option to disable the fallback to character‑wise breaking for overly long words, or to truncate them? This could be added in a later patch.
 * Is there a need for a `--wrap=none` mode to disable wrapping entirely, or is that already covered by `--paging=never`? The decision will be revisited based on user feedback.
-
----
-
-*Drafted by an LLM.*

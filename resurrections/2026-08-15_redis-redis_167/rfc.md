@@ -55,7 +55,3 @@ f) Compatibility & Migration
    - Should we expose a `HTTL` command to query remaining TTL for a field, mirroring the existing `TTL` for keys?
    - Is there a need for a bulk expiration command (e.g., `HEXPIREALL`) for use‑cases like session invalidation?
    - Impact on cluster slot migration: ensure that field‑level TTL metadata moves correctly with hash slots.
-
----
-
-*Drafted by an LLM.*

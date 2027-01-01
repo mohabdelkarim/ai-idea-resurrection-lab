@@ -40,7 +40,3 @@ The following questions remain unresolved:
 *   **File Path Resolution**: How should the file path for the dotenv file be resolved? Should it be an absolute path or a relative path?
 *   **Error Handling**: How should errors be handled when loading the dotenv file? Should errors be thrown or logged?
 *   **Security**: How can we ensure the security of the dotenv file and prevent sensitive information from being exposed?
-
----
-
-*Drafted by an LLM.*
