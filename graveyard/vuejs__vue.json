@@ -45,8 +45,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "triage declined: Maintainers marked it as wontfix, indicating the components option for functional SFCs will not be added."
   },
   {
     "repo": "vuejs/vue",
@@ -68,8 +68,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "triage declined: Vue core maintainers have expressed opposition to adding a .propagate/.bubble event modifier, and no such feature exists in Vue 2."
   },
   {
     "repo": "vuejs/vue",

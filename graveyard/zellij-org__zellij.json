@@ -19,8 +19,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "triage delivered: The maintainers announced in comment C5 that version 0.41 fully addressed the default keybinding improvements."
   },
   {
     "repo": "zellij-org/zellij",
@@ -173,6 +173,29 @@
     "author_login": "Zstorm999",
     "author_profile": "https://github.com/Zstorm999",
     "comments": 6,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "zellij-org/zellij",
+    "issue_number": 3013,
+    "title": "Copying text to the system clipboard doesnt work",
+    "body": "# 2. Issues with the Zellij UI / behavior\r\n<!-- Please find a minimal reproduction. \r\n\r\nIf you have a complex setup that causes an issue, try to troubleshoot and narrow the problem down to as minimal a reproduction as possible. Remove as many parts of the equation as you can. \r\n\r\nIf you are unsure what to do, you are welcome to ask for help either in the issue itself or in one of our community chats (Discord / Matrix). We will be happy to try and assist or suggest directions, but please note that the responsibility to troubleshoot the issue and find the problem is ultimately on your shoulders. \r\n\r\nYou're the expert on your system and we believe you are in the best position to troubleshoot it. Thank you for understanding.\r\n\r\nExample of a good issue report: \"The `default_tab_template` layout node does not work when resurrecting sessions\".\r\n\r\nExample of an issue report that needs work before being submitted: \"Zellij randomly crashes without an error when I use it with the attached script\".\r\n-->\r\n\r\n## Issue description\r\n\r\nUnable to copy text selection / url from Zellij doesn't work - even though zellij reports, that 'Text copied to system clipboard'. However, I can't paste the text / url. I've tried to run Zellij in KDE's Konsole, xterm, and wezterm, and it behaves exactly the same\r\n\r\n\r\n## Minimal reproduction\r\n\r\n1. Open ZelliJ\r\n2. Select a text with the mouse\r\n3. Notice, that there is a 'Text copied to system clipboard' displayed on the bottom\r\n4. Neither middle button click, nor the other 'paste' keyboard shortcuts could trigger paste\r\n\r\n\r\n## Other relevant information\r\n\r\nzellij 0.39.2\r\n\r\nkonsole 21.12.3\r\nwezterm 20230712-072601-f4abf8fd\r\nXTerm(372)\r\n",
+    "reactions": 32,
+    "created_at": "2023-12-18T16:06:49Z",
+    "updated_at": "2026-01-01T06:29:18Z",
+    "labels": [
+      "suspected bug"
+    ],
+    "url": "https://api.github.com/repos/zellij-org/zellij/issues/3013",
+    "html_url": "https://github.com/zellij-org/zellij/issues/3013",
+    "author_login": "gzsombor",
+    "author_profile": "https://github.com/gzsombor",
+    "comments": 21,
     "state": "open",
     "state_reason": "",
     "closed_at": "",

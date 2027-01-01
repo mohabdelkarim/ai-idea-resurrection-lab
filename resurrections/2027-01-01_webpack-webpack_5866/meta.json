@@ -1,0 +1,90 @@
+{
+  "date": "2027-01-01",
+  "repo": "webpack/webpack",
+  "issue_number": 5866,
+  "title": "Webpack without bundling for server-side compilation",
+  "reactions": 90,
+  "abandoned_date": "2024-03-22T13:05:28Z",
+  "one_line_why": "Server code that finds files by path, such as database migrations, breaks when everything is bundled.",
+  "one_line_summary": "Webpack still has no documented option that emits compiled files one by one without bundling.",
+  "impact_score": 6,
+  "effort_hours": 24.0,
+  "has_poc": false,
+  "has_rfc": false,
+  "poc_language": "typescript",
+  "poc_validated": false,
+  "poc_validation_error": "",
+  "quality_flags": [
+    "rfc_failed_review",
+    "edited_by_hand"
+  ],
+  "technology_tags": [
+    "javascript",
+    "node"
+  ],
+  "original_url": "https://github.com/webpack/webpack/issues/5866",
+  "resurrection_slug": "2027-01-01_webpack-webpack_5866",
+  "pipeline_version": 2,
+  "evidence_level": "verified",
+  "checked_at": "2027-01-01T19:27:01.805728+00:00",
+  "refresh_failed": false,
+  "poc_check": "not_requested",
+  "evidence": [
+    {
+      "claim": "The request is to compile files and keep the directory structure, without bundling.",
+      "quote": "only compile files and then output them back out while preserving the directory structure, essentially skipping the bundling step.",
+      "label": "Original issue by amirmohsen (none)",
+      "url": "https://github.com/webpack/webpack/issues/5866"
+    },
+    {
+      "claim": "In 2020 a webpack member welcomed the feature.",
+      "quote": "Yes, it will be great feature, we will consider it after the stable webpack 5 release",
+      "label": "Comment by alexander-akait (member, 2020-08-28)",
+      "url": "https://github.com/webpack/webpack/issues/5866#issuecomment-682473958"
+    },
+    {
+      "claim": "In 2021 the same member tied it to finishing ES module output.",
+      "quote": "after fixing limitations we will implement this",
+      "label": "Comment by alexander-akait (member, 2021-07-01)",
+      "url": "https://github.com/webpack/webpack/issues/5866#issuecomment-872135210"
+    },
+    {
+      "claim": "Weeks later the member also named caching work needed for a fast bundleless mode.",
+      "quote": "we will implement `ETag` and other caches, it requires for fast bundless mode",
+      "label": "Comment by alexander-akait (member, 2021-08-20)",
+      "url": "https://github.com/webpack/webpack/issues/5866#issuecomment-902828679"
+    },
+    {
+      "claim": "One user's migration tool cannot find files once they are bundled into one.",
+      "quote": "Since webpack bundles the whole thing as one file, the tool cannot find these files on disk.",
+      "label": "Comment by moltar (none, 2020-06-16)",
+      "url": "https://github.com/webpack/webpack/issues/5866#issuecomment-644686075"
+    },
+    {
+      "claim": "A third-party plugin implements the behaviour outside webpack.",
+      "quote": "transpiles input files into output files individually without bundling together.",
+      "label": "transpile-webpack-plugin README (repository archived)",
+      "url": "https://github.com/licg9999/transpile-webpack-plugin#readme"
+    }
+  ],
+  "discussion": {
+    "why_it_died": "A webpack member called it a great feature in 2020 and said in 2021 that it was on the roadmap, to be built after limitations in ES module output were fixed. A few weeks later the member also named caching work that a fast bundleless mode would need. No member has commented on the thread since August 2021.",
+    "why_2026_changes_it": "A search of the option schema and recent release notes of webpack 5.114.5 found no option for this. Third-party plugins exist, but the transpile-webpack-plugin repository is archived and webpack-emit-all-plugin has not been pushed to since 2020.",
+    "modern_design": "Treat each module reached from the entry as its own output file, keeping its path relative to the project root, and run loaders as usual. The hard parts are rewriting imports so they resolve between emitted files, keeping source maps correct, and deciding how externals and node_modules are handled. Before designing this, ask the maintainers whether the ES module output work they named has removed the blocker."
+  },
+  "score_basis": {
+    "reactions": 90,
+    "comments": 32,
+    "stars": 66020
+  },
+  "next_step": "On the current webpack release, build two source files that import each other with module output enabled and one entry per file. Record whether shared modules are duplicated or rewritten into runtime chunks, and whether the emitted files import each other by their own paths.",
+  "current_api": "",
+  "evidence_count": 6,
+  "upstream": {
+    "state": "open",
+    "created_at": "2017-10-21T22:19:45Z",
+    "reason": "",
+    "closed_at": "",
+    "fixed_by": ""
+  }
+}

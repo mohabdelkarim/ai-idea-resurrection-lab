@@ -1,8 +1,8 @@
 {
   "last_updated": "2027-01-01",
-  "sourced_total": 1,
-  "sourced_still_open": 1,
-  "sourced_repos": 1,
+  "sourced_total": 2,
+  "sourced_still_open": 2,
+  "sourced_repos": 2,
   "sourced_with_poc": 0,
   "archive_total": 213,
   "archive_upstream": {
@@ -21,19 +21,29 @@
       "issue_number": 6436,
       "title": "Support Passive Event Listeners",
       "impact_score": 8,
-      "one_line_why": "Adding a general passive option remains relevant to give developers fine\u2011grained control over event behavior.",
+      "one_line_why": "Passivity decides whether a handler can stop scrolling, and event props give no way to choose it.",
       "original_url": "https://github.com/react/react/issues/6436",
       "resurrection_slug": "2026-12-22_react-react_6436"
+    },
+    {
+      "date": "2027-01-01",
+      "repo": "webpack/webpack",
+      "issue_number": 5866,
+      "title": "Webpack without bundling for server-side compilation",
+      "impact_score": 6,
+      "one_line_why": "Server code that finds files by path, such as database migrations, breaks when everything is bundled.",
+      "original_url": "https://github.com/webpack/webpack/issues/5866",
+      "resurrection_slug": "2027-01-01_webpack-webpack_5866"
     }
   ],
   "latest": {
-    "date": "2026-12-22",
-    "repo": "react/react",
-    "issue_number": 6436,
-    "title": "Support Passive Event Listeners",
-    "impact_score": 8,
-    "one_line_why": "Adding a general passive option remains relevant to give developers fine\u2011grained control over event behavior.",
-    "original_url": "https://github.com/react/react/issues/6436",
-    "resurrection_slug": "2026-12-22_react-react_6436"
+    "date": "2027-01-01",
+    "repo": "webpack/webpack",
+    "issue_number": 5866,
+    "title": "Webpack without bundling for server-side compilation",
+    "impact_score": 6,
+    "one_line_why": "Server code that finds files by path, such as database migrations, breaks when everything is bundled.",
+    "original_url": "https://github.com/webpack/webpack/issues/5866",
+    "resurrection_slug": "2027-01-01_webpack-webpack_5866"
   }
 }

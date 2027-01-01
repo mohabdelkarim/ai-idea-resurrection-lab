@@ -160,8 +160,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "The claim \"Prettier already supports configuration overrides via a documented feature.\": the source (C1) states that the Override Feature is needed for comments, not that it already exists.; The statement \"The thread shows only user comments and no maintainer response or decision, indicating the discussion stalled without a clear outcome.\": no source provided confirming the absence of maintainer response or that the discussion stalled."
   },
   {
     "repo": "prettier/prettier",
@@ -183,8 +183,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "draft says the feature exists: 'feature was added'"
   },
   {
     "repo": "prettier/prettier",
@@ -207,8 +207,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "The statement \"The thread does not contain any maintainer response, so no official decision or follow‑up is recorded.\" is not supported by any source; the provided sources do not confirm the absence of a maintainer response.; The claim \"Prettier 3.10.3 is the latest release and the core still formats getters and setters on multiple lines; no built‑in option for single‑line formatting exists.\" is not backed by any source; the sources do not state the current behavior of Prettier 3.10.3 regarding "
   },
   {
     "repo": "prettier/prettier",
@@ -231,8 +231,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "one_line_summary too short (8 words, min 10)"
   },
   {
     "repo": "prettier/prettier",
@@ -255,8 +255,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "draft says the feature exists: 'has been implemented'"
   },
   {
     "repo": "prettier/prettier",
@@ -278,8 +278,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "\"why_2026_changes_it\": The draft claims the feature is still not present in the latest release 3.10.3, but no source is provided to confirm its absence in that release."
   },
   {
     "repo": "prettier/prettier",

@@ -124,8 +124,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "draft says the feature exists: 'already provides'"
   },
   {
     "repo": "pytorch/pytorch",
@@ -149,8 +149,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "As of the latest comment (2024-11-08) the feature is still not integrated and the discussion is about alternative compression formats, not about merging the tar‑based IterableDataset.: the source comment only mentions an alternative compression format and does not state that the tar‑based IterableDa"
   },
   {
     "repo": "pytorch/pytorch",
@@ -173,8 +173,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "triage not_a_feature: The issue requests documentation of existing torch.acos behavior, which is a documentation improvement rather than a new feature."
   },
   {
     "repo": "pytorch/pytorch",
@@ -197,8 +197,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "draft says the feature exists: 'already supports'"
   },
   {
     "repo": "pytorch/pytorch",
@@ -223,8 +223,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "The statement \"The thread shows no maintainer response or decision; after workarounds were posted the discussion stopped.\" is not supported by any of the provided sources."
   },
   {
     "repo": "pytorch/pytorch",
@@ -248,8 +248,8 @@
     "state_reason": "",
     "closed_at": "",
     "already_resurrected": false,
-    "quality_rejected": false,
-    "quality_rejection_reason": ""
+    "quality_rejected": true,
+    "quality_rejection_reason": "manual review: nested tensors are already in torch.nested (prototype), draft said not integrated"
   },
   {
     "repo": "pytorch/pytorch",

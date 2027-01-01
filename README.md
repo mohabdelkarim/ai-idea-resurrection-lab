@@ -8,17 +8,24 @@ Find a long-quiet GitHub request, see what has already changed, and decide wheth
 
 ## Latest
 
-### [Support Passive Event Listeners](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/cases/2026-12-22_react-react_6436/)
+### [Webpack without bundling for server-side compilation](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/cases/2027-01-01_webpack-webpack_5866/)
 
-`react/react`, historical interest 8/10, 2026-12-22. [Original issue](https://github.com/react/react/issues/6436)
+`webpack/webpack`, historical interest 6/10, 2027-01-01. [Original issue](https://github.com/webpack/webpack/issues/5866)
 
-Adding a general passive option remains relevant to give developers fine‑grained control over event behavior.
+Server code that finds files by path, such as database migrations, breaks when everything is bundled.
+
+## Highest historical interest among open requests
+
+| Idea | Repo | Interest |
+|---|---|:---:|
+| [Support Passive Event Listeners](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/cases/2026-12-22_react-react_6436/) | `react/react` | 8/10 |
+| [Webpack without bundling for server-side compilation](https://mohabdelkarim.github.io/ai-idea-resurrection-lab/cases/2027-01-01_webpack-webpack_5866/) | `webpack/webpack` | 6/10 |
 
 ## Numbers
 
 | Sourced analyses | Still open upstream | Repos | Checked PoCs | Archive |
 |:---:|:---:|:---:|:---:|:---:|
-| 1 | 1 | 1 | 0 | 213 |
+| 2 | 2 | 2 | 0 | 213 |
 
 ## Quick tour
 
