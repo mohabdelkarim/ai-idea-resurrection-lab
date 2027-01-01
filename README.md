@@ -80,7 +80,7 @@ PoC checks use `tsc`, `go` and `rustc` when installed. See [CONTRIBUTING.md](CON
 
 Built by [Mo Abdelkarim](https://github.com/mohabdelkarim), software engineer ([LinkedIn](https://www.linkedin.com/in/mohamed-abdelkarim-56771b316/)). I also write [AI Tool Drop](https://mohaabdelkarim.gumroad.com/l/ai-tool-drop), a free weekly newsletter that tests one AI tool per issue.
 
-This file is generated. Last updated 2026-12-22. Released under the [MIT License](LICENSE).
+This file is generated. Last updated 2027-01-01. Released under the [MIT License](LICENSE).
 
 ## Scheduled publishing
 

@@ -73,6 +73,29 @@
   },
   {
     "repo": "vitejs/vite",
+    "issue_number": 14500,
+    "title": "Support bundling modules referenced by `import.meta.resolve(…)`",
+    "body": "### Description\r\n\r\nVite and other bundlers support using `new URL(\"path\", import.meta.url)` to resolve relative paths. \r\n\r\nThis was a useful convention for a while, but now we have [`import.meta.resolve(…)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta/resolve) to express a relative path resolution.\r\n\r\nIt is supported by [all major browsers and all major runtimes](https://loadeverything.net/#compatibility-dashboard).\r\n\r\n### Suggested solution\r\n\r\nRecognize and transpile `import.meta.resolve(…)` as part of the import graph. It would be pretty similar to dynamic `import(…)` but without actually importing code.\r\n\r\n- For recent target environments it can be left as `import.meta.resolve(…)` (just transform the argument).\r\n- For older target environments, it can be transpiled down to `new URL(…, import.meta.url)`.\r\n  - `import.meta.resolve(…)` is not an [ECMAScript feature](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta/resolve#not_an_ecmascript_feature), but I would recommend classifying it as ES2022 or ES2023 since all major browsers and runtimes landed support over the last year.\r\n\r\n### Alternative\r\n\r\nThe existing `new URL(…, import.meta.url)` support could be considered sufficient. However, this has significant drawbacks for library authors:\r\n\r\n- For web worker code, it requires an instantiation attempts for each relative path resolution fallback. These can be slow. If you want your library to work on a CDN, you also have to perform each attempt a second time using a [trampoline](https://github.com/lgarron/web-worker-compat#problem-7-web-workers-cannot-be-instantiated-cross-origin). My library currently performs *seven* attempted worker instantiations, but it could be reduced to [one or](https://github.com/whatwg/html/issues/6911) two if bundlers supported `import.meta.resolve(…)`.\r\n- Bundlers transform `import.meta.url` in different ways, which can cause [compatibility bugs](https://github.com/parcel-bundler/parcel/issues/7623). It would be nice to avoid the need to publish code that `import.meta.url` for relative path resolution.\r\n- Going by the spec, `new URL(…, import.meta.url)` does not support [bare imports](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta/resolve#bare_module_names). However, some bundlers overload the syntax to allow this. This means that `new URL(\"bare-import\", import.meta.url)` has *two* meanings (import a relative file named e.g. `bare-import.js`, or import the package `bare-import`), which means that a library install can break unrelated working code due to ambiguity. `import.meta.resolve(…)` supports package (or import map) paths without ambiguity.\r\n\r\n### Additional context\r\n\r\n_No response_\r\n\r\n### Validations\r\n\r\n- [X] Follow our [Code of Conduct](https://github.com/vitejs/vite/blob/main/CODE_OF_CONDUCT.md)\r\n- [X] Read the [Contributing Guidelines](https://github.com/vitejs/vite/blob/main/CONTRIBUTING",
+    "reactions": 32,
+    "created_at": "2023-09-28T21:24:28Z",
+    "updated_at": "2025-12-22T05:44:15Z",
+    "labels": [
+      "pending triage"
+    ],
+    "url": "https://api.github.com/repos/vitejs/vite/issues/14500",
+    "html_url": "https://github.com/vitejs/vite/issues/14500",
+    "author_login": "lgarron",
+    "author_profile": "https://github.com/lgarron",
+    "comments": 12,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "vitejs/vite",
     "issue_number": 2248,
     "title": "Service Worker Support",
     "body": "**Is your feature request related to a problem? Please describe.**\r\nThe current path for using ESModules for web workers doesn't work for Service Workers, which do not support a the `type` option. Because of this Service Workers with import statements must always be compiled, even during development. There doesn't currently appear to be a clear path to allow this to happen. While using a solution like Workbox precaching during a production build may work for some, it does not work for everyone, especially those looking to leverage more powerful features of Service Workers and need to be able to test that during development.\r\n\r\n**Describe the solution you'd like**\r\nService workers to be compiled during development, either by identifying the registration signature and acting on it, or by importing the service worker into the codebase and getting a URL that can be passed to the registration, like the [wmr sw-plugin does](https://github.com/preactjs/wmr/tree/main/packages/sw-plugin)\r\n\r\n**Describe alternatives you've considered**\r\nI tried setting `build.rollupOptions` to an array containing the input/output/compile options as an object that I wanted for a service worker but that didn't appear to run during development.",

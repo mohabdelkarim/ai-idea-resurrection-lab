@@ -442,6 +442,29 @@
   },
   {
     "repo": "ollama/ollama",
+    "issue_number": 6782,
+    "title": "Windows Portable Mode",
+    "body": "I would like to see a Full Portable version of Ollama for Windows, not just having the binary files without running the setup.\r\n\r\nMy proposal is simply to have the same files as the installer version, and also include a portable.txt file to indicate that it is a portable install and to directly save Ollama settings, history, models etc into a data folder inside the portable build instead of AppData and the User Home folder.\r\n\r\nFor updates clicking the notification can just open the link to the zip file for manual installation/updates or automatically download and on click open in the default zip program.\r\n",
+    "reactions": 28,
+    "created_at": "2024-09-13T02:24:22Z",
+    "updated_at": "2025-12-22T21:39:37Z",
+    "labels": [
+      "feature request"
+    ],
+    "url": "https://api.github.com/repos/ollama/ollama/issues/6782",
+    "html_url": "https://github.com/ollama/ollama/issues/6782",
+    "author_login": "SmilerRyan",
+    "author_profile": "https://github.com/SmilerRyan",
+    "comments": 17,
+    "state": "open",
+    "state_reason": "",
+    "closed_at": "",
+    "already_resurrected": false,
+    "quality_rejected": false,
+    "quality_rejection_reason": ""
+  },
+  {
+    "repo": "ollama/ollama",
     "issue_number": 9474,
     "title": "LLaDa and future diffusion LLM (dLLM) support",
     "body": "Since inceptionlabs' new diffusion model, I think we will see many open weights diffusion LLMs even just for their speed advantage, and it would be great if ollama supported them.\n\nProbably quite a lot of ollama's backend would need to be modified to allow diffusion compared to only auto regression.\n\nHere's a dLLM model that could be implemented, both in base or instruct:\n\nhttps://huggingface.co/GSAI-ML\n\nAnd here's the project page:\n\nhttps://github.com/ML-GSAI/LLaDA",
